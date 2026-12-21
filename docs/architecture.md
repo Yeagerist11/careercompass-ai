@@ -1,6 +1,6 @@
 # System architecture — Stage 2 plan
 
-**Status** — Detailed design for approval. The owner approved the Stage 1 scope, stack and modular monolith. Implementation remains gated by Stage 3 approval.
+**Status** — Stage 2 design owner-approved. Stage 3 provides the frontend shell, ten Django app foundations, the custom user model, health endpoints and ML configuration. Career feature implementation remains gated by Stage 4 approval.
 
 ## System boundaries
 

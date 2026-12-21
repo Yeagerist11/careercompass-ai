@@ -1,6 +1,6 @@
 # ADR 0004 — Runtime and reproducible evaluation
 
-**Status** — Proposed in Stage 2, pending owner approval.
+**Status** — Accepted by owner with Stage 2 approval, 21 December 2026. Native Node/Python setup is verified; PostgreSQL/WSL/Docker runtime provisioning is pending and SQLite is explicitly selected for local setup smoke. Optional ML metadata checked without loading models or running evaluation.
 
 ## Decision proposed
 

@@ -10,7 +10,7 @@ This is a solo project for the OpenAI x GeeksforGeeks Build with Codex competiti
 
 ## Project status
 
-Stage 1 (Understand) is owner-approved. Stage 2 (Plan) is complete for owner review, including detailed architecture, database and API contracts, scoring, evaluation, wireframes and security/environment plans. The workspace contains documentation and evidence only. Implementation and environment setup begin after Stage 2 approval.
+Stages 1 (Understand) and 2 (Plan) are owner-approved. Stage 3 (Set Up) has a running React workspace and Django API, custom-user migration, versioned health endpoints, scoring configuration, local dependency locks, tests and Compose/CI foundations. Career feature pages are deliberately marked as planned. PostgreSQL and Docker runtime checks remain pending because the corresponding services/tools were unavailable on this workstation. The explicitly selected local SQLite fallback has been verified. Stage 4 begins after owner approval.
 
 ## Proposed MVP
 
@@ -27,14 +27,104 @@ Full AI mock interviews, arbitrary code execution, rich application analytics, a
 
 | Layer | Proposed technology |
 | --- | --- |
-| Web | React, Vite, TypeScript, Tailwind CSS, React Router, Recharts, Axios |
+| Web | React, Vite, TypeScript, Tailwind CSS, React Router, Recharts, Axios, Lucide |
 | API | Python, Django, Django REST Framework, JWT, OpenAPI documentation |
 | Data | PostgreSQL and private resume storage |
 | ML/NLP | Scikit-learn, Pandas, NumPy, spaCy, Sentence Transformers, cosine similarity, MLflow |
 | AI | Provider-independent service with optional OpenAI integration, structured responses and supported deterministic fallbacks |
 | Delivery | Git, GitHub, Docker, Docker Compose, GitHub Actions, Pytest and frontend tests |
 
-The observed environment has Python 3.12.4, pip 24.0 (Stage 1), Node.js v26.14.0, npm 11.21.3 and Git 2.56.1.windows.1. Docker and `psql` were not on PATH. Node 26 is an Active LTS major and the proposed frontend runtime. Django 5.2 LTS and PostgreSQL 17 are proposed backend targets. Package resolution, patches and actual compatibility smoke checks are scheduled for Stage 3. See the [environment plan](docs/deployment.md).
+The verified Windows environment has Python 3.12.4, pip 24.0, Node.js v26.14.0, npm 11.21.3 and Git 2.56.1.windows.1. The local backend uses Django 5.2.20 and the frontend uses React 19.3.1 and Vite 8.4.5. Exact installed versions appear in the [backend lock](backend/requirements/dev.txt) and [frontend lock](frontend/package-lock.json). Python 3.12.4 is an old security patch; use the selected patched container/runtime for release. See the [environment plan](docs/deployment.md).
+
+## Local Windows development
+
+Prerequisites are Python 3.12, Node 26, npm and Git. PostgreSQL 17 and Docker with Compose are the preferred infrastructure; on a workstation without them the local SQLite option supports infrastructure smoke tests only.
+
+From the repository root, create the ignored environment if absent. The script generates local secret keys without printing them and preserves any existing `.env`.
+
+```powershell
+# Temporary local SQLite (explicit opt-in)
+python scripts/init_env.py --sqlite
+python -m venv backend/.venv
+```
+
+In the first terminal:
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe -m pip install -r requirements/dev.txt
+.\.venv\Scripts\python.exe manage.py check
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000 --noreload
+```
+
+In a separate terminal:
+
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run dev
+```
+
+Open [http://127.0.0.1:5173/app](http://127.0.0.1:5173/app). The development dashboard performs real health and readiness requests through the Vite same-origin proxy. [API health](http://127.0.0.1:8000/api/v1/health/), [database readiness](http://127.0.0.1:8000/api/v1/health/ready/) and [Swagger UI](http://127.0.0.1:8000/api/v1/docs/) are available when the backend runs. Readiness explicitly reports SQLite as a temporary fallback.
+
+### PostgreSQL and Docker
+
+For a fresh PostgreSQL environment, run `python scripts/init_env.py` without `--sqlite`, or edit the existing local `.env` to set `DATABASE_ENGINE=postgresql`, dedicated DB name/user/password and host/port. With an approved native PostgreSQL installation, provision the dedicated development role/database and separate test role/database described in [deployment.md](docs/deployment.md). Then apply migrations using the backend command above. SQLite data is independent and is not automatically transferred.
+
+With Docker and Compose installed and running, from the root:
+
+```powershell
+docker compose config --quiet
+docker compose up --build -d
+docker compose ps
+docker compose logs backend
+docker compose down
+```
+
+Compose uses PostgreSQL regardless of the host's selected SQLite fallback. Its database, private storage volume, internal service DNS and health probes are configured. Builds and runtime health remain unverified locally. `down` preserves named volumes.
+
+### Tests and build
+
+Backend commands (from `backend/`):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m ruff check .
+.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
+.\.venv\Scripts\python.exe -m pytest
+```
+
+Pytest defaults to its independent in-memory SQLite test database. A PostgreSQL test run requires `TEST_DATABASE_ENGINE=postgresql` and separate `TEST_*` credentials. CI is configured with a disposable PostgreSQL service.
+
+Frontend commands (from `frontend/`):
+
+```powershell
+npm.cmd run format:check
+npm.cmd run lint
+npm.cmd run typecheck
+npm.cmd test
+npm.cmd run build
+# With both development servers running and Edge available:
+$env:PLAYWRIGHT_CHANNEL='msedge'
+npm.cmd run test:browser
+```
+
+Stage 3 observed 8 passing backend tests, 7 passing frontend unit/component tests, 1 passing live Edge browser test and a successful production frontend build. See [live dashboard screenshot](docs/evidence/03-setup/live-dashboard.png) and [setup verification evidence](docs/evidence/03-setup/verification.md). Actual PostgreSQL, Docker and remote CI runs remain pending.
+
+### Environment and optional ML foundation
+
+The [.env.example](.env.example) lists the public development settings, private server keys, DB settings, separate test database settings, optional provider/model and MLflow configuration. Keep actual `.env` private. `DJANGO_SETTINGS_MODULE` selects development, production or test settings. `VITE_API_BASE_URL` is public, and `API_PROXY_TARGET` is the local proxy destination. PostgreSQL is the default unless SQLite is explicitly selected.
+
+The [ML scoring config](backend/ml/scoring/weights.json) stores the approved 55/15/20/10 percent weights. Heavy ML/NLP and optional AI dependencies have metadata-verified direct pins in [requirements/ml.txt](backend/requirements/ml.txt). They are optional and their complete dependency resolution, runtime import and model provisioning remain pending. The [experiment foundation](experiments/README.md) includes local MLflow tracking configuration. No model weights or datasets were downloaded.
+
+### Troubleshooting
+
+- **API offline** — Start Django on `127.0.0.1:8000`, then use the dashboard refresh button. Check `API_PROXY_TARGET` if a different development port is selected.
+- **Database unavailable** — Confirm the dedicated PostgreSQL service/credentials. For setup smoke tests only, explicitly set `DATABASE_ENGINE=sqlite` in `.env` and run migrations against the local SQLite file.
+- **PowerShell npm script restrictions** — Use `npm.cmd` as shown; no change to the execution policy is needed.
+- **Docker unavailable** — Use the native development commands above. Provision Docker/Desktop WSL or native PostgreSQL only after owner authorization.
+- **Package resolution** — Use the provided lockfiles and matching Python/Node runtime families. If the registry is restricted, request approved network access for dependency installation.
 
 ## Documentation
 
@@ -53,7 +143,7 @@ The observed environment has Python 3.12.4, pip 24.0 (Stage 1), Node.js v26.14.0
 
 Understand → Plan → Set Up → Build → Test → Debug → Review and Ship → Automate.
 
-Each stage has evidence and completion criteria. The environment plan describes proposed setup commands to verify during Stage 3. Git initialization, local dependency setup and startup instructions depend on that approval.
+Each stage has evidence and completion criteria. Stage 3 established the tested local foundation on `setup/stage-3`. The owner must approve Stage 4 before implementation of career features.
 
 ## Compatibility and privacy
 

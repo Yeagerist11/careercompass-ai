@@ -1,6 +1,6 @@
 # ADR 0003 — Session and privacy boundaries
 
-**Status** — Proposed in Stage 2, pending owner approval.
+**Status** — Accepted by owner with Stage 2 approval, 21 December 2026. Server settings, JWT foundation and private-media configuration exist; auth issuance, revocation and resume lifecycle controls await Stage 4.
 
 ## Decision proposed
 

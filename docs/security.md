@@ -1,6 +1,6 @@
 # Security and privacy plan
 
-**Status** — Stage 2 proposed controls; verify implementation and threat review during Stages 3–7. Owner must approve external processing and production retention before deployment.
+**Status** — Stage 2 controls owner-approved. Stage 3 configures strong local keys, separate production/test settings, default authenticated DRF permissions, JWT infrastructure, restricted CORS, private media paths and metadata-safe logging defaults. JWT issuance/revocable session, owner-specific resources, deletion, parser isolation and provider controls remain planned for feature implementation and verification in Stages 4–7. Owner must approve external processing and production retention before deployment.
 
 ## Trust boundaries and threat model
 

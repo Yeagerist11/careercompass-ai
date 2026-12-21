@@ -1,6 +1,6 @@
 # ML and NLP subsystem
 
-**Status** — Stage 2 proposed design. Reuse the same functions offline and in Django. No model has been downloaded, trained or benchmarked.
+**Status** — Stage 2 design owner-approved. Stage 3 creates backend/ml subsystem packages, validates the shared [scoring config](../backend/ml/scoring/weights.json), prepares lazy MLflow configuration and pins optional [ML dependencies](../backend/requirements/ml.txt) from published metadata. Complete optional installation, transitive resolution and feature algorithms remain pending. No model has been downloaded, trained or benchmarked.
 
 ## Processing pipeline
 

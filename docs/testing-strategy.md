@@ -1,6 +1,6 @@
 # Testing strategy
 
-**Status** — Stage 2 proposed test plan. No application tests have run. Actual evidence belongs under docs/evidence/05-test and 06-debug.
+**Status** — Stage 2 test plan owner-approved. Stage 3 setup verification passed 8 backend smoke tests on isolated SQLite, 7 frontend unit/component tests and 1 live Edge browser integration test. Full domain, PostgreSQL, security and evaluation tests remain planned. See [Stage 3 results](evidence/03-setup/verification.md). Later feature/test evidence belongs under docs/evidence/05-test and 06-debug.
 
 ## Test layers and proposed tooling
 

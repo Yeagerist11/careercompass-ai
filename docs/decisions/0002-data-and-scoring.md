@@ -1,6 +1,6 @@
 # ADR 0002 — Versioned data, evidence and shared scorer
 
-**Status** — Proposed in Stage 2, pending owner approval.
+**Status** — Accepted by owner with Stage 2 approval, 21 December 2026. Stage 3 records the approved weights and validates their total. Remaining model/scorer implementation is planned.
 
 ## Decision proposed
 

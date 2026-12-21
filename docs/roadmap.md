@@ -1,6 +1,6 @@
 # Development roadmap
 
-**Planning horizon:** One month, approximately 20 focused working days from Stage 1 approval. Estimates assume one developer with Codex assistance, text-based resumes and a small initial role/assessment catalog. Stage 2 planning is complete for owner review. Confirm contest deadline and available hours before setup.
+**Planning horizon:** One month, approximately 20 focused working days from Stage 1 approval. Estimates assume one developer with Codex assistance, text-based resumes and a small initial role/assessment catalog. Stage 2 is owner-approved. Stage 3 native foundation and smoke checks are complete, with Docker/PostgreSQL runtime verification pending infrastructure availability. Confirm contest deadline and remaining hours before Stage 4.
 
 ## Release scope
 
@@ -77,4 +77,4 @@ Total estimate 20 focus days, including overlapping planning and testing checkpo
 
 Stage 1 has owner approval, and Stage 2 provides the detailed system, database, API, ML, scoring, dataset, UI, testing, security and deployment plans along with diagrams and decision records. Review outstanding assumptions below and the proposed [decision records](decisions/0001-approved-mvp-and-monolith.md).
 
-Stage 3 begins only after owner approval. Confirm competition deadline/rubric, permitted runtime installation and Docker/WSL availability, local Git identity, initial role/assessment coverage, data/hosting retention and optional AI consent. Stage 3 verifies versions and package resolution, provisions environments and records actual smoke checks. Do not treat planned performance, model evaluation or release metrics as measured results.
+Stage 3 was owner-approved and the development foundation was created. See [actual setup verification](evidence/03-setup/verification.md). Docker, WSL and PostgreSQL runtime provisioning remains pending separate approval, the local SQLite smoke fallback is explicit, and optional ML runtimes remain pending feature/evaluation provisioning. Stage 4 begins only after owner approval. Confirm competition deadline/rubric, initial role/assessment coverage, retention/hosting and optional AI consent as work reaches those features. Planned performance and model metrics are still unmeasured.

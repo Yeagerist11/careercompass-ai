@@ -19,7 +19,7 @@ Record actual activity as development proceeds. Evidence files should contain re
 | Tests performed | Workspace inventory, runtime/dependency probes, documentation structure, relative links, requirements identifiers, exact prompt preservation and file-type inventory. No application, ML or integration tests exist at this stage. |
 | Actual results | Workspace started empty with no Git repository, dependency manifests or project code. Stage 1 documents and exact prompt artifact created. All documentation checks passed (13 nonempty files, 9 requested subdirectories, 18 relative links, 11 FRs, 13 NFRs and 12 user stories). No application code, installed dependencies, trained model, experiment metrics, Git commit, push or deployment. |
 | Human verification | Owner explicitly approved Stage 1 on 21 December 2026 in the [Stage 2 prompt](02-plan/project-prompt.txt), directing retention of MVP scope, stack and modular monolith. |
-| Associated Git commit | Pending. No Git repository exists yet. Repository initialization and first documentation commit are planned for Stage 3. Record actual hash at that time. |
+| Associated Git commit | `83a2e62f449042720ae9783925ceb6ba8c163471` (documentation baseline created at Stage 3). |
 
 ### Workspace and environment inspection
 
@@ -59,8 +59,8 @@ The SHA-256 digest of the preserved prompt is `9d52be052a715ea178b2d6afd93db8bfa
 | Commands executed | See inspection, research and authoring record below. |
 | Tests performed | Standard-library Python inline validation of documentation inventory, relative links, Markdown fences, model/ER correspondence, API rows, diagram/decision paths, seven hypothetical score/delta calculations, 30 theme contrast token pairs and exact prompt preservation. Application tests, real model evaluation, dependency resolution and rendered Mermaid preview remain pending. |
 | Actual results | Owner-approved scope retained. Environment recheck observed Python 3.12.4, Node v26.14.0, npm 11.21.3, Git 2.56.1.windows.1, Docker/psql absent on PATH. Documentation verification exited 0: 25 files, 12 design/requirements docs, 56 relative links, 24 model entries in design/ER, 77 business/API operations (grouped methods counted individually), 4 diagram/wireframe files, 4 decision records, 7 hypothetical score/delta calculations correct, 30 planned contrast pairs met applicable thresholds, both prompts byte-identical. No app code, package installation, dataset download, trained model, measured ML metric, Git commit, push or deployment. |
-| Human verification | Stage 1 approval confirmed. Stage 2 proposed plan pending owner review. |
-| Associated Git commit | Pending Stage 3 repository setup. Git repository still absent at recheck. |
+| Human verification | Stage 1 approval confirmed, and owner explicitly approved Stage 2 in the [Stage 3 prompt](03-setup/project-prompt.txt) on 21 December 2026. |
+| Associated Git commit | `83a2e62f449042720ae9783925ceb6ba8c163471` (documentation baseline created at Stage 3). |
 
 ### Actual commands and source review
 
@@ -76,3 +76,24 @@ The SHA-256 digest of the preserved prompt is `9d52be052a715ea178b2d6afd93db8bfa
 | Final documentation verification | Inline `python -` via PowerShell here-string, using `pathlib`, `re`, `fractions`, `decimal`, `hashlib` and a WCAG contrast formula | Exit 0. Score/delta check results (two-decimal display): 76.38, 80.47, 28.65, 59.90, 31.25, 68.33, 75.00. Lowest tested contrast ratio was 3.56:1 (all 30 pairs passed their text or control threshold). This verifies proposed token pairs, not implemented accessibility. Mermaid source/fence and ER correspondence inspected, but no standalone renderer was available. |
 
 Stage 2 prompt SHA-256 is `b1347f84f0c33aaa854d3dd5a82c7c7bc2d3f173515727138044ab900be4ed52`. This is a file digest, not a commit hash. Stage 2 ends with owner review before environment setup.
+
+## 2026-12-21 — Stage 03 Set Up
+
+| Field | Record |
+| --- | --- |
+| Date | 2026-12-21, initial runtime 19:51:04 +05:30, implementation check 20:25:16 +05:30 |
+| Lifecycle stage | 03 Set Up |
+| Objective | Initialize local Git, create a reproducible React/TypeScript shell and Django/DRF foundation with custom user and health checks, PostgreSQL/Compose and ML configuration, verification and CI. Preserve approved scope and wait for Stage 4 approval. |
+| Prompt used | [Exact Stage 3 owner prompt](03-setup/project-prompt.txt), preserved byte-for-byte. |
+| Codex capability used | PowerShell workspace inspection, public official web/package metadata research, project setup and code generation, scoped dependency installs, Git local commits, test execution/debugging, actual live HTTP and headless Edge browser verification, screenshot inspection, documentation and evidence. |
+| Model used | Exact selected model identifier unavailable from observable tools. Owner can record interface selection. |
+| Reasoning effort | Actual setting unavailable. Owner can record interface selection. |
+| Model/effort rationale | Medium recommended for setup and test/debug, higher for auth/privacy/DB boundaries where necessary. This is a recommendation, not verified actual settings. |
+| Files changed | [Verification report](03-setup/verification.md) details setup outputs. Created frontend/, backend/, experiments/README.md, scripts/init_env.py, Dockerfiles, docker-compose.yml, .env.example, .gitignore/.gitattributes, .github/workflows/ci.yml, three dependency manifests/locks with optional ML pins, test suites, exact prompt and actual browser screenshot. Updated README, AGENTS and approved design/deployment/testing/roadmap/decision status docs. Ignored local .env, venv, SQLite DB, node_modules, cache and build/test artifacts are not committed. |
+| Commands executed | See [verification report](03-setup/verification.md); environment probes, git init/config/add/diff/commit/switch with local safety setting, python -m venv, pip install/freeze/check, npm install/package-lock-only/ls, Django makemigrations/migrate/check/runserver, pytest/ruff, npm formatting/lint/typecheck/test/build/dev, Playwright Edge browser test, direct HTTP and static YAML checks, git check-ignore and secret-signature scan. |
+| Tests performed | Django checks/migration and 8 pytest smoke tests on isolated SQLite, 7 frontend unit/component tests, 1 browser test against real loopback services, frontend production build, package lock checks, git ignore/staged file checks and static Compose/CI checks. Optional ML direct metadata and scoring percentages checked. |
+| Actual results | Final local suites all pass (8 + 7 + 1). Django and Vite started, health endpoints reached directly and through proxy, live screenshot recorded. Final documentation check at 20:29:21 +05:30 passed 25 Markdown files, 89 relative links, balanced fences, all three prompt byte matches for source and committed blobs, 10 app configs, scoring total and pinned workflow action/Compose static checks. PostgreSQL/Docker unavailable, SQLite temporary fallback explicitly disclosed; runtime/remote CI checks unexecuted. Optional heavyweight ML runtime not installed; no model/dataset downloads, measured ML results or deployment. Initial registry/Git permissions, React lint and Node 26 storage test problems corrected as recorded in report. |
+| Human verification | Stage 2 approved; Stage 3 awaiting owner review. Owner supplied Git author identity for repository-local use, not included in evidence text. |
+| Associated Git commits | Baseline `83a2e62f449042720ae9783925ceb6ba8c163471`; tested setup `34ddbdbb6aa1022b59b5282f7242b17bf65107cd`, branch `setup/stage-3`. Evidence commit follows. No push. |
+
+Stage 3 [actual screenshot](03-setup/live-dashboard.png) is an observed browser capture, not mock analytics. Prompt SHA-256 `98545a5e043ea7039ccb6aed4adf9e1b5e73538849d77548c10f6b7541397d10`. See [verification](03-setup/verification.md) for actual version lists, constraints and error recovery.

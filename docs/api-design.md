@@ -1,6 +1,6 @@
 # API design — /api/v1/
 
-**Status** — Stage 2 proposed contract. Django REST Framework with Swagger/OpenAPI schema from drf-spectacular. All paths below are relative to /api/v1/ and include trailing slashes. JSON uses snake_case, UUID strings, ISO 8601 dates/UTC timestamps, numbers for scores and null for unknown. File upload is multipart. HTTP statuses describe the intended implementation.
+**Status** — Stage 2 contract owner-approved. Stage 3 implements Django REST Framework and Swagger/OpenAPI plus `GET /api/v1/health/` (liveness), `GET /api/v1/health/live/` (alias) and `GET /api/v1/health/ready/` (database check returning 503 when unavailable and an explicit SQLite fallback flag). Career and authentication endpoints below remain planned. All paths are relative to /api/v1/ and include trailing slashes. JSON uses snake_case, UUID strings, ISO 8601 dates/UTC timestamps, numbers for scores and null for unknown. File upload is multipart.
 
 ## Shared contracts
 

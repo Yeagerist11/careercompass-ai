@@ -1,6 +1,6 @@
 # PostgreSQL database design
 
-**Status** — Stage 2 proposed schema. Target PostgreSQL 17 supported series. See the [ER diagram](diagrams/entity-relationships.md).
+**Status** — Stage 2 schema owner-approved. Stage 3 implements only the custom User and framework migration tables, with the first migration verified on explicit development SQLite. Target PostgreSQL 17 runtime validation and remaining domain models are pending. See the [ER diagram](diagrams/entity-relationships.md).
 
 ## Conventions
 
