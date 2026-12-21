@@ -1,0 +1,433 @@
+Stage 1 is approved.
+
+Proceed to Stage 2 — Plan for CareerCompass AI.
+
+Read AGENTS.md, README.md, and all existing project
+documentation before starting.
+
+Retain the approved MVP scope, technology stack, and
+modular monolith architecture.
+
+Do not implement application code or install dependencies
+during this stage.
+
+==================================================
+1. DETAILED SYSTEM ARCHITECTURE
+==================================================
+
+Design the complete system architecture showing:
+
+- React TypeScript frontend
+- Django REST Framework backend
+- PostgreSQL database
+- Authentication and authorization
+- Resume processing pipeline
+- NLP and ML engine
+- Shared compatibility scoring engine
+- Skill verification engine
+- Learning roadmap engine
+- AI provider abstraction
+- MLflow experiment tracking
+- DevOps and CI/CD infrastructure
+
+Explain how each component communicates with the others.
+
+Create a professional architecture diagram using Mermaid
+or SVG and save it under docs/diagrams/.
+
+Keep the architecture simple and implementation-oriented.
+
+==================================================
+2. PROJECT DIRECTORY STRUCTURE
+==================================================
+
+Finalize a modular directory structure.
+
+Backend Django applications should cover:
+
+- accounts
+- profiles
+- resumes
+- jobs
+- matching
+- skills
+- assessments
+- roadmaps
+- applications
+- analytics
+
+Create a separate ML/NLP subsystem for:
+
+- Data preprocessing
+- Skill extraction
+- Sentence embeddings
+- Matching algorithms
+- Scoring
+- Evaluation
+- Experiment tracking
+
+Separate business logic from API views.
+
+Avoid unnecessary microservices and architectural
+complexity.
+
+==================================================
+3. DATABASE DESIGN
+==================================================
+
+Design PostgreSQL database models for:
+
+- User
+- CandidateProfile
+- Education
+- WorkExperience
+- Project
+- Certification
+- Resume
+- Skill
+- CandidateSkill
+- JobRole
+- JobDescription
+- JobRequiredSkill
+- MatchResult
+- SkillGap
+- Assessment
+- Question
+- AssessmentAttempt
+- AssessmentAnswer
+- LearningRoadmap
+- LearningTask
+- JobApplication
+- AuditLog
+
+For each model, specify:
+
+- Required fields
+- Data types
+- Primary keys
+- Foreign keys
+- Relationships
+- Constraints
+- Indexes
+- Validation rules
+- Deletion behavior
+
+Explain which results should be persisted and which
+should be calculated dynamically to avoid redundancy.
+
+Generate an entity relationship diagram.
+
+==================================================
+4. API DESIGN
+==================================================
+
+Design REST API endpoints under /api/v1/.
+
+Include:
+
+Authentication:
+- Register
+- Login
+- Refresh token
+- Logout
+
+Candidate profiles:
+- Create, retrieve and update profiles
+- Manage experience, education and skills
+
+Resume analysis:
+- Upload resume
+- Extract information
+- Retrieve analysis
+- Confirm or correct extracted information
+- Delete resume
+
+Job matching:
+- Create job description
+- Extract requirements
+- Calculate compatibility
+- Retrieve matching results
+- Explain compatibility scores
+
+Skill gaps:
+- Retrieve matched skills
+- Retrieve missing skills
+- Retrieve improvement priorities
+
+Assessments:
+- Start assessment
+- Submit answers
+- Retrieve results
+- Update demonstrated skills
+
+Learning roadmap:
+- Generate roadmap
+- Retrieve progress
+- Complete learning tasks
+
+Career simulator:
+- Simulate acquiring skills
+- Recalculate compatibility
+
+For every endpoint, specify:
+
+- HTTP method
+- URL
+- Authentication requirements
+- Request structure
+- Response structure
+- Validation rules
+- Error responses
+- Relevant authorization rules
+
+==================================================
+5. ML AND NLP ARCHITECTURE
+==================================================
+
+Design the complete prediction and matching pipeline.
+
+Resume + Job Description
+    -> Text Extraction
+    -> Text Preprocessing
+    -> Skill Identification
+    -> Skill Normalization
+    -> Semantic Embeddings
+    -> Similarity Calculation
+    -> Compatibility Scoring
+    -> Explainable Results
+    -> Learning Recommendations
+
+Explain the role of:
+
+- spaCy
+- Sentence Transformers
+- Scikit-learn
+- NumPy
+- Pandas
+- Cosine similarity
+- MLflow
+
+Use a transparent rule-based matching approach as
+the initial baseline.
+
+Design a semantic matching approach for comparison.
+
+Recommend suitable pre-trained embedding models.
+
+Identify how skills with different names will be
+normalized.
+
+Examples:
+- React.js and ReactJS
+- PostgreSQL and Postgres
+- ML and Machine Learning
+
+Define the proposed skill taxonomy and strategy
+for extracting required and preferred skills.
+
+==================================================
+6. CAREER COMPATIBILITY SCORING ENGINE
+==================================================
+
+Design a transparent scoring formula.
+
+Possible factors:
+
+- Required skill coverage
+- Preferred skill coverage
+- Semantic profile similarity
+- Demonstrated skill proficiency
+- Relevant experience
+
+Propose initial weights, explain their rationale,
+and describe how they will be evaluated.
+
+Handle missing information without misleading users.
+
+Ensure required skills receive appropriate importance.
+
+Avoid double-counting related skills or correlated
+scoring factors.
+
+The same scoring engine must be used for:
+
+- Job matching
+- Skill-gap analysis
+- Career readiness simulator
+
+Provide at least three worked examples with
+hypothetical candidate profiles and job requirements.
+
+Compatibility scores must never be presented as
+probabilities of receiving a job offer.
+
+==================================================
+7. DATASET AND EVALUATION STRATEGY
+==================================================
+
+Recommend suitable public and legally usable datasets
+for resume analysis, skill extraction, and job matching.
+
+Do not download datasets during this stage.
+
+For each proposed dataset, document:
+
+- Source
+- Available features
+- License, if verified
+- Intended usage
+- Known limitations
+- Privacy concerns
+
+Do not invent dataset details.
+
+Design an evaluation strategy using appropriate metrics:
+
+- Precision
+- Recall
+- F1 score
+- Precision@K
+- Recall@K
+- NDCG
+- Baseline comparison
+
+Select metrics according to each specific ML/NLP task.
+
+Explain how to create a small, manually labeled
+evaluation dataset without using confidential resumes.
+
+Do not fabricate evaluation results.
+
+==================================================
+8. FRONTEND DESIGN PLAN
+==================================================
+
+Plan the layout and user experience for:
+
+- Landing page
+- Authentication pages
+- Dashboard
+- User profile
+- Resume analyzer
+- Job matching
+- Skill-gap analysis
+- Skill assessments
+- Learning roadmap
+- Career readiness simulator
+- Settings
+
+Define:
+
+- Navigation flow
+- Reusable frontend components
+- Design system
+- Color palette
+- Typography
+- Responsive layout
+- Loading states
+- Empty states
+- Error states
+- Accessibility requirements
+
+Create low-fidelity wireframes for the major pages.
+
+==================================================
+9. TESTING AND SECURITY PLAN
+==================================================
+
+Define:
+
+- Backend unit tests
+- API integration tests
+- Frontend component tests
+- End-to-end tests
+- ML/NLP evaluation
+- Regression testing
+
+Address:
+
+- JWT security
+- Resume privacy
+- File upload validation
+- Data deletion
+- API authorization
+- Prompt injection prevention
+- Rate limiting
+- Secret management
+- Fairness in career compatibility scoring
+
+==================================================
+10. ENVIRONMENT SETUP PLAN
+==================================================
+
+Based on Stage 1 inspection:
+
+- Python is available.
+- Node.js and npm are available.
+- Git is available.
+- Docker CLI was not detected.
+- PostgreSQL CLI was not detected.
+
+Determine what needs to be verified or installed
+during Stage 3.
+
+Evaluate whether the installed Node.js version
+is suitable for the selected frontend dependencies
+and recommend a supported LTS version if necessary.
+
+Provide a Windows-compatible setup plan.
+
+Do not install or change anything yet.
+
+==================================================
+11. DOCUMENTATION DELIVERABLES
+==================================================
+
+Create or update:
+
+docs/architecture.md
+docs/database-design.md
+docs/api-design.md
+docs/ml-design.md
+docs/scoring-design.md
+docs/dataset-strategy.md
+docs/ui-design.md
+docs/testing-strategy.md
+docs/security.md
+docs/deployment.md
+docs/roadmap.md
+docs/decisions/
+
+Create architecture diagrams, ER diagrams,
+application workflow diagrams, and wireframes.
+
+Update AGENTS.md with confirmed decisions only.
+
+Update the Codex evidence log with actual work
+performed during this stage.
+
+Do not fabricate model names, reasoning effort,
+test results, Git commits, or screenshots.
+
+==================================================
+12. COMPLETION REPORT
+==================================================
+
+At the end of Stage 2, report:
+
+1. Final architecture
+2. Database design summary
+3. API design summary
+4. ML and NLP approach
+5. Compatibility scoring formula
+6. Dataset and evaluation plan
+7. UI/UX design plan
+8. Required dependencies
+9. Environment setup instructions
+10. Technical decisions and trade-offs
+11. Files created or updated
+12. Outstanding risks and assumptions
+
+Do not proceed to Stage 3 automatically.
+
+Wait for my approval after completing Stage 2.

@@ -1,0 +1,472 @@
+Stage 2 is approved.
+
+Proceed to Stage 3 — Set Up for CareerCompass AI.
+
+Read AGENTS.md, README.md, and all architecture,
+database, API, ML, security and deployment documents
+before making changes.
+
+Follow all approved architectural decisions.
+
+The objective of this stage is to create a functional,
+reproducible and testable development environment.
+
+Do not implement the complete application or business
+features during this stage.
+
+==================================================
+1. ENVIRONMENT VERIFICATION
+==================================================
+
+Inspect the current workspace and verify:
+
+- Python version
+- pip version
+- Node.js version
+- npm version
+- Git version
+- Docker availability
+- Docker Compose availability
+- PostgreSQL availability
+- WSL 2 availability
+- Available development tools
+
+Verify dependency compatibility using official
+documentation and package metadata.
+
+Do not assume that a missing PostgreSQL CLI means
+PostgreSQL is not installed.
+
+Ask for approval before installing system-level
+software or changing operating system settings.
+
+Do not modify system PATH without approval.
+
+If Docker or PostgreSQL is unavailable, explain
+the issue and provide a temporary development
+strategy without falsely claiming that PostgreSQL
+integration has been verified.
+
+==================================================
+2. GIT REPOSITORY INITIALIZATION
+==================================================
+
+Initialize Git if the workspace is not already
+a Git repository.
+
+Create an appropriate .gitignore covering:
+
+- Python virtual environments
+- Python cache files
+- node_modules
+- Environment variables
+- Database files
+- Uploaded resumes
+- Build artifacts
+- Test caches
+- MLflow artifacts
+- IDE-specific temporary files
+
+Preserve all Stage 1 and Stage 2 documentation.
+
+Create a meaningful initial commit containing the
+existing documentation and project configuration,
+after checking for sensitive information.
+
+Do not push or create a public remote repository
+without my approval.
+
+==================================================
+3. PROJECT STRUCTURE
+==================================================
+
+Create the approved modular monolith structure.
+
+Suggested root structure:
+
+careercompass-ai/
+    frontend/
+    backend/
+    ml/
+    infrastructure/
+    scripts/
+    tests/
+    docs/
+    .github/
+        workflows/
+    .env.example
+    .gitignore
+    docker-compose.yml
+    AGENTS.md
+    README.md
+
+Follow the finalized architecture documents if
+they specify a different structure.
+
+Do not create unnecessary empty modules or
+overengineered abstractions.
+
+==================================================
+4. FRONTEND SETUP
+==================================================
+
+Initialize the frontend using:
+
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- React Router
+- Axios
+- Recharts
+- Lucide icons
+
+Configure:
+
+- TypeScript strict mode
+- ESLint
+- Prettier
+- Environment configuration
+- API client foundation
+- Frontend testing framework
+
+Create a minimal application shell containing:
+
+- Responsive sidebar
+- Top navigation
+- Main content area
+- Light and dark theme support
+- Reusable layout components
+- Routing foundation
+- Loading, error and empty states
+
+Create basic placeholder pages for the approved
+MVP modules.
+
+Clearly label unfinished functionality.
+
+Do not implement complete dashboards or use
+fabricated analytics as real application data.
+
+Ensure the design follows docs/ui-design.md.
+
+==================================================
+5. BACKEND SETUP
+==================================================
+
+Create a Python virtual environment.
+
+Initialize Django and Django REST Framework
+using the approved project structure.
+
+Set up the foundations for the approved Django
+application modules:
+
+- accounts
+- profiles
+- resumes
+- jobs
+- matching
+- skills
+- assessments
+- roadmaps
+- applications
+- analytics
+
+Configure:
+
+- Development and production settings
+- Environment variables
+- PostgreSQL database connection
+- CORS
+- REST Framework
+- Logging
+- JWT foundation
+- OpenAPI schema generation
+- Static files
+- Private media storage configuration
+
+Create the custom user model before running
+initial database migrations.
+
+Do not implement all 24 planned database models
+during this stage.
+
+Implement only the essential infrastructure
+required for a working backend foundation.
+
+==================================================
+6. HEALTH CHECK AND API COMMUNICATION
+==================================================
+
+Create a health-check endpoint:
+
+GET /api/v1/health/
+
+Return genuine application health information.
+
+Example response:
+
+{
+    "status": "healthy",
+    "service": "CareerCompass API"
+}
+
+Expose database readiness separately if needed.
+
+Connect the frontend to the Django backend
+through the shared API client.
+
+Display the real API connection status in the
+development interface.
+
+Verify that the frontend can successfully
+communicate with the backend.
+
+Do not simulate a successful connection.
+
+==================================================
+7. ML AND NLP FOUNDATION
+==================================================
+
+Create the ML subsystem structure for:
+
+- Text preprocessing
+- Skill extraction
+- Skill normalization
+- Embeddings
+- Compatibility scoring
+- Evaluation
+- Experiment tracking
+
+Configure the required ML dependencies according
+to docs/ml-design.md.
+
+Keep heavyweight model loading lazy and optional
+where practical.
+
+Prepare a configuration file for the approved
+initial scoring weights:
+
+- Required skill coverage: 55%
+- Preferred skill coverage: 15%
+- Semantic similarity: 20%
+- Relevant experience: 10%
+
+Validate that the configured weights total 100%.
+
+Prepare the MLflow experiment tracking foundation.
+
+Do not train models, download unapproved datasets,
+or report fabricated ML performance results.
+
+==================================================
+8. DATABASE AND MIGRATIONS
+==================================================
+
+Configure PostgreSQL using environment variables.
+
+Use a dedicated development database.
+
+Run initial migrations after confirming the
+custom user model is correctly configured.
+
+Verify database connectivity.
+
+Prepare a separate isolated testing database.
+
+Never run automated tests against a production
+database.
+
+If PostgreSQL is unavailable, document the blocker
+and any temporary local fallback clearly.
+
+==================================================
+9. DOCKER CONFIGURATION
+==================================================
+
+Create:
+
+- Frontend Dockerfile
+- Backend Dockerfile
+- Docker Compose configuration
+- PostgreSQL service configuration
+- Persistent database volume
+- Appropriate health checks
+- Development environment configuration
+
+Ensure containers communicate through the
+configured Docker network.
+
+Store no secrets in Docker images or committed files.
+
+If Docker is available, build and start the
+development stack and verify its health.
+
+If Docker is unavailable, create the configuration
+but mark container runtime verification as pending.
+
+==================================================
+10. TESTING FOUNDATION
+==================================================
+
+Configure:
+
+- Pytest
+- pytest-django
+- Frontend unit testing
+- API integration testing
+- Test environment variables
+
+Create initial smoke tests for:
+
+- Django application startup
+- Health-check endpoint
+- Database connectivity in the test environment
+- Frontend rendering
+- Frontend routing
+- API client behavior
+- Scoring configuration validation
+
+Run all available tests and report actual results.
+
+Clearly separate passing, failing, skipped and
+not-executed tests.
+
+Do not claim a test passed if it was not executed.
+
+==================================================
+11. CI/CD FOUNDATION
+==================================================
+
+Create an initial GitHub Actions workflow for:
+
+- Backend dependency installation
+- Backend linting and tests
+- Frontend dependency installation
+- Frontend linting
+- TypeScript checks
+- Frontend tests
+- Frontend production build
+
+Use a PostgreSQL test service where necessary.
+
+Do not configure automatic production deployment
+during this stage.
+
+If no GitHub remote exists, validate the workflow
+locally where possible and mark remote execution
+as pending.
+
+==================================================
+12. SECURITY AND REPRODUCIBILITY
+==================================================
+
+Create .env.example with placeholder values.
+
+Ensure actual .env files are ignored by Git.
+
+Configure:
+
+- Secure defaults
+- Development-only debug settings
+- Restricted CORS configuration
+- Secret management
+- Dependency version pinning
+- Safe logging practices
+
+Never commit API keys, passwords, tokens, personal
+resumes or private user information.
+
+Review all staged files before committing.
+
+==================================================
+13. DOCUMENTATION AND COMPETITION EVIDENCE
+==================================================
+
+Update README.md with:
+
+- Project overview
+- Prerequisites
+- Windows setup instructions
+- Virtual environment commands
+- Backend startup commands
+- Frontend startup commands
+- PostgreSQL setup
+- Docker commands
+- Testing commands
+- Environment variables
+- Troubleshooting guidance
+
+Update docs/deployment.md and other relevant
+documentation to reflect the actual setup.
+
+Save Stage 3 evidence under:
+
+docs/evidence/03-setup/
+
+Record:
+
+- Task objectives
+- Prompts used
+- Commands executed
+- Dependencies installed
+- Files created or changed
+- Errors encountered
+- Actual verification results
+- Git commit hashes
+- Human verification requirements
+
+Do not fabricate model names, reasoning-effort
+settings, screenshots or execution results.
+
+==================================================
+14. FINAL VERIFICATION
+==================================================
+
+Before completing Stage 3, verify as much as
+the available environment permits:
+
+1. Frontend starts successfully.
+2. Backend starts successfully.
+3. Database connection works.
+4. Initial migrations succeed.
+5. Frontend communicates with the backend.
+6. Health-check endpoint works.
+7. Backend smoke tests pass.
+8. Frontend smoke tests pass.
+9. Frontend production build succeeds.
+10. Git ignores secrets and generated files.
+11. Docker configuration is valid.
+12. ML subsystem configuration is valid.
+13. Documentation matches the actual setup.
+
+Report blockers without hiding or bypassing them.
+
+==================================================
+15. COMPLETION REPORT
+==================================================
+
+Provide a structured report containing:
+
+- Environment status
+- Final directory structure
+- Installed dependencies and versions
+- Frontend status
+- Backend status
+- Database status
+- API communication status
+- Docker status
+- ML foundation status
+- Automated test results
+- Git commits created
+- Files changed
+- Errors and solutions
+- Outstanding blockers
+- Commands needed to run the application
+
+Do not proceed to Stage 4 — Build automatically.
+
+Stop after Stage 3 and wait for my approval.
+
+Begin now.

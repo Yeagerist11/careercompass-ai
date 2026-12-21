@@ -1,0 +1,78 @@
+# Codex usage and lifecycle evidence log
+
+Record actual activity as development proceeds. Evidence files should contain reproducible observations, de-identified or synthetic test data, and truthful results. Leave unverifiable fields explicitly pending and update them only when confirmed.
+
+## 2026-12-21 — Stage 01 Understand
+
+| Field | Record |
+| --- | --- |
+| Date | 2026-12-21, workspace inspection recorded at 14:26:12 +05:30 |
+| Lifecycle stage | 01 Understand |
+| Objective | Inspect the workspace and development environment, define problem, personas, requirements, user stories, acceptance criteria, one-month MVP, risks, high-level architecture and milestones. Create Stage 1 documentation and evidence without application setup. |
+| Prompt used | [Exact supplied project prompt](01-understand/project-prompt.txt), copied directly from the owner's pasted-text attachment. Section 10 specifies the initial Stage 1 task and approval gate. |
+| Codex capability used | Local workspace inspection through PowerShell commands, environment/dependency inventory, requirements analysis, scope and architecture proposal, document authoring and documentation verification through local tools. |
+| Model used | Exact selected model identifier unavailable in the session's observable tool results. Owner to record the model shown in the Codex interface, if available. |
+| Reasoning effort | Actual selected reasoning effort unavailable. Owner to record the interface setting, if available. |
+| Model/effort rationale | Medium effort is recommended for requirements analysis and scope trade-offs. Higher effort is reserved for detailed scoring, security and architecture in later stages. This recommendation does not establish the actual selected settings. |
+| Files changed | `AGENTS.md`, `README.md`, `docs/requirements.md`, `docs/architecture.md`, `docs/roadmap.md`, `docs/database-design.md`, `docs/api-design.md`, `docs/ml-design.md`, `docs/testing-strategy.md`, `docs/security.md`, `docs/deployment.md`, `docs/evidence/codex-usage-log.md`, `docs/evidence/01-understand/project-prompt.txt`. Created the decisions directory and eight lifecycle evidence directories. Six detailed design/test/deployment documents are reserved stubs for later stages. |
+| Commands executed | See the inspection and documentation commands below. |
+| Tests performed | Workspace inventory, runtime/dependency probes, documentation structure, relative links, requirements identifiers, exact prompt preservation and file-type inventory. No application, ML or integration tests exist at this stage. |
+| Actual results | Workspace started empty with no Git repository, dependency manifests or project code. Stage 1 documents and exact prompt artifact created. All documentation checks passed (13 nonempty files, 9 requested subdirectories, 18 relative links, 11 FRs, 13 NFRs and 12 user stories). No application code, installed dependencies, trained model, experiment metrics, Git commit, push or deployment. |
+| Human verification | Owner explicitly approved Stage 1 on 21 December 2026 in the [Stage 2 prompt](02-plan/project-prompt.txt), directing retention of MVP scope, stack and modular monolith. |
+| Associated Git commit | Pending. No Git repository exists yet. Repository initialization and first documentation commit are planned for Stage 3. Record actual hash at that time. |
+
+### Workspace and environment inspection
+
+| Probe | Commands or method | Observed result |
+| --- | --- | --- |
+| Workspace | `Get-Location`, `Get-ChildItem -Force`, `Get-ChildItem -Force \| Measure-Object`, `rg --files --hidden -g '!**/.git/**'`, search for `AGENTS.md` | Workspace root `geek_for_geeks` contained zero items. No pre-existing files or instructions were found. `rg` exited 1 because no files matched. |
+| Git | `git rev-parse --is-inside-work-tree`, `git status --short --branch`, `git --version`, `git config --get init.defaultBranch`, `git config --get user.name`, `git config --get user.email` | No Git repository (repository-specific commands returned fatal errors). Git 2.56.1.windows.1, configured default branch `master`, user name/email not configured according to the probes. |
+| Runtime | `Get-Command` for `python`, `py`, `node`, `npm`, `docker`, `git`, `uv`, `psql`, followed by `python --version`, `python -m pip --version`, `node --version`, `npm.cmd --version` | Python 3.12.4, pip 24.0, Node.js v26.14.0 and npm 11.21.3. Python launcher available. Docker CLI, `uv` and `psql` not found on PATH. No claims about installations outside PATH. |
+| Python packages | Python `importlib.metadata.version()` probes for Django, djangorestframework, psycopg, PyJWT, scikit-learn, pandas, numpy, sentence-transformers, spacy, mlflow, pytest, openai, pypdf and python-docx | All listed packages unavailable in the inspected Python interpreter. No packages installed during inspection. |
+| Inspection time | `Get-Date -Format 'yyyy-MM-dd HH:mm:ss K'` | `2026-12-21 14:26:12 +05:30` |
+| Documentation creation | PowerShell `New-Item -ItemType Directory -Force` for the documentation/evidence hierarchy, `Copy-Item -LiteralPath` for the supplied prompt, Codex `apply_patch` to write Markdown | Documentation paths created, original prompt copied without editing. |
+| Documentation verification | Inline `python -` via PowerShell here-string (standard-library `pathlib`, `re`, `hashlib`), `Get-ChildItem -Recurse -Force`, `git rev-parse --is-inside-work-tree` | Python verification exited 0. All 13 required files exist and are nonempty, all 9 requested subdirectories exist, 18 relative Markdown links resolve, all requirement/story identifiers are present, and all workspace files are Markdown or text. Original prompt byte-for-byte matches the preserved copy. Git still reported no repository, as expected for Stage 1. |
+
+The SHA-256 digest of the preserved prompt is `9d52be052a715ea178b2d6afd93db8bfa148ba31df31672100d742002be5f5a7`. This records preservation of the exact supplied text, not a Git commit identifier.
+
+### Decisions proposed for human review
+
+- Core scope covers profiles, resume analysis, job matching, gaps, curated MCQs, roadmap, simulator and dashboard. Application tracker is stretch and mock interview and executable assessments are later.
+- Keep the requested stack and use a modular monolith with a shared local scoring engine, optional semantic extension and an optional AI provider adapter. Details and versions are pending Stage 2.
+- Create documentation paths for later stages with clearly labeled reserved content. Repository initialization and dependency setup remain Stage 3 activities.
+- Evidence contains no fabricated experiments, metrics, screenshots, commit hashes, model IDs or reasoning settings. The owner should add the exact model and effort, if observable, and verify Stage 1 before authorizing the next stage.
+
+## 2026-12-21 — Stage 02 Plan
+
+| Field | Record |
+| --- | --- |
+| Date | 2026-12-21, workspace/runtime recheck at 14:34:45 +05:30, later documentation inventory at 14:52:06 +05:30 |
+| Lifecycle stage | 02 Plan |
+| Objective | Preserve approved MVP and stack, define implementation-oriented architecture, models, API, ML pipeline, transparent scoring, dataset/evaluation, UI, tests/security, Windows environment, milestones and decision records. Stop for owner approval before Stage 3. |
+| Prompt used | [Exact Stage 2 owner prompt](02-plan/project-prompt.txt), copied from the supplied attachment. |
+| Codex capability used | Workspace inspection, requirements/contract analysis, documentation editing, web research for official runtime/package/model documentation and dataset publisher/license information, Mermaid flow/sequence/ER diagrams, low-fidelity text wireframes, cross-document consistency and arithmetic/contrast verification. |
+| Model used | Exact selected model identifier unavailable from observable session settings. Owner to record model shown in UI if available. |
+| Reasoning effort | Actual effort setting unavailable. Owner to record setting if available. |
+| Model/effort rationale | High effort recommended for architecture, score correctness, authorization and data lifecycle trade-offs; medium for routine documentation and scaffolding. Recommendation is not a claim about actual selected effort. |
+| Files updated | AGENTS.md, README.md, requirements.md, architecture.md, database-design.md, api-design.md, ml-design.md, testing-strategy.md, security.md, deployment.md, roadmap.md and this evidence log. Paths other than root files are under docs/. |
+| Files created | docs/scoring-design.md, docs/dataset-strategy.md, docs/ui-design.md; docs/diagrams/system-architecture.md, entity-relationships.md, application-workflows.md, wireframes.md; docs/decisions/0001-approved-mvp-and-monolith.md, 0002-data-and-scoring.md, 0003-auth-and-privacy.md, 0004-runtime-and-evaluation.md; docs/evidence/02-plan/project-prompt.txt. |
+| Commands executed | See inspection, research and authoring record below. |
+| Tests performed | Standard-library Python inline validation of documentation inventory, relative links, Markdown fences, model/ER correspondence, API rows, diagram/decision paths, seven hypothetical score/delta calculations, 30 theme contrast token pairs and exact prompt preservation. Application tests, real model evaluation, dependency resolution and rendered Mermaid preview remain pending. |
+| Actual results | Owner-approved scope retained. Environment recheck observed Python 3.12.4, Node v26.14.0, npm 11.21.3, Git 2.56.1.windows.1, Docker/psql absent on PATH. Documentation verification exited 0: 25 files, 12 design/requirements docs, 56 relative links, 24 model entries in design/ER, 77 business/API operations (grouped methods counted individually), 4 diagram/wireframe files, 4 decision records, 7 hypothetical score/delta calculations correct, 30 planned contrast pairs met applicable thresholds, both prompts byte-identical. No app code, package installation, dataset download, trained model, measured ML metric, Git commit, push or deployment. |
+| Human verification | Stage 1 approval confirmed. Stage 2 proposed plan pending owner review. |
+| Associated Git commit | Pending Stage 3 repository setup. Git repository still absent at recheck. |
+
+### Actual commands and source review
+
+| Activity | Tool or command | Outcome |
+| --- | --- | --- |
+| Read requested inputs | `Get-Content -Raw -Encoding UTF8` for prompt, AGENTS.md, README.md and existing docs, `rg --files --hidden` | Reviewed Stage 1 requirements, architectural overview, roadmap, reserved docs and evidence. |
+| Runtime inventory | `Get-Date -Format 'yyyy-MM-dd HH:mm:ss K'`, `node --version`, `npm.cmd --version`, `python --version`, `git --version`, `Get-Command docker,psql -ErrorAction SilentlyContinue` | Recheck values recorded above. Command with unavailable tools returned exit 1; interpreted as absent from PATH only. |
+| Git / diagram tool check | `Get-Command mmdc -ErrorAction SilentlyContinue`, `git rev-parse --is-inside-work-tree` | No standalone Mermaid renderer found on PATH. Git reported no repository. |
+| Official runtime research | Web search/open [Node release schedule](https://github.com/nodejs/Release), [Vite 8](https://vite.dev/blog/announcing-vite8.html), [Django 5.2](https://docs.djangoproject.com/en/5.2/releases/5.2/), [Python release](https://www.python.org/downloads/release/python-31210/), [PostgreSQL version policy](https://www.postgresql.org/support/versioning/), [Docker Windows setup](https://docs.docker.com/desktop/setup/install/windows-install/) and package official metadata | Node 26 active LTS, Vite version floor documented, Django 5.2 supports Python 3.12 and PostgreSQL 17 is supported. Actual selected package versions/engine compatibility remain untested. |
+| Dataset/model research | [Synthetic matching dataset card](https://huggingface.co/datasets/michaelozon/candidate-matching-synthetic/blob/main/README.md), [SkillSpan](https://github.com/kris927b/SkillSpan), [O\*NET license](https://www.onetcenter.org/license_db.html), [ESCO download](https://esco.ec.europa.eu/en/use-esco/download), [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), [MPNet](https://huggingface.co/sentence-transformers/all-mpnet-base-v2) | Publisher metadata consulted, limitations and conditional license checks documented. No download or evaluation. |
+| Security research | [OWASP file upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html), [OWASP prompt injection](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html), Django/DRF/Simple JWT docs | Proposed safeguards and tests, no verified operational controls yet. |
+| Document authoring | `New-Item -ItemType Directory -Force` for docs/diagrams, `Copy-Item -LiteralPath` for Stage 2 prompt, Codex `apply_patch` for documents (initial duplicate-path patch rejected; used single update plus separate adds), `rg -n` for selected contract fields | Created documentation and source diagrams. No dependency/environment changes. |
+| Final documentation verification | Inline `python -` via PowerShell here-string, using `pathlib`, `re`, `fractions`, `decimal`, `hashlib` and a WCAG contrast formula | Exit 0. Score/delta check results (two-decimal display): 76.38, 80.47, 28.65, 59.90, 31.25, 68.33, 75.00. Lowest tested contrast ratio was 3.56:1 (all 30 pairs passed their text or control threshold). This verifies proposed token pairs, not implemented accessibility. Mermaid source/fence and ER correspondence inspected, but no standalone renderer was available. |
+
+Stage 2 prompt SHA-256 is `b1347f84f0c33aaa854d3dd5a82c7c7bc2d3f173515727138044ab900be4ed52`. This is a file digest, not a commit hash. Stage 2 ends with owner review before environment setup.

@@ -1,0 +1,142 @@
+# API design — /api/v1/
+
+**Status** — Stage 2 proposed contract. Django REST Framework with Swagger/OpenAPI schema from drf-spectacular. All paths below are relative to /api/v1/ and include trailing slashes. JSON uses snake_case, UUID strings, ISO 8601 dates/UTC timestamps, numbers for scores and null for unknown. File upload is multipart. HTTP statuses describe the intended implementation.
+
+## Shared contracts
+
+- Public = no bearer required, CSRF enforced for browser auth mutations. Session = refresh cookie with valid CSRF header and origin, with logout allowed to clear an expired/missing cookie. Owner = bearer access JWT plus active session; derive profile from request.user, never accept user_id/profile_id from client. All nested resource IDs resolve within that profile and parent. Catalog = bearer session with read-only active published data. A foreign or nonexistent private ID is 404; unauthenticated 401, forbidden action/CSRF 403. Authenticated endpoints use authorization before reading/parsing large bodies.
+- Every JSON write accepts only defined writable fields, validates enums/lengths/FKs/date ordering against [database-design.md](database-design.md) and rejects unknown or read-only fields (400). Invalid state, outdated revision, duplicate active attempt or concurrent modification returns 409. Unsupported media 415, excessive content 413, well-formed but unscorable/unsupported content 422, throttled 429 with Retry-After, transient bounded-work failure 503. Unexpected failures return generic 500 with request ID.
+- Mutation of profile or its independent child records requires If-Match: "profile:N"; job/requirements mutation uses If-Match: "job:N". Server returns current revision in success body and ETag on profile/job GET. Missing required precondition = 428; stale = 409. Lock parent, validate revision and apply change atomically. Resume confirmation also checks analysis_revision. DELETE uses appropriate revision header where applicable. Attempt submissions and task completions are independently idempotent.
+- Single objects returned directly. Lists use {count,next,previous,results:[...]} with page and page_size (default 20, max 100), stable secondary ID sort. POST create = 201, ordinary action = 200, delete = 204 or 202 for pending private-file cleanup. Error payload for all rows is {error:{code,message,fields:{field:[message]}},request_id}. Specific error cases in each row supplement the shared rules.
+- All tokens/credentials and private results are Cache-Control: no-store. Access token in memory only. Refresh cookie HttpOnly, Secure in HTTPS, SameSite=Lax, path /api/v1/auth/. Browser bootstraps CSRF via GET, sends X-CSRFToken on login/register/refresh/logout. Logout revokes session and clears cookie. Axios retries once after coordinated refresh. See [security.md](security.md).
+
+## Resource schemas
+
+Compact schema names below define response structures. Collections use the list wrapper above. Nullable fields use null. Write fields are enumerated in endpoint rows.
+
+| Schema | JSON fields |
+| --- | --- |
+| User | id, email, display_name, ai_advice_opt_in, ai_consent_at |
+| Auth | user:User, access:string, expires_in:seconds (refresh supplied via Set-Cookie) |
+| Profile | id, revision, headline, summary, location_preference, employment_preference, available_hours_per_week, experience_known, profile_confirmed_at, primary_role_id, target_role_ids, education:[Education], experience:[Experience], projects:[Project], certifications:[Certification], skills:[EvidenceSummary] |
+| Education | id, institution, qualification, field, start_date, end_date, source_resume_id |
+| Experience | id, organization, title, description, start_date, end_date, is_current, source_resume_id |
+| Project | id, title, description, url, start_date, end_date, source_resume_id |
+| Certification | id, name, issuer, issued_on, expires_on, credential_url, source_resume_id |
+| Skill / Role | Skill {id,slug,name,category,active}; Role {id,slug,title,description} |
+| EvidenceSummary | skill:Skill, strength:number, status:matched/partial/missing, evidence:[{id,source_type,confirmation_state,resume_id,attempt_id}], assessment_score:number or null |
+| Resume | id, original_name, media_type, size_bytes, status, analysis_revision, error_code, created_at |
+| Analysis | resume:Resume, draft:{education:[],experience:[],projects:[],certifications:[],skills:[{skill_id,source_excerpt,confidence_label}],missing_sections:[],suggestions:[],warnings:[]} or null |
+| Job | id, role_id, title, company, body, requirements_state, requirements:[Requirement], min_experience_months, experience_context, responsibilities, revision |
+| Requirement | id, skill_id, priority:required/preferred/unspecified, confirmed, source_excerpt |
+| Factor | key:required/preferred/semantic/experience, value:0..1 or null, active_weight:0..1, contribution:0..100, reason_code |
+| Gap | skill_id, name, priority, status, strength, priority_rank, evidence_types, rationale |
+| Match | id, job_id, profile_revision, job_revision, as_of_month, score:0..100, mode:baseline/semantic, config_version, taxonomy_version, model_revision, factors:[Factor], gaps:[Gap], limitations:[code], stale:boolean, created_at |
+| Assessment | id, skill_id, title, version, description, question_count, pass_threshold, duration_minutes |
+| Attempt | id, assessment_id, status, questions:[{id,prompt,options:[{key,text}],topic}], total_count, submitted_at, score, passed, correct_count (score fields null before submission) |
+| AttemptResult | attempt_id, assessment_id, score, correct_count, total_count, passed, topic_results:[{topic,correct,total}], evidence:EvidenceSummary, profile_revision |
+| Roadmap | id, job_id, match_id, profile_revision, job_revision, status, stale, hours_per_week, tasks:[Task], progress:{completed,total,percent} |
+| Task | id, skill_id, title, description, week_number, day_number, position, estimated_minutes, status, completed_at |
+| Simulation | job_id, profile_revision, job_revision, as_of_month, mode, config_version, model_revision, before:{score,factors,gaps,limitations}, after:{score,factors,gaps,limitations}, delta, hypothetical_skills:[skill_id], assumptions:[string] |
+| Application | id, job_id, company, title, status, applied_on, interview_at, follow_up_at, notes |
+| Dashboard | profile_revision, primary_role_id, current_match:Match or null, recommended_matches:[Match], skills:{matched,partial,missing,demonstrated}, assessment_summary:{attempts,submitted,average_score}, roadmap_summary:{completed,total,percent}, application_counts:object or null |
+
+## Authentication and catalogs
+
+| Method | URL | Auth | Request | Success response | Validation / specific errors and authorization |
+| --- | --- | --- | --- | --- | --- |
+| GET | auth/csrf/ | Public | none | 200 {csrf_token} + CSRF cookie | Origin policy; no secrets in token response. |
+| POST | auth/register/ | Public + CSRF | {email,password,display_name} | 201 Auth + refresh cookie | Valid normalized email, password validators, unique email (409 generic account error); creates user/session only. |
+| POST | auth/login/ | Public + CSRF | {email,password} | 200 Auth + refresh cookie | Invalid credentials/inactive/deleting = generic 401; login throttle, session creation. |
+| POST | auth/refresh/ | Session | empty JSON, refresh cookie | 200 Auth + rotated cookie | Signature, type, sid, expiry, current JTI and active user/session; invalid/reused token 401 and revoke compromised session. |
+| POST | auth/logout/ | Session | empty JSON, refresh cookie | 204 + cleared cookie | Revoke matching session if valid; idempotently clear cookie even if missing/expired, enforce CSRF and origin. |
+| GET | auth/me/ | Owner | none | 200 User | Current user only. |
+| PATCH | auth/me/ | Owner | {display_name?,ai_advice_opt_in?} | 200 User | Current account only. Enabling requires configured provider and a disclosed consent screen; record timestamp, invalid/disabled consent 409. Off clears consent. |
+| DELETE | auth/me/ | Owner | {password} | 204 or 202 {status:"deletion_pending"} | Re-auth verify password (400 generic), atomically revoke sessions and schedule/retry private cleanup. |
+| GET | skills/ | Catalog | query q, category, page | 200 [Skill] | q<=100, valid category; only active catalog. |
+| GET | roles/ | Catalog | q, page | 200 [Role] | q<=100, active roles only. |
+
+## Candidate profile
+
+| Method | URL | Auth | Request | Success response | Validation / specific errors and authorization |
+| --- | --- | --- | --- | --- | --- |
+| POST | profile/ | Owner | {headline?,summary?,location_preference?,employment_preference?,available_hours_per_week?,experience_known?,primary_role_id?,target_role_ids?} | 201 Profile | At most one profile (409); selected active roles; primary among targets; confirm separately. |
+| GET | profile/ | Owner | none | 200 Profile | 404 if onboarding incomplete. |
+| PATCH | profile/ | Owner | Writable fields from create (partial) | 200 Profile | If-Match; changing relevant inputs clears confirmation only when explicit review needed; revisions advanced. |
+| POST | profile/confirm/ | Owner | {experience_known:boolean} | 200 Profile | If-Match, review complete; at least one skill evidence or relevant experience/project; record profile_confirmed_at. |
+| GET | profile/education/ | Owner | page | 200 [Education] | Own list. |
+| POST | profile/education/ | Owner | {institution,qualification,field?,start_date?,end_date?} | 201 Education | If-Match profile revision, date order, manual provenance. |
+| GET/PATCH/DELETE | profile/education/{id}/ | Owner | GET/DELETE none; PATCH create fields partial | 200 Education / 204 | Owner + parent lookup, If-Match on writes, preserve source provenance. |
+| GET | profile/experience/ | Owner | page | 200 [Experience] | Own list. |
+| POST | profile/experience/ | Owner | {organization,title,description?,start_date?,end_date?,is_current?} | 201 Experience | If-Match, current/end-date and date rules. |
+| GET/PATCH/DELETE | profile/experience/{id}/ | Owner | GET/DELETE none; PATCH create fields partial | 200 Experience / 204 | Owner + parent; If-Match on writes. |
+| GET | profile/projects/ | Owner | page | 200 [Project] | Own list. |
+| POST | profile/projects/ | Owner | {title,description?,url?,start_date?,end_date?} | 201 Project | If-Match, HTTP(S) URL, date order. |
+| GET/PATCH/DELETE | profile/projects/{id}/ | Owner | GET/DELETE none; PATCH create fields partial | 200 Project / 204 | Owner + parent, If-Match on writes. |
+| GET | profile/certifications/ | Owner | page | 200 [Certification] | Own list. |
+| POST | profile/certifications/ | Owner | {name,issuer?,issued_on?,expires_on?,credential_url?} | 201 Certification | If-Match, date order and URL. |
+| GET/PATCH/DELETE | profile/certifications/{id}/ | Owner | GET/DELETE none; PATCH create fields partial | 200 Certification / 204 | Owner + parent, If-Match on writes. |
+| GET | profile/skills/ | Owner | page | 200 [EvidenceSummary] | Aggregate evidence by canonical skill. |
+| POST | profile/skills/ | Owner | {skill_id,note?} | 201 EvidenceSummary | If-Match, active catalog skill, manual source only, duplicate manual claim 409. |
+| PATCH/DELETE | profile/skills/{evidence_id}/ | Owner | PATCH {note}; DELETE none | 200 EvidenceSummary / 204 | If-Match, manual evidence only; assessment-derived evidence server-managed, resume-backed edits via confirmation or resume deletion (409 for unsupported source). |
+
+## Resume analysis
+
+| Method | URL | Auth | Request | Success response | Validation / specific errors and authorization |
+| --- | --- | --- | --- | --- | --- |
+| GET | resumes/ | Owner | page | 200 [Resume] | Current profile only. |
+| POST | resumes/ | Owner | multipart {file} | 201 Resume | 5 MiB supported PDF/DOCX, actual type/container verified, randomized private storage. 413/415/422 invalid file. |
+| POST | resumes/{id}/extract/ | Owner | empty JSON | 200 Analysis | Uploaded/failed/draft; no concurrent extraction (409), bounded parse, 422 unsupported/scanned/encrypted, 503 timeout. Extraction does not update confirmed profile. |
+| GET | resumes/{id}/analysis/ | Owner | none | 200 Analysis | Own resume, state and warnings even failed, draft null if not extracted. No storage key/raw text in response. |
+| POST | resumes/{id}/confirm/ | Owner | {analysis_revision,education:[],experience:[],projects:[],certifications:[],skills:[{skill_id,include:boolean,confirmation_state}],copy_to_manual?:[{kind,index}]} | 200 {profile:Profile,resume:Resume} | If-Match, validated selected arrays using corresponding manual create fields; include skill with state draft (retain unconfirmed) or confirmed, active skill IDs only; lock draft revision, atomic replacement of selected resume-backed entries, preserve independent data. Copy-to-manual references selected confirmed entry by kind (education/experience/projects/certifications/skills) and zero-based index in supplied array; preserve an existing manual claim; duplicate retry returns existing outcome or 409 on changed input. |
+| DELETE | resumes/{id}/ | Owner | none | 204 or 202 {status:"deleting"} | Lock owner resume/profile, extraction in progress 409, immediately block access, delete file and derived rows, invalidate snapshots. Pending cleanup retryable. |
+
+## Jobs, matching, gaps and simulator
+
+| Method | URL | Auth | Request | Success response | Validation / specific errors and authorization |
+| --- | --- | --- | --- | --- | --- |
+| GET | jobs/ | Owner | role_id?, page | 200 [Job] | Optional active/owned role filter. |
+| POST | jobs/ | Owner | {title,company?,role_id?,body} | 201 Job | Body 20..20000 chars, active role if supplied, new draft. |
+| GET/PATCH/DELETE | jobs/{id}/ | Owner | GET/DELETE none; PATCH {title?,company?,role_id?,body?} | 200 Job / 204 | If-Match on writes, edit invalidates results/requirements as appropriate; delete cascades matching/roadmaps and nulls tracker reference. |
+| POST | jobs/{id}/extract/ | Owner | empty JSON | 200 Job | If-Match; extract draft, classify with evidence; replace draft, revision change, uncertain items retained as unspecified. |
+| PUT | jobs/{id}/requirements/ | Owner | {requirements:[{skill_id,priority}],min_experience_months,experience_context,responsibilities} | 200 Job | If-Match, unique active skills, priority required/preferred only, at least one requirement; validate experience and context, mark confirmed. |
+| POST | jobs/{id}/match/ | Owner | {mode:"auto" or "baseline"} (default auto) | 200 Match | Reviewed eligible profile and confirmed job (422), current revisions and as-of month checked or 409. Auto tries semantic then explicit baseline fallback, cache/reuse by configuration. |
+| POST | matches/rank/ | Owner | {job_ids:[UUID],mode?} | 200 {mode,results:[Match],limitations:[]} | 1..10 unique owned confirmed jobs and current profile; same mode/config/as-of month for all, ordered score descending then title/id; use baseline for entire batch if any semantic factor unavailable. |
+| GET | matches/ | Owner | job_id?,mode?,current_only?,page | 200 [Match] | Historical results marked stale; scores across modes not ranked together. |
+| GET | matches/{id}/ | Owner | none | 200 Match | Owned match, stale flag derived. |
+| GET | matches/{id}/explanation/ | Owner | none | 200 {score,mode,config_version,factors,gaps,limitations,stale} | Uses immutable snapshot; stale explicitly indicated. |
+| GET | matches/{id}/gaps/ | Owner | status?, priority? | 200 {results:[Gap],stale} | Status matched/partial/missing and priority required/preferred; omit status for all. |
+| GET | matches/{id}/gaps/priorities/ | Owner | none | 200 {results:[Gap],stale} | Missing and partial sorted required first then strength and stable name/id. |
+| POST | simulator/ | Owner | {job_ids:[UUID],hypothetical_skill_ids:[UUID],mode?} | 200 {mode,results:[Simulation]} | 1..5 unique owned confirmed jobs, up to 20 unique active skills present in missing/partial requirements of at least one selected job. Current eligibility; consistent mode and snapshots, no database writes, 409 on changed revisions. |
+
+## Assessments, learning and dashboard
+
+| Method | URL | Auth | Request | Success response | Validation / specific errors and authorization |
+| --- | --- | --- | --- | --- | --- |
+| GET | assessments/ | Catalog | skill_id?, page | 200 [Assessment] | Only published active versions. Unsupported skills return empty list. |
+| POST | assessments/{id}/start/ | Owner | empty JSON | 201 Attempt or 200 existing | Active reviewed version, freeze IDs and options order; one in-progress per profile/version; no answer key. Expire overdue attempt as configured. |
+| GET | assessment-attempts/ | Owner | page | 200 [Attempt] | Own history, only public question data. |
+| GET | assessment-attempts/{id}/ | Owner | none | 200 Attempt | Own attempt, no answer key. |
+| POST | assessment-attempts/{id}/submit/ | Owner | {answers:[{question_id,option_key}]} | 200 AttemptResult | Complete unique frozen questions, option keys valid. Row lock, grade server-side, same payload retry returns stored result; altered resubmission 409. In same transaction store evidence and advance profile revision when evidence changes. |
+| GET | assessment-attempts/{id}/result/ | Owner | none | 200 AttemptResult | Submitted only, 409 otherwise. No independent client setter for demonstrated skills. |
+| POST | roadmaps/generate/ | Owner | {job_id,match_id,hours_per_week?} | 200 Roadmap | Match current and job same, bounded 1..40 hours/week, missing/partial gaps only; idempotent replan retaining completed task history. Stale match or month-dependent score 409. |
+| GET | roadmaps/ | Owner | page | 200 [Roadmap] | Owner only, derived stale flag/progress. |
+| GET | roadmaps/{id}/ | Owner | none | 200 Roadmap | Own roadmap, progress includes completed + pending tasks, excludes retired. |
+| GET | roadmaps/{id}/progress/ | Owner | none | 200 {completed,total,percent,stale} | Own roadmap, no divide-by-zero (percent null if no actionable tasks). |
+| PATCH | roadmaps/{id}/tasks/{task_id}/ | Owner | {completed:boolean} | 200 {task:Task,progress:{completed,total,percent}} | Parent and child owner scoped, retired task 409; repeat desired state idempotent, completed_at server-generated. |
+| GET | dashboard/ | Owner | none | 200 Dashboard | No profile yields onboarding empty state and null scores/progress. Recommendations comparable, current mode only. |
+
+## Stretch tracker
+
+| Method | URL | Auth | Request | Success response | Validation / specific errors and authorization |
+| --- | --- | --- | --- | --- | --- |
+| GET | applications/ | Owner | status?,page | 200 [Application] | Filter approved status values. |
+| POST | applications/ | Owner | {job_id?,company,title,status?,applied_on?,interview_at?,follow_up_at?,notes?} | 201 Application | Optional job must be owned, closed statuses, interview date required for scheduled status. |
+| GET/PATCH/DELETE | applications/{id}/ | Owner | GET/DELETE none; PATCH create fields partial | 200 Application / 204 | Own record, validate transition fields. |
+| GET | applications/summary/ | Owner | none | 200 {counts:{saved,applied,shortlisted,interview_scheduled,rejected,offer_received}} | Counts computed for current user. No automated reminders. |
+
+## Documentation, operational routes and examples
+
+- GET /api/v1/schema/ and /api/v1/docs/ provide generated OpenAPI and interactive Swagger. In production restrict to authorized staff or agreed visibility. GET /api/v1/health/live/ and /api/v1/health/ready/ return minimal {status} (200, 503 unready) without private config. These contain no business data.
+- Example partial response from hypothetical case A: {score:76.375, mode:"semantic", factors:[{key:"required",value:0.875,active_weight:0.55,contribution:48.125},{key:"preferred",value:0.75,active_weight:0.15,contribution:11.25},{key:"semantic",value:0.6,active_weight:0.2,contribution:12},{key:"experience",value:0.5,active_weight:0.1,contribution:5}]}. Omitted fields follow Match schema. See worked examples in [scoring-design.md](scoring-design.md) for verified arithmetic.
+- For endpoints grouped as GET/PATCH/DELETE, each method has its own OpenAPI operation and appropriate request body, status and precondition. Use stable operation IDs, typed enums, example payloads and contract tests.

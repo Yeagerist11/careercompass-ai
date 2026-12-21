@@ -1,0 +1,485 @@
+Act as a senior full-stack software architect, machine learning
+engineer, UI/UX designer, and MLOps engineer.
+
+We are building a production-oriented solo project for the
+OpenAI x GeeksforGeeks Build with Codex competition.
+
+PROJECT NAME:
+CareerCompass AI
+
+PROJECT TITLE:
+Intelligent Career and Skill-Gap Analysis Platform
+
+TAGLINE:
+Understand your skills. Discover your gaps. Build your career.
+
+==================================================
+1. PROJECT OBJECTIVE
+==================================================
+
+Build an intelligent career development platform that helps
+students, fresh graduates, and job seekers understand their
+career readiness, identify missing skills, discover suitable
+jobs, and prepare for interviews.
+
+The platform must go beyond traditional resume analysis by
+combining machine learning, natural language processing,
+verified skill assessments, explainable job matching, and
+personalized learning recommendations.
+
+The application must be functional, scalable, modular,
+secure, testable, and visually professional.
+
+==================================================
+2. TECHNOLOGY STACK
+==================================================
+
+Frontend:
+- React.js with Vite
+- TypeScript
+- Tailwind CSS
+- React Router
+- Recharts
+- Axios
+- Responsive component-based architecture
+
+Backend:
+- Python
+- Django
+- Django REST Framework
+- JWT authentication
+- PostgreSQL
+- Swagger/OpenAPI documentation
+
+Machine Learning and NLP:
+- Scikit-learn
+- Pandas
+- NumPy
+- Sentence Transformers
+- spaCy
+- Cosine similarity
+- MLflow for model and experiment tracking
+
+AI Integration:
+- Provider-independent LLM service
+- OpenAI API support
+- Structured JSON responses
+- Prompt templates
+- Configurable models
+- Environment-based API key management
+- Non-LLM fallback for supported functionality
+
+DevOps:
+- Git and GitHub
+- Docker
+- Docker Compose
+- GitHub Actions
+- Pytest
+- Frontend unit and integration testing
+
+Explain any changes to this proposed stack before adopting
+them. Avoid unnecessary dependencies.
+
+==================================================
+3. CORE APPLICATION MODULES
+==================================================
+
+MODULE 1: Authentication and User Management
+
+- Registration
+- Login and logout
+- JWT access and refresh tokens
+- User profile
+- Educational qualifications
+- Work experience
+- Career preferences
+- Target job roles
+
+MODULE 2: Intelligent Resume Analyzer
+
+- Upload PDF and DOCX resumes
+- Extract text from uploaded documents
+- Identify technical skills, soft skills, education,
+  experience, projects, and certifications
+- Detect missing resume sections
+- Provide actionable improvement suggestions
+- Allow users to correct extracted information
+- Generate structured candidate profiles
+
+MODULE 3: Intelligent Job Matching
+
+- Accept manually entered or uploaded job descriptions
+- Extract required and preferred skills
+- Generate semantic embeddings of candidate profiles
+  and job requirements
+- Calculate compatibility using semantic similarity,
+  skill coverage, and relevant experience
+- Rank suitable jobs
+- Explain the factors contributing to each score
+
+Do not present compatibility scores as actual probabilities
+of being hired.
+
+MODULE 4: Skill-Gap Analysis
+
+- Compare candidate skills against job requirements
+- Identify matched, missing, and partially demonstrated skills
+- Differentiate required and preferred qualifications
+- Prioritize missing skills
+- Display visual skill-gap reports
+- Explain why each missing skill is important
+
+MODULE 5: Skill Verification Engine
+
+- Generate skill-based assessments
+- Multiple-choice questions
+- Technical questions
+- Programming assessments
+- Track assessment performance
+- Distinguish self-reported and demonstrated skills
+- Update candidate profiles based on assessment results
+
+Any execution of user-submitted code must use an isolated
+sandbox. Never execute arbitrary code directly on the
+application server.
+
+MODULE 6: Personalized Career Roadmap
+
+- Generate learning roadmaps based on target roles
+- Prioritize learning topics according to skill gaps
+- Create daily and weekly learning plans
+- Provide practical exercises and project suggestions
+- Track completion and progress
+- Dynamically update recommendations as skills improve
+
+MODULE 7: AI Mock Interview
+
+- Technical interviews
+- HR interviews
+- Resume-based interviews
+- Project-based interviews
+- Role-specific interview questions
+- Evaluate user responses
+- Provide constructive feedback
+- Display interview performance history
+
+MODULE 8: Job Application Tracker
+
+- Add and manage job applications
+- Company and job role details
+- Application status
+- Interview schedules
+- Follow-up reminders
+- Application analytics
+- Kanban-style tracking
+
+Application statuses:
+Saved, Applied, Shortlisted, Interview Scheduled,
+Rejected, Offer Received.
+
+MODULE 9: Career Readiness Simulator
+
+- Display current role compatibility
+- Allow users to simulate acquiring missing skills
+- Recalculate compatibility using the same scoring engine
+- Explain potential improvements
+- Compare readiness across different career roles
+
+MODULE 10: Analytics Dashboard
+
+Display:
+- Career readiness score
+- Skill distribution
+- Matched and missing skills
+- Recommended jobs
+- Assessment performance
+- Learning progress
+- Application statistics
+- Interview performance
+
+==================================================
+4. MACHINE LEARNING REQUIREMENTS
+==================================================
+
+Develop a separate modular ML/NLP subsystem.
+
+ML Pipeline:
+
+Resume and Job Description
+    -> Text Extraction
+    -> Text Preprocessing
+    -> Skill Extraction
+    -> Feature Engineering
+    -> Semantic Embeddings
+    -> Similarity Calculation
+    -> Compatibility Scoring
+    -> Explainable Recommendations
+
+Requirements:
+
+- Implement a transparent rule-based baseline.
+- Compare it with a semantic matching approach.
+- Use appropriate evaluation datasets and metrics.
+- Maintain reproducible experiments.
+- Track experiments using MLflow.
+- Version datasets and model configurations.
+- Document model limitations.
+- Include fairness and privacy considerations.
+- Do not fabricate training results or evaluation metrics.
+- Do not train an unnecessary model simply to claim ML usage.
+
+The system must explain why a recommendation or score was
+generated instead of relying entirely on black-box LLM output.
+
+==================================================
+5. UI/UX REQUIREMENTS
+==================================================
+
+Create an original, modern, professional SaaS interface.
+
+Design requirements:
+- Clean and minimal layout
+- Professional typography
+- Responsive design
+- Collapsible sidebar
+- Consistent design system
+- Light and dark mode
+- Accessible color contrast
+- Interactive charts
+- Loading, error, and empty states
+- Meaningful data visualizations
+- Smooth, subtle transitions
+
+Avoid generic AI-generated dashboard designs, excessive
+gradients, decorative elements, and unnecessary animations.
+
+Main navigation:
+
+1. Dashboard
+2. My Profile
+3. Resume Analyzer
+4. Job Matching
+5. Skill-Gap Analysis
+6. Skill Assessments
+7. Learning Roadmap
+8. Mock Interview
+9. Application Tracker
+10. Career Simulator
+11. Analytics
+12. Settings
+
+Use clearly labeled demonstration data until real backend
+functionality is connected. Do not represent mock features
+as working implementations.
+
+==================================================
+6. SECURITY AND PRIVACY
+==================================================
+
+- Protect confidential resume and personal information.
+- Validate uploaded files and restrict file sizes.
+- Never expose API keys in frontend code.
+- Use environment variables.
+- Create .env.example without real secrets.
+- Implement authentication and authorization.
+- Validate and sanitize user input.
+- Treat uploaded resumes and job descriptions as untrusted
+  data, not instructions to the AI system.
+- Implement appropriate rate limiting.
+- Allow users to delete uploaded resumes and their data.
+- Never commit personal information or credentials.
+- Avoid using protected personal characteristics when
+  calculating career or job compatibility scores.
+
+==================================================
+7. SOFTWARE DEVELOPMENT LIFECYCLE
+==================================================
+
+This project is for a competition that evaluates the use of
+Codex across the complete software development lifecycle.
+
+Organize development into eight proposed stages:
+
+Stage 1: Understand
+- Problem definition
+- Requirements analysis
+- User personas
+- User stories
+- Acceptance criteria
+
+Stage 2: Plan
+- Project scope
+- Architecture
+- Database design
+- API design
+- ML/NLP strategy
+- Technical decisions
+- Development milestones
+
+Stage 3: Set Up
+- Repository initialization
+- Frontend and backend foundation
+- PostgreSQL configuration
+- Development environment
+- Docker configuration
+- Testing environment
+
+Stage 4: Build
+- Implement features incrementally
+- Connect frontend, backend, and ML services
+- Maintain modular architecture
+
+Stage 5: Test
+- Unit tests
+- Integration tests
+- API tests
+- Frontend tests
+- ML evaluation
+- End-to-end tests
+
+Stage 6: Debug
+- Reproduce bugs
+- Identify root causes
+- Write regression tests
+- Implement minimal fixes
+- Verify results
+
+Stage 7: Review and Ship
+- Code review
+- Security review
+- Performance review
+- Production deployment
+- Release documentation
+
+Stage 8: Automate
+- CI/CD pipelines
+- Automated testing
+- ML experiment tracking
+- Monitoring
+- Deployment automation
+
+These stage definitions are a proposed working structure.
+Keep them adaptable to the official competition rubric.
+
+==================================================
+8. COMPETITION EVIDENCE REQUIREMENTS
+==================================================
+
+Maintain detailed, truthful evidence throughout development.
+
+Create the following documentation structure:
+
+docs/
+    requirements.md
+    architecture.md
+    database-design.md
+    api-design.md
+    ml-design.md
+    roadmap.md
+    testing-strategy.md
+    security.md
+    deployment.md
+    decisions/
+    evidence/
+        01-understand/
+        02-plan/
+        03-setup/
+        04-build/
+        05-test/
+        06-debug/
+        07-review-ship/
+        08-automate/
+        codex-usage-log.md
+
+Maintain an evidence log containing:
+
+- Date
+- Lifecycle stage
+- Task objective
+- Prompt used
+- Codex capability used
+- Model used, when verifiable
+- Reasoning effort, when verifiable
+- Reason for the model and effort selection
+- Files changed
+- Commands executed
+- Tests performed
+- Actual results
+- Human verification
+- Associated Git commit
+
+Never fabricate screenshots, model names, reasoning levels,
+test results, timestamps, or commit hashes.
+
+If any information is not accessible, ask me to record it.
+
+Recommend appropriate reasoning effort for each task instead
+of using the highest reasoning effort unnecessarily.
+
+==================================================
+9. GIT AND DEVELOPMENT RULES
+==================================================
+
+- Create an AGENTS.md file with standing development rules.
+- Maintain a comprehensive README.md.
+- Initialize Git if it has not already been initialized.
+- Use meaningful and incremental commits.
+- Keep features separated into logical modules.
+- Use feature branches for major implementations.
+- Never use destructive Git commands.
+- Never publish secrets.
+- Run relevant tests before committing.
+- Request approval before pushing, publishing, or deploying.
+- Document important architectural decisions.
+- Do not rewrite unrelated modules.
+- Do not silently introduce breaking changes.
+
+==================================================
+10. INITIAL TASK — START WITH PHASE 1 ONLY
+==================================================
+
+Do not attempt to build the entire application immediately.
+
+First, inspect the current workspace and identify any
+existing files, dependencies, Git configuration, and
+development environment.
+
+Then complete Stage 1: Understand.
+
+Your initial deliverables are:
+
+1. Problem statement.
+2. Project objectives.
+3. Target user personas.
+4. Functional requirements.
+5. Non-functional requirements.
+6. User stories and acceptance criteria.
+7. MVP feature scope for a one-month deadline.
+8. Features that should be postponed until after the MVP.
+9. Risks and mitigation strategies.
+10. Proposed project architecture at a high level.
+11. Initial AGENTS.md.
+12. Initial README.md.
+13. docs/requirements.md.
+14. docs/roadmap.md.
+15. Initial Codex evidence log.
+
+Create these project documentation files in the workspace.
+
+Before implementing any application code, present:
+
+- Your understanding of the project.
+- Recommended MVP scope.
+- Proposed directory structure.
+- Estimated development milestones.
+- Major architectural decisions.
+- Risks and trade-offs.
+- Files created.
+
+Stop after completing Stage 1 and wait for my approval
+before proceeding to Stage 2.
+
+Do not install dependencies or generate application code
+during this initial stage.
+
+Begin now.
