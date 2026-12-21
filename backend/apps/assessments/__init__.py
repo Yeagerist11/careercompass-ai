@@ -1,0 +1,1 @@
+"""Assessments domain application foundation."""

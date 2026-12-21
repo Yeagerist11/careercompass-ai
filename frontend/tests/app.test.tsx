@@ -1,0 +1,55 @@
+import { render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router';
+import { describe, expect, it, vi } from 'vitest';
+import { App } from '../src/app/App';
+import { ThemeProvider } from '../src/components/ThemeProvider';
+import * as healthApi from '../src/services/api';
+
+vi.mock('../src/services/api', () => ({
+  getHealth: vi.fn().mockResolvedValue({ status: 'healthy', service: 'CareerCompass API' }),
+  getReadiness: vi
+    .fn()
+    .mockResolvedValue({ status: 'ready', database: 'sqlite', temporary_fallback: true }),
+}));
+
+function renderApp(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>
+    </MemoryRouter>,
+  );
+}
+
+describe('workspace shell', () => {
+  it('renders the landing page', () => {
+    renderApp('/');
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Understand your skills.');
+  });
+  it('renders navigation and routes to a labeled placeholder', async () => {
+    renderApp('/app');
+    expect(await screen.findByText('CareerCompass API is healthy')).toBeVisible();
+    expect(await screen.findByText(/temporary local fallback/)).toBeVisible();
+    await userEvent.click(
+      within(screen.getByRole('navigation', { name: 'Main navigation' })).getByRole('link', {
+        name: 'My Profile',
+      }),
+    );
+    expect(screen.getByRole('heading', { name: 'My Profile', level: 1 })).toBeVisible();
+    expect(screen.getByText('My Profile is in development')).toBeVisible();
+  });
+  it('switches the theme', async () => {
+    renderApp('/app');
+    await userEvent.click(screen.getByRole('button', { name: 'Switch to dark theme' }));
+    expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
+    expect(localStorage.getItem('careercompass-theme')).toBe('dark');
+  });
+  it('displays a real failure state when the API client rejects', async () => {
+    vi.mocked(healthApi.getHealth).mockRejectedValueOnce(new Error('connection refused'));
+    renderApp('/app');
+    expect(await screen.findByRole('alert')).toHaveTextContent('The backend could not be reached.');
+    expect(screen.getByText('API offline')).toBeVisible();
+  });
+});

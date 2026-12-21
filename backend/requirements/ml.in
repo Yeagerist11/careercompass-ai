@@ -1,0 +1,8 @@
+# Optional local NLP and offline experiment dependencies. No model is downloaded.
+spacy>=3.8,<4
+sentence-transformers>=5,<6
+scikit-learn>=1.6,<2
+numpy>=2,<3
+pandas>=2.2,<4
+mlflow>=3,<4
+openai>=2,<3

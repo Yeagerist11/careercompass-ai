@@ -1,0 +1,9 @@
+{
+  "version": "v1",
+  "weights": {
+    "required": 55,
+    "preferred": 15,
+    "semantic": 20,
+    "experience": 10
+  }
+}
