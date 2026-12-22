@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { registerCandidate } from './fixture';
 
 test('live workspace connects to Django and supports navigation and theme', async ({
   page,
@@ -7,7 +8,11 @@ test('live workspace connects to Django and supports navigation and theme', asyn
   const readiness = page.waitForResponse((response) =>
     response.url().endsWith('/api/v1/health/ready/'),
   );
-  await page.goto('/app');
+  await registerCandidate(page, 'shell');
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Dashboard' })
+    .click();
   expect((await health).status()).toBe(200);
   expect((await readiness).status()).toBe(200);
   await expect(page.getByText('API connected', { exact: true })).toBeVisible();
@@ -20,7 +25,9 @@ test('live workspace connects to Django and supports navigation and theme', asyn
     .getByRole('link', { name: 'My Profile' })
     .click();
   await expect(page.getByRole('heading', { name: 'My Profile', exact: true })).toBeVisible();
-  await expect(page.getByText('My Profile is in development')).toBeVisible();
+  await expect(
+    page.getByRole('heading', { name: 'Personal and professional information' }),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await page.setViewportSize({ width: 375, height: 812 });

@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import {
   Compass,
+  LogOut,
   Menu,
   Moon,
   PanelLeftClose,
@@ -13,6 +14,7 @@ import { Link, NavLink, Outlet } from 'react-router';
 import { modules } from './navigation';
 import { useTheme } from '../components/theme';
 import { useApiStatus } from '../services/useApiStatus';
+import { errorMessage, logout, useAuth } from '../services/auth';
 
 export type ShellContext = ReturnType<typeof useApiStatus>;
 
@@ -51,6 +53,9 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
 
 export function Shell() {
   const [collapsed, setCollapsed] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
+  const [logoutError, setLogoutError] = useState('');
+  const { user } = useAuth();
   const mobileMenu = useRef<HTMLDialogElement>(null);
   const { dark, setTheme } = useTheme();
   const status = useApiStatus();
@@ -60,6 +65,17 @@ export function Shell() {
       : status.connection === 'connected'
         ? 'API connected'
         : 'API offline';
+  async function signOut() {
+    setSigningOut(true);
+    setLogoutError('');
+    try {
+      await logout();
+    } catch (error) {
+      setLogoutError(errorMessage(error));
+    } finally {
+      setSigningOut(false);
+    }
+  }
   return (
     <div className={`app-shell${collapsed ? ' collapsed' : ''}`}>
       <a className="skip-link" href="#main-content">
@@ -79,7 +95,7 @@ export function Shell() {
         <Navigation />
         <div className="sidebar-note">
           <span className="stage-dot" />
-          <span className="nav-label">Setup workspace</span>
+          <span className="nav-label">Career workspace</span>
         </div>
       </aside>
       <dialog ref={mobileMenu} className="mobile-dialog" aria-label="Navigation">
@@ -127,9 +143,27 @@ export function Shell() {
             >
               {dark ? <Sun size={19} /> : <Moon size={19} />}
             </button>
+            <Link to="/app/profile" className="header-user" aria-label="My account">
+              {user?.display_name}
+            </Link>
+            <button
+              type="button"
+              className="icon-button"
+              aria-label="Sign out"
+              title="Sign out"
+              disabled={signingOut}
+              onClick={() => void signOut()}
+            >
+              <LogOut size={19} />
+            </button>
           </div>
         </header>
         <main className="main-content" id="main-content">
+          {logoutError && (
+            <p role="alert" className="form-error">
+              {logoutError} Please retry sign out.
+            </p>
+          )}
           <Outlet context={status} />
         </main>
       </div>

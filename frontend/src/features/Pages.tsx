@@ -1,4 +1,4 @@
-import { ArrowRight, CheckCircle2, Compass, Database, Server, Wrench } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Compass, Database, Server } from 'lucide-react';
 import { Link, useOutletContext } from 'react-router';
 import { modules } from '../app/navigation';
 import type { CareerModule } from '../app/navigation';
@@ -6,31 +6,79 @@ import type { ShellContext } from '../app/Shell';
 import { EmptyState, ErrorState, LoadingState } from '../components/Feedback';
 import { useTheme } from '../components/theme';
 import type { Theme } from '../components/theme';
+import { useAuth } from '../services/auth';
+import { completion } from './profiles/api';
+import { useProfileData } from './profiles/useProfileData';
+import { ChangePasswordForm, DeleteAccountForm } from './auth/AuthPages';
 
 export function Dashboard() {
   const { connection, database, refresh } = useOutletContext<ShellContext>();
+  const { user } = useAuth();
+  const data = useProfileData(false);
+  const progress = completion(data.profile);
+  const role = data.roles.find((item) => item.id === data.profile?.primary_role_id);
   return (
     <>
       <header className="page-heading">
         <div>
-          <p className="eyebrow">Development workspace</p>
           <h1>Dashboard</h1>
-          <p>CareerCompass AI is being set up for your career development workflow.</p>
+          <p>Manage your career profile and explore your next steps.</p>
         </div>
-        <span className="stage-label">Stage 3 · Setup</span>
+        <Link className="secondary-button" to="/app/profile">
+          My Profile
+        </Link>
       </header>
       <section className="welcome-panel">
         <div className="welcome-icon">
           <Compass size={28} aria-hidden="true" />
         </div>
         <div>
-          <h2>Understand your skills. Build your career.</h2>
-          <p>
-            Explore the workspace structure. Career features will become available as implementation
-            progresses.
-          </p>
+          <h2>Welcome, {user?.display_name}</h2>
+          <p>Build a complete profile to prepare for future job matching and skill-gap analysis.</p>
         </div>
       </section>
+      {data.loading && !data.loaded ? (
+        <LoadingState label="Loading profile summary…" />
+      ) : data.error ? (
+        <ErrorState message={data.error} retry={() => void data.reload()} />
+      ) : (
+        <>
+          <div className="dashboard-summary">
+            <section className="card">
+              <h2>Target career role</h2>
+              <p className="summary-value">{role?.title || 'Not selected'}</p>
+              <p className="card-detail">Your saved primary career goal.</p>
+            </section>
+            <section className="card">
+              <h2>Profile completion</h2>
+              <p className="summary-value">{progress.percent}%</p>
+              <progress aria-label="Profile completion" max={100} value={progress.percent} />
+              <p className="card-detail">{progress.completed} of 5 saved milestones</p>
+            </section>
+            <section className="card">
+              <h2>Recorded skills</h2>
+              <p className="summary-value">{data.profile?.skills.length || 0}</p>
+              <p className="card-detail">Skill evidence in your profile.</p>
+            </section>
+          </div>
+          <section className="card dashboard-next">
+            <div>
+              <h2>{progress.next ? `Next: ${progress.next}` : 'Review your profile'}</h2>
+              <p className="card-detail">
+                {progress.next
+                  ? 'Complete your next saved milestone, or skip optional information.'
+                  : 'Your five profile milestones are saved.'}
+              </p>
+            </div>
+            <Link
+              className="primary-button"
+              to={progress.next ? '/app/onboarding' : '/app/profile'}
+            >
+              {data.profile ? 'Continue onboarding' : 'Start onboarding'} <ArrowRight size={17} />
+            </Link>
+          </section>
+        </>
+      )}
       <div className="dashboard-grid">
         <section className="card">
           <div className="card-title">
@@ -92,7 +140,7 @@ export function Dashboard() {
                 <h3>{title}</h3>
                 <p>{description}</p>
                 <span className="feature-footer">
-                  Planned
+                  {path === '/app/profile' ? 'Open profile' : 'Planned'}
                   <ArrowRight size={17} />
                 </span>
               </Link>
@@ -154,14 +202,14 @@ export function SettingsPage() {
           </div>
         </fieldset>
       </section>
-      <EmptyState title="Account and privacy controls">
-        Account management will be implemented with the authentication and profile features.
-      </EmptyState>
+      <ChangePasswordForm />
+      <DeleteAccountForm />
     </>
   );
 }
 
 export function Landing() {
+  const auth = useAuth();
   return (
     <div className="landing">
       <header className="landing-header">
@@ -171,15 +219,25 @@ export function Landing() {
           </span>
           CareerCompass AI
         </Link>
-        <Link to="/app" className="primary-button">
-          Open workspace <ArrowRight size={18} />
-        </Link>
+        <div className="form-actions">
+          {auth.user ? (
+            <Link to="/app" className="primary-button">
+              Open workspace <ArrowRight size={18} />
+            </Link>
+          ) : (
+            <>
+              <Link to="/login" className="secondary-button">
+                Sign in
+              </Link>
+              <Link to="/register" className="primary-button">
+                Create account <ArrowRight size={18} />
+              </Link>
+            </>
+          )}
+        </div>
       </header>
       <main className="landing-main">
         <div className="landing-copy">
-          <span className="stage-label">
-            <Wrench size={14} /> Development preview
-          </span>
           <h1>
             Understand your skills.
             <br />
@@ -191,10 +249,12 @@ export function Landing() {
             A focused workspace for reviewing your resume, matching career opportunities and
             planning what to learn next.
           </p>
-          <Link className="primary-button" to="/app">
-            Explore workspace <ArrowRight size={18} />
+          <Link className="primary-button" to={auth.user ? '/app' : '/register'}>
+            {auth.user ? 'Open workspace' : 'Build your profile'} <ArrowRight size={18} />
           </Link>
-          <p className="card-detail">Authentication and career features are planned for Stage 4.</p>
+          <p className="card-detail">
+            Profile management is available. Resume analysis and matching are planned.
+          </p>
         </div>
         <div className="landing-workflow card">
           <Compass size={36} />
@@ -212,26 +272,6 @@ export function Landing() {
           ))}
         </div>
       </main>
-    </div>
-  );
-}
-
-export function AuthPlaceholder({ registration }: { registration?: boolean }) {
-  return (
-    <div className="auth-page">
-      <Link className="brand" to="/">
-        <span className="brand-mark">
-          <Compass size={22} />
-        </span>
-        CareerCompass AI
-      </Link>
-      <section className="card auth-card">
-        <h1>{registration ? 'Create account' : 'Sign in'}</h1>
-        <p>Authentication screens and secure account flows will be implemented in Stage 4.</p>
-        <Link className="primary-button" to="/app">
-          Open development workspace
-        </Link>
-      </section>
     </div>
   );
 }

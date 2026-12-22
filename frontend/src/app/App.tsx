@@ -1,20 +1,42 @@
-import { Route, Routes } from 'react-router';
+import { useEffect } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router';
 import { Shell } from './Shell';
 import { modules } from './navigation';
-import { AuthPlaceholder, Dashboard, Landing, ModulePage, SettingsPage } from '../features/Pages';
-import { EmptyState } from '../components/Feedback';
+import { Dashboard, Landing, ModulePage, SettingsPage } from '../features/Pages';
+import { AuthPage } from '../features/auth/AuthPages';
+import { OnboardingPage, ProfilePage } from '../features/profiles/ProfilePage';
+import { EmptyState, LoadingState } from '../components/Feedback';
+import { initializeAuth, useAuth } from '../services/auth';
 import { Link } from 'react-router';
 
+function ProtectedShell() {
+  const auth = useAuth();
+  const location = useLocation();
+  if (auth.status === 'loading')
+    return (
+      <main className="auth-page">
+        <LoadingState label="Checking your session…" />
+      </main>
+    );
+  if (!auth.user) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+  return <Shell key={auth.user.id} />;
+}
+
 export function App() {
+  useEffect(() => {
+    initializeAuth();
+  }, []);
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
-      <Route path="/login" element={<AuthPlaceholder />} />
-      <Route path="/register" element={<AuthPlaceholder registration />} />
-      <Route path="/app" element={<Shell />}>
+      <Route path="/login" element={<AuthPage key="login" />} />
+      <Route path="/register" element={<AuthPage key="register" registration />} />
+      <Route path="/app" element={<ProtectedShell />}>
         <Route index element={<Dashboard />} />
+        <Route path="onboarding" element={<OnboardingPage />} />
+        <Route path="profile" element={<ProfilePage />} />
         {modules
-          .filter(({ path }) => path !== '/app')
+          .filter(({ path }) => !['/app', '/app/profile'].includes(path))
           .map((module) => (
             <Route
               key={module.path}

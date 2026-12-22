@@ -13,6 +13,29 @@ vi.mock('../src/services/api', () => ({
     .mockResolvedValue({ status: 'ready', database: 'sqlite', temporary_fallback: true }),
 }));
 
+vi.mock('../src/services/auth', () => ({
+  useAuth: () => ({
+    status: 'authenticated',
+    user: { id: 'fixture', email: 'fixture@example.invalid', display_name: 'Fixture Candidate' },
+    notice: null,
+  }),
+  initializeAuth: vi.fn(),
+  logout: vi.fn(),
+  updateUserName: vi.fn(),
+  changePassword: vi.fn(),
+  deleteAccount: vi.fn(),
+  errorMessage: () => 'Request failed',
+  login: vi.fn(),
+  register: vi.fn(),
+}));
+
+vi.mock('../src/features/profiles/api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/features/profiles/api')>()),
+  fetchProfile: vi.fn().mockResolvedValue(null),
+  fetchRoles: vi.fn().mockResolvedValue([]),
+  fetchSkills: vi.fn().mockResolvedValue([]),
+}));
+
 function renderApp(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
@@ -38,7 +61,9 @@ describe('workspace shell', () => {
       }),
     );
     expect(screen.getByRole('heading', { name: 'My Profile', level: 1 })).toBeVisible();
-    expect(screen.getByText('My Profile is in development')).toBeVisible();
+    expect(
+      await screen.findByRole('heading', { name: 'Personal and professional information' }),
+    ).toBeVisible();
   });
   it('switches the theme', async () => {
     renderApp('/app');
