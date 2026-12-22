@@ -50,6 +50,9 @@ class CandidateSkill(UUIDRecord):
     profile = models.ForeignKey("profiles.CandidateProfile", on_delete=models.CASCADE, related_name="skill_evidence")
     skill = models.ForeignKey(Skill, on_delete=models.PROTECT)
     source_type = models.CharField(max_length=20, default="manual", editable=False)
+    resume = models.ForeignKey(
+        "resumes.Resume", on_delete=models.CASCADE, null=True, blank=True, related_name="skill_evidence"
+    )
     confirmation_state = models.CharField(max_length=20, default="confirmed", editable=False)
     proficiency = models.CharField(max_length=20, choices=Proficiency.choices, default=Proficiency.UNSPECIFIED)
     note = models.CharField(max_length=500, blank=True, default="")
@@ -62,7 +65,19 @@ class CandidateSkill(UUIDRecord):
                 fields=["profile", "skill"], condition=Q(source_type="manual"), name="unique_manual_skill"
             ),
             models.CheckConstraint(
-                condition=Q(source_type="manual", confirmation_state="confirmed"), name="skill_manual_evidence_only"
+                condition=(
+                    Q(source_type="manual", confirmation_state="confirmed", resume__isnull=True)
+                    | Q(
+                        source_type="resume",
+                        confirmation_state__in=["draft", "confirmed"],
+                        resume__isnull=False,
+                        proficiency="unspecified",
+                    )
+                ),
+                name="skill_source_evidence_valid",
+            ),
+            models.UniqueConstraint(
+                fields=["profile", "skill", "resume"], condition=Q(source_type="resume"), name="unique_resume_skill"
             ),
             models.CheckConstraint(condition=Q(proficiency__in=Proficiency.values), name="skill_proficiency_valid"),
         ]

@@ -1,4 +1,5 @@
 from django.utils import timezone
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from apps.jobs.models import JobRole
@@ -9,7 +10,7 @@ from .models import CandidateProfile, Certification, Education, Project, WorkExp
 
 
 class DatedSerializer(StrictModelSerializer):
-    source_resume_id = serializers.UUIDField(read_only=True, default=None, allow_null=True)
+    source_resume_id = serializers.UUIDField(read_only=True, allow_null=True)
 
     def value(self, attrs, name):
         return attrs.get(name, getattr(self.instance, name, None))
@@ -70,7 +71,7 @@ class ProjectSerializer(DatedSerializer):
 
 
 class CertificationSerializer(StrictModelSerializer):
-    source_resume_id = serializers.UUIDField(read_only=True, default=None, allow_null=True)
+    source_resume_id = serializers.UUIDField(read_only=True, allow_null=True)
     credential_url = serializers.URLField(
         max_length=500, required=False, allow_blank=True, allow_null=True, validators=[http_url]
     )
@@ -99,7 +100,15 @@ class ProfileSerializer(StrictModelSerializer):
     experience = ExperienceSerializer(many=True, read_only=True)
     projects = ProjectSerializer(many=True, read_only=True)
     certifications = CertificationSerializer(many=True, read_only=True)
-    skills = EvidenceSummarySerializer(source="skill_evidence", many=True, read_only=True)
+    skills = serializers.SerializerMethodField()
+    summary_source_id = serializers.UUIDField(read_only=True, allow_null=True)
+
+    @extend_schema_field(EvidenceSummarySerializer(many=True))
+    def get_skills(self, instance) -> list[dict]:
+        groups = {}
+        for evidence in instance.skill_evidence.all():
+            groups.setdefault(evidence.skill_id, []).append(evidence)
+        return [EvidenceSummarySerializer(group).data for group in groups.values()]
 
     class Meta:
         model = CandidateProfile
@@ -108,6 +117,7 @@ class ProfileSerializer(StrictModelSerializer):
             "revision",
             "headline",
             "summary",
+            "summary_source_id",
             "location_preference",
             "employment_preference",
             "available_hours_per_week",

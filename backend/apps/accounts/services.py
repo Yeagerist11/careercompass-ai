@@ -143,10 +143,21 @@ def change_password(user_id, current_password, new_password):
     user.auth_sessions.filter(revoked_at__isnull=True).update(revoked_at=timezone.now(), updated_at=timezone.now())
 
 
-@transaction.atomic
 def delete_account(user_id, password):
-    user = locked_active_user(user_id)
-    if not user.check_password(password):
-        raise ValidationError({"password": ["Incorrect password."]})
-    # No resume upload exists in Phase 4.1. Existing private DB rows cascade.
-    user.delete()
+    from apps.resumes.models import ResumeStatus
+    from apps.resumes.services import finish_account_delete, recover_expired
+
+    with transaction.atomic():
+        user = locked_active_user(user_id)
+        if not user.check_password(password):
+            raise ValidationError({"password": ["Incorrect password."]})
+        recover_expired()
+        from apps.resumes.models import Resume
+
+        if Resume.objects.filter(profile__user=user, status=ResumeStatus.EXTRACTING).exists():
+            raise Conflict("Wait for resume extraction before deleting your account.")
+        user.deletion_pending = True
+        user.is_active = False
+        user.save(update_fields=["deletion_pending", "is_active", "updated_at"])
+        user.auth_sessions.filter(revoked_at__isnull=True).update(revoked_at=timezone.now())
+    return finish_account_delete(user_id)

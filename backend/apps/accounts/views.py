@@ -190,13 +190,13 @@ class MeView(APIView):
             serializer.save()
         return Response(serializer.data)
 
-    @extend_schema(request=DeleteAccountSerializer, responses={204: None})
+    @extend_schema(request=DeleteAccountSerializer, responses={204: None, 202: None})
     def delete(self, request):
         require_csrf(request)
         serializer = DeleteAccountSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
-        services.delete_account(request.user.pk, **serializer.validated_data)
-        return clear_cookie(Response(status=204))
+        removed = services.delete_account(request.user.pk, **serializer.validated_data)
+        return clear_cookie(Response(status=204 if removed else 202))
 
 
 class PasswordView(APIView):

@@ -17,6 +17,9 @@ class CandidateProfile(UUIDRecord):
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="candidate_profile")
     headline = models.CharField(max_length=160, blank=True, default="")
     summary = models.TextField(blank=True, default="", validators=[MaxLengthValidator(4000)])
+    summary_source = models.ForeignKey(
+        "resumes.Resume", on_delete=models.SET_NULL, null=True, blank=True, related_name="+"
+    )
     location_preference = models.CharField(max_length=120, blank=True, default="")
     employment_preference = models.CharField(
         max_length=30, choices=EmploymentPreference.choices, default=EmploymentPreference.UNSPECIFIED
@@ -62,6 +65,9 @@ def ordered_dates(name):
 
 class Education(UUIDRecord):
     profile = models.ForeignKey(CandidateProfile, on_delete=models.CASCADE, related_name="education")
+    source_resume = models.ForeignKey(
+        "resumes.Resume", on_delete=models.CASCADE, null=True, blank=True, related_name="education"
+    )
     institution = models.CharField(max_length=200)
     qualification = models.CharField(max_length=160)
     field = models.CharField(max_length=120, blank=True, default="")
@@ -76,6 +82,9 @@ class Education(UUIDRecord):
 
 class WorkExperience(UUIDRecord):
     profile = models.ForeignKey(CandidateProfile, on_delete=models.CASCADE, related_name="experience")
+    source_resume = models.ForeignKey(
+        "resumes.Resume", on_delete=models.CASCADE, null=True, blank=True, related_name="experience"
+    )
     organization = models.CharField(max_length=200)
     title = models.CharField(max_length=160)
     description = models.TextField(blank=True, default="", validators=[MaxLengthValidator(4000)])
@@ -96,6 +105,9 @@ class WorkExperience(UUIDRecord):
 
 class Project(UUIDRecord):
     profile = models.ForeignKey(CandidateProfile, on_delete=models.CASCADE, related_name="projects")
+    source_resume = models.ForeignKey(
+        "resumes.Resume", on_delete=models.CASCADE, null=True, blank=True, related_name="projects"
+    )
     title = models.CharField(max_length=160)
     description = models.TextField(blank=True, default="", validators=[MaxLengthValidator(4000)])
     url = models.URLField(max_length=500, null=True, blank=True)
@@ -110,6 +122,9 @@ class Project(UUIDRecord):
 
 class Certification(UUIDRecord):
     profile = models.ForeignKey(CandidateProfile, on_delete=models.CASCADE, related_name="certifications")
+    source_resume = models.ForeignKey(
+        "resumes.Resume", on_delete=models.CASCADE, null=True, blank=True, related_name="certifications"
+    )
     name = models.CharField(max_length=160)
     issuer = models.CharField(max_length=160, blank=True, default="")
     issued_on = models.DateField(null=True, blank=True)

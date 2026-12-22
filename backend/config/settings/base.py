@@ -109,6 +109,7 @@ FILE_UPLOAD_PERMISSIONS = 0o600
 FILE_UPLOAD_DIRECTORY_PERMISSIONS = 0o700
 DATA_UPLOAD_MAX_MEMORY_SIZE = 6 * 1024 * 1024
 FILE_UPLOAD_MAX_MEMORY_SIZE = 1024 * 1024
+RESUME_MAX_BYTES = min(5 * 1024 * 1024, max(1, int(os.getenv("RESUME_MAX_BYTES", "5242880"))))
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = "DENY"
 SESSION_COOKIE_HTTPONLY = True
@@ -131,6 +132,8 @@ REST_FRAMEWORK = {
         "refresh": "30/min",
         "refresh_session": "30/min",
         "sensitive": "5/min",
+        "resume_upload": "10/hour",
+        "resume_extract": "20/hour",
     },
     "EXCEPTION_HANDLER": "config.api.structured_exception_handler",
     "DEFAULT_PAGINATION_CLASS": "config.api.StandardPagination",
@@ -140,8 +143,8 @@ REST_FRAMEWORK = {
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "CareerCompass API",
-    "DESCRIPTION": "Phase 4.1 health, authentication and candidate profile API.",
-    "VERSION": "0.2.0",
+    "DESCRIPTION": "Phase 4.2 health, authentication, profiles and private resume analysis API.",
+    "VERSION": "0.3.0",
     "SERVE_INCLUDE_SCHEMA": False,
 }
 LOGGING = {

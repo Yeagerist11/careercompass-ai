@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from config.api import StrictSerializer
@@ -12,7 +13,7 @@ class SkillSerializer(serializers.ModelSerializer):
 
 
 class EvidenceSerializer(serializers.ModelSerializer):
-    resume_id = serializers.UUIDField(allow_null=True, default=None)
+    resume_id = serializers.UUIDField(allow_null=True)
     attempt_id = serializers.UUIDField(allow_null=True, default=None)
 
     class Meta:
@@ -21,14 +22,26 @@ class EvidenceSerializer(serializers.ModelSerializer):
 
 
 class EvidenceSummarySerializer(serializers.Serializer):
-    skill = SkillSerializer()
-    strength = serializers.FloatField(default=0.75)
-    status = serializers.CharField(default="self_reported")
+    skill = serializers.SerializerMethodField()
+    strength = serializers.SerializerMethodField()
+    status = serializers.SerializerMethodField()
     evidence = serializers.SerializerMethodField()
     assessment_score = serializers.FloatField(allow_null=True, default=None)
 
     def get_evidence(self, instance) -> list[dict]:
-        return [EvidenceSerializer(instance).data]
+        return EvidenceSerializer(instance if isinstance(instance, list) else [instance], many=True).data
+
+    @extend_schema_field(SkillSerializer)
+    def get_skill(self, instance) -> dict:
+        return SkillSerializer((instance[0] if isinstance(instance, list) else instance).skill).data
+
+    def get_strength(self, instance) -> float:
+        values = instance if isinstance(instance, list) else [instance]
+        return max(0.75 if item.confirmation_state == "confirmed" else 0.5 for item in values)
+
+    def get_status(self, instance) -> str:
+        values = instance if isinstance(instance, list) else [instance]
+        return "self_reported" if any(item.source_type == "manual" for item in values) else "resume_reported"
 
 
 class AddSkillSerializer(StrictSerializer):

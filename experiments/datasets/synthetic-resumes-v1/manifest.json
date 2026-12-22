@@ -1,0 +1,95 @@
+[
+  {
+    "file": "dev-data-science.docx",
+    "split": "development",
+    "skills": [
+      "communication",
+      "pandas",
+      "postgresql",
+      "python",
+      "scikit-learn",
+      "statistics"
+    ]
+  },
+  {
+    "file": "dev-full-stack.pdf",
+    "split": "development",
+    "skills": [
+      "csharp",
+      "dotnet",
+      "javascript",
+      "nodejs",
+      "react",
+      "sql"
+    ]
+  },
+  {
+    "file": "graduate.pdf",
+    "split": "held_out_synthetic",
+    "skills": [
+      "machine-learning",
+      "numpy",
+      "pandas",
+      "python",
+      "r",
+      "scikit-learn"
+    ]
+  },
+  {
+    "file": "analyst.docx",
+    "split": "held_out_synthetic",
+    "skills": [
+      "excel",
+      "postgresql",
+      "power-bi",
+      "sql"
+    ]
+  },
+  {
+    "file": "ml-engineer.pdf",
+    "split": "held_out_synthetic",
+    "skills": [
+      "mlflow",
+      "nlp",
+      "python",
+      "pytorch",
+      "tensorflow"
+    ]
+  },
+  {
+    "file": "mlops-engineer.docx",
+    "split": "held_out_synthetic",
+    "skills": [
+      "aws",
+      "ci-cd",
+      "docker",
+      "kubernetes",
+      "mlops",
+      "terraform"
+    ]
+  },
+  {
+    "file": "full-stack.pdf",
+    "split": "held_out_synthetic",
+    "skills": [
+      "django",
+      "drf",
+      "javascript",
+      "nodejs",
+      "postgresql",
+      "react"
+    ]
+  },
+  {
+    "file": "software-developer.docx",
+    "split": "held_out_synthetic",
+    "skills": [
+      "cpp",
+      "csharp",
+      "dotnet",
+      "git",
+      "go",
+      "javascript"
+    ]
+  }
+]

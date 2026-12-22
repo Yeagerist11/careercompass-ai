@@ -75,7 +75,10 @@ class ProfileView(APIView):
         services.check_revision(request, profile)
         serializer = ProfileSerializer(profile, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)
-        serializer.save()
+        summary_changed = (
+            "summary" in serializer.validated_data and serializer.validated_data["summary"] != profile.summary
+        )
+        serializer.save(**({"summary_source": None} if summary_changed else {}))
         services.advance(profile)
         return profile_response(profile)
 
@@ -185,6 +188,14 @@ class SkillList(OwnedListCreate):
 
     def get_queryset(self):
         return super().get_queryset().select_related("skill")
+
+    def list(self, request, *args, **kwargs):
+        get_object_or_404(CandidateProfile, user=request.user)
+        groups = {}
+        for evidence in self.get_queryset():
+            groups.setdefault(evidence.skill_id, []).append(evidence)
+        page = self.paginate_queryset(list(groups.values()))
+        return self.get_paginated_response(self.get_serializer(page, many=True).data)
 
     @extend_schema(request=AddSkillSerializer, responses={201: EvidenceSummarySerializer}, parameters=[REVISION_HEADER])
     @transaction.atomic
