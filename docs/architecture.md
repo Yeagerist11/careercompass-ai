@@ -1,6 +1,6 @@
 # System architecture — Stage 2 plan
 
-**Status** — Stage 2 design owner-approved. Stage 3 provides the frontend shell, ten Django app foundations, the custom user model, health endpoints and ML configuration. Career feature implementation remains gated by Stage 4 approval.
+**Status** — Phase 4.1 implements account/session services and profile management, read-only role/skill catalogs, revisioned owned resources, secured frontend routing and onboarding. Stage 3 modules, health endpoints and ML config remain. Resume analysis awaits Phase 4.2 approval.
 
 ## System boundaries
 

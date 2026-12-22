@@ -1,6 +1,6 @@
 # Frontend design plan
 
-**Status** — Stage 2 interface design owner-approved. Stage 3 implements responsive shell, sidebar, mobile drawer, navigation, theme, labeled placeholder pages and actual API/readiness indicators. Later career functionality remains planned. See the [live setup screenshot](evidence/03-setup/live-dashboard.png), [low-fidelity wireframes](diagrams/wireframes.md) and [workflow diagram](diagrams/application-workflows.md).
+**Status** — Phase 4.1 implements functional login/registration, protected shell, profile/account management, five-step guided onboarding and authenticated dashboard summary. Themes and responsive navigation are retained; future module pages are explicitly planned. See the [low-fidelity wireframes](diagrams/wireframes.md) and [workflow diagram](diagrams/application-workflows.md).
 
 ## Design direction
 

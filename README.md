@@ -10,7 +10,7 @@ This is a solo project for the OpenAI x GeeksforGeeks Build with Codex competiti
 
 ## Project status
 
-Stages 1 (Understand) and 2 (Plan) are owner-approved. Stage 3 (Set Up) has a running React workspace and Django API, custom-user migration, versioned health endpoints, scoring configuration, local dependency locks, tests and Compose/CI foundations. Career feature pages are deliberately marked as planned. PostgreSQL and Docker runtime checks remain pending because the corresponding services/tools were unavailable on this workstation. The explicitly selected local SQLite fallback has been verified. Stage 4 begins after owner approval.
+Stages 1–3 are owner-approved. Stage 4 Phase 4.1 implements authentication, candidate profile management, read-only role/skill catalogs, guided onboarding and genuine profile dashboard information. Other career modules remain labeled as planned. PostgreSQL and Docker runtime checks remain pending because the corresponding services/tools were unavailable on this workstation. The explicitly selected local SQLite fallback is used for development and verification. Phase 4.2 begins after owner approval.
 
 ## Proposed MVP
 
@@ -66,7 +66,7 @@ npm.cmd ci
 npm.cmd run dev
 ```
 
-Open [http://127.0.0.1:5173/app](http://127.0.0.1:5173/app). The development dashboard performs real health and readiness requests through the Vite same-origin proxy. [API health](http://127.0.0.1:8000/api/v1/health/), [database readiness](http://127.0.0.1:8000/api/v1/health/ready/) and [Swagger UI](http://127.0.0.1:8000/api/v1/docs/) are available when the backend runs. Readiness explicitly reports SQLite as a temporary fallback.
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173). Register a synthetic account or sign in to an existing development account. New users can save personal information, then add optional education, skills, experience/projects and career goals in onboarding. Review and confirm recorded evidence if applicable. My Profile supports editing/deleting individual records, and Settings supports password changes and password-confirmed account deletion. The protected Dashboard shows actual saved target role, profile milestones and skill count. The same-origin Vite proxy continues to fetch genuine [API health](http://127.0.0.1:8000/api/v1/health/) and [database readiness](http://127.0.0.1:8000/api/v1/health/ready/) indicators. [Swagger UI](http://127.0.0.1:8000/api/v1/docs/) documents implemented operations. Readiness explicitly reports SQLite as a temporary fallback.
 
 ### PostgreSQL and Docker
 
@@ -105,12 +105,12 @@ npm.cmd run lint
 npm.cmd run typecheck
 npm.cmd test
 npm.cmd run build
-# With both development servers running and Edge available:
+# With Edge available (browser runner starts isolated servers on 8001/5174):
 $env:PLAYWRIGHT_CHANNEL='msedge'
 npm.cmd run test:browser
 ```
 
-Stage 3 observed 8 passing backend tests, 7 passing frontend unit/component tests, 1 passing live Edge browser test and a successful production frontend build. See [live dashboard screenshot](docs/evidence/03-setup/live-dashboard.png) and [setup verification evidence](docs/evidence/03-setup/verification.md). Actual PostgreSQL, Docker and remote CI runs remain pending.
+The browser tests now use separate synthetic accounts and a fresh ignored `phase41-e2e-*.sqlite3` database on port 8001, with a Vite test server on port 5174. Stop an already-running Vite server for the same project before launching the isolated suite, because Vite prevents competing dev-server instances. If automatic server teardown hangs in a managed Windows environment, use the isolated external-server commands in the [Phase 4.1 verification report](docs/evidence/04-build/phase-4.1-authentication/verification.md). The [Stage 3 setup verification](docs/evidence/03-setup/verification.md) remains historical evidence. Actual PostgreSQL, Docker and remote CI runs remain pending.
 
 ### Environment and optional ML foundation
 
@@ -143,7 +143,7 @@ The [ML scoring config](backend/ml/scoring/weights.json) stores the approved 55/
 
 Understand → Plan → Set Up → Build → Test → Debug → Review and Ship → Automate.
 
-Each stage has evidence and completion criteria. Stage 3 established the tested local foundation on `setup/stage-3`. The owner must approve Stage 4 before implementation of career features.
+Each stage has evidence and completion criteria. Stage 3 established the tested local foundation on `setup/stage-3`. Phase 4.1 uses the local `feature/authentication-profiles` branch. The owner must approve Phase 4.2 before resume-analysis implementation begins.
 
 ## Compatibility and privacy
 

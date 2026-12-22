@@ -1,6 +1,6 @@
 # PostgreSQL database design
 
-**Status** — Stage 2 schema owner-approved. Stage 3 implements only the custom User and framework migration tables, with the first migration verified on explicit development SQLite. Target PostgreSQL 17 runtime validation and remaining domain models are pending. See the [ER diagram](diagrams/entity-relationships.md).
+**Status** — Phase 4.1 implements AuthSession, JobRole, CandidateProfile, CandidateTargetRole, Education, WorkExperience, Project, Certification, Skill and CandidateSkill alongside the existing User. Initial and seed migrations were verified on SQLite. Target PostgreSQL runtime and later domain models remain pending. See the [ER diagram](diagrams/entity-relationships.md) for the full planned schema and [ADR 0005](decisions/0005-auth-profile-phase.md) for scope refinements.
 
 ## Conventions
 
@@ -10,6 +10,8 @@
 - Shared seeded catalogs (Skill, JobRole, Assessment, Question) are read-only to candidates; staff changes are controlled, versioned and audited. Retire rather than remove referenced catalog entries. Account deletion starts with session revocation and file deletion, then removes private rows.
 
 ## Models
+
+Phase 4.1 does not create Resume or AssessmentAttempt placeholder tables. Source identifiers in profile/evidence responses are null; real source FKs will be added with those modules. CandidateSkill currently has manual-only and confirmed-only check constraints, a conditional unique manual claim, and `proficiency` (`unspecified`, `beginner`, `intermediate`, `advanced`) as self-declared level. The catalog seed migrations create seven requested roles plus related technical roles and a versioned curated skill list. PostgreSQL-compatible check/foreign-key/unique/index declarations are exercised with SQLite locally; PostgreSQL execution remains pending.
 
 ### Accounts and profile
 

@@ -1,0 +1,459 @@
+Stage 3 is approved.
+
+Proceed to Stage 4 — Build.
+
+Start with Phase 4.1 only: Authentication and
+Candidate Profile Management.
+
+Read AGENTS.md, README.md, the requirements,
+architecture, database design, API design, security,
+UI design and roadmap documentation.
+
+Inspect the existing frontend, backend, tests,
+database migrations and Git history.
+
+Preserve all working Stage 3 functionality.
+
+==================================================
+1. DEVELOPMENT WORKFLOW
+==================================================
+
+Verify that the working tree is clean.
+
+Create a feature branch named:
+
+feature/authentication-profiles
+
+Base it on the completed Stage 3 implementation.
+
+Implement features incrementally and run relevant
+tests after each major change.
+
+Continue using the verified SQLite development
+fallback while maintaining PostgreSQL compatibility.
+
+Do not install system-level software.
+
+Do not proceed with other application modules
+until Phase 4.1 is complete.
+
+==================================================
+2. AUTHENTICATION BACKEND
+==================================================
+
+Implement secure authentication using the existing
+custom Django user model and JWT foundation.
+
+Features:
+
+- User registration
+- User login
+- Access token generation
+- Refresh token rotation
+- Token refresh
+- Logout and refresh token revocation
+- Retrieve authenticated user information
+- Change password
+- Account deletion
+- Password validation
+- Duplicate email validation
+
+Use the approved API contracts in docs/api-design.md.
+
+Configure appropriate authentication permissions,
+token expiration, rate limiting and error handling.
+
+Use Django's password hashing and validation.
+
+Do not store plaintext passwords.
+
+Do not expose password hashes, secrets or tokens
+in application logs.
+
+Choose and document a secure token storage strategy.
+
+Prefer short-lived access tokens held in memory
+and HttpOnly refresh cookies with appropriate
+SameSite, CSRF and Secure settings.
+
+Ensure development and production configurations
+are handled separately.
+
+==================================================
+3. CANDIDATE PROFILE BACKEND
+==================================================
+
+Implement the approved database models required for
+candidate profiles.
+
+Include, where specified in the approved design:
+
+- CandidateProfile
+- Education
+- WorkExperience
+- Project
+- Certification
+- Skill
+- CandidateSkill
+
+Implement relationships, constraints, indexes,
+validators and migration files.
+
+Candidate profile information should support:
+
+- Full name
+- Professional headline
+- Professional summary
+- Location
+- Target career role
+- Career preferences
+- Education
+- Work and internship experience
+- Projects
+- Certifications
+- Technical skills
+- Skill proficiency
+- Skill evidence source
+
+New skills entered manually must be classified
+as self-reported, not verified.
+
+Do not assign demonstrated proficiency until
+assessment evidence exists.
+
+Allow users to edit and delete their own information.
+
+Users must never be able to access or modify
+another user's private profile.
+
+==================================================
+4. REST API IMPLEMENTATION
+==================================================
+
+Implement authentication and profile endpoints
+according to the approved API documentation.
+
+Include:
+
+- Registration
+- Login
+- Token refresh
+- Logout
+- Current user
+- Password change
+- Account deletion
+- Candidate profile retrieval and update
+- Education CRUD
+- Experience CRUD
+- Project CRUD
+- Certification CRUD
+- Skill management
+
+Use Django REST Framework serializers, views,
+permissions and service-layer logic where appropriate.
+
+Validate all user inputs.
+
+Return consistent HTTP status codes and structured
+error responses.
+
+Prevent insecure direct object references.
+
+Implement authenticated ownership-based querysets.
+
+Update OpenAPI documentation and API examples.
+
+If the approved API design requires changes,
+document the justification before changing it.
+
+==================================================
+5. FRONTEND AUTHENTICATION
+==================================================
+
+Implement functional authentication pages:
+
+- Login
+- Registration
+- Change password
+
+Include:
+
+- Accessible forms
+- Password visibility controls
+- Password validation
+- Loading indicators
+- Clear API error messages
+- Successful registration feedback
+- Protected routes
+- Authentication state management
+- Token refresh handling
+- Logout
+- Session expiration handling
+
+Prevent infinite refresh loops and duplicate
+refresh requests.
+
+Redirect unauthorized users to the login page.
+
+Do not store sensitive tokens in localStorage.
+
+Use the approved frontend design system.
+
+==================================================
+6. CANDIDATE ONBOARDING
+==================================================
+
+Create a professional onboarding experience that
+guides new users through creating their profiles.
+
+Suggested steps:
+
+Step 1: Personal and professional information
+Step 2: Education
+Step 3: Skills
+Step 4: Experience and projects
+Step 5: Career goals
+
+Requirements:
+
+- Allow optional steps to be skipped.
+- Save legitimate profile data through the API.
+- Support editing previously entered information.
+- Show meaningful profile completion progress.
+- Never create false experience or qualifications.
+
+Include career role examples such as:
+
+- Data Scientist
+- Data Analyst
+- Machine Learning Engineer
+- MLOps Engineer
+- Software Developer
+- Full Stack Developer
+- Business Analyst
+
+Use actual backend-supported data and validation.
+
+==================================================
+7. MY PROFILE PAGE
+==================================================
+
+Create a professional candidate profile page.
+
+Include editable sections for:
+
+- Personal information
+- Professional summary
+- Career preferences
+- Education
+- Work experience
+- Projects
+- Certifications
+- Technical skills
+
+Add appropriate CRUD controls for each section.
+
+Display self-reported skills separately from
+demonstrated skills.
+
+Do not display invented verified qualifications,
+assessment results or compatibility scores.
+
+Include meaningful empty states for new users.
+
+==================================================
+8. DASHBOARD INTEGRATION
+==================================================
+
+Update the existing dashboard to display genuine
+authenticated user information.
+
+Include:
+
+- Personalized welcome
+- Target career role
+- Profile completion
+- Number of recorded skills
+- Next recommended onboarding action
+
+Keep future modules clearly marked as unfinished.
+
+Do not display fabricated job matches, readiness
+scores, interview results or ML predictions.
+
+==================================================
+9. UI/UX REQUIREMENTS
+==================================================
+
+Maintain the approved original professional
+SaaS interface and design system.
+
+Ensure:
+
+- Consistent typography
+- Responsive layouts
+- Accessible forms
+- Light and dark mode
+- Keyboard navigation
+- Validation messages
+- Loading states
+- Error states
+- Empty states
+- Clear navigation
+
+Avoid excessive gradients, unnecessary animation
+and decorative dashboard elements.
+
+Verify the interface at desktop and mobile sizes.
+
+==================================================
+10. AUTOMATED TESTING
+==================================================
+
+Write backend tests covering:
+
+- Successful registration
+- Duplicate email rejection
+- Weak password rejection
+- Successful login
+- Invalid credentials
+- Token refresh
+- Refresh token rotation and revocation
+- Logout
+- Unauthorized API access
+- User profile creation and update
+- Education CRUD
+- Experience CRUD
+- Project CRUD
+- Certification CRUD
+- Skill management
+- Cross-user access prevention
+- Account deletion behavior
+
+Write frontend tests covering:
+
+- Registration and login form validation
+- Authentication flow
+- Protected routes
+- Expired session behavior
+- Profile form submission
+- API failure handling
+
+Add at least one end-to-end test covering:
+
+Registration -> Login -> Onboarding -> Profile update
+-> Logout -> Protected route verification
+
+Use isolated test data.
+
+Run all existing and newly created tests.
+
+Report actual passed, failed, skipped and
+not-executed tests.
+
+==================================================
+11. SECURITY REVIEW
+==================================================
+
+Review the implementation for:
+
+- Broken access control
+- Insecure token handling
+- CSRF exposure
+- Sensitive information leakage
+- Weak password validation
+- Incorrect input validation
+- Unrestricted profile access
+- Unsafe account deletion behavior
+
+Verify that user A cannot access, edit or delete
+user B's profile information.
+
+Do not expose private profile data through
+public endpoints.
+
+Document unresolved security limitations.
+
+==================================================
+12. VERIFICATION
+==================================================
+
+Run and verify:
+
+- Database migrations
+- Django system checks
+- Backend tests
+- Frontend tests
+- TypeScript checks
+- Frontend linting
+- Frontend production build
+- Live frontend/backend integration
+
+Manually or through browser automation verify
+the complete authentication and profile workflow.
+
+Capture screenshots using synthetic demo accounts,
+without exposing private information or tokens.
+
+Fix discovered issues using minimal changes
+and add regression tests where appropriate.
+
+==================================================
+13. COMPETITION EVIDENCE
+==================================================
+
+Create an evidence directory:
+
+docs/evidence/04-build/phase-4.1-authentication/
+
+Document:
+
+- Implementation objectives
+- Actual Codex capabilities used
+- Prompts used
+- Architecture decisions
+- Files created or modified
+- Commands executed
+- Errors and root causes
+- Tests performed
+- Verification results
+- Screenshots
+- Associated Git commits
+
+Update docs/evidence/codex-usage-log.md.
+
+Record model and reasoning effort only if
+verifiable. Otherwise request human confirmation.
+
+Do not fabricate evidence.
+
+Create meaningful local Git commits after
+successful verification.
+
+Do not push, merge or publish without approval.
+
+==================================================
+14. COMPLETION REPORT
+==================================================
+
+Provide a structured completion report containing:
+
+1. Backend features implemented
+2. Frontend features implemented
+3. Database models and migrations created
+4. API endpoints implemented
+5. Authentication workflow
+6. Security measures
+7. Tests and actual results
+8. Screenshots
+9. Git branch and commit hashes
+10. Remaining limitations
+11. Files created or modified
+12. Instructions to demonstrate the workflow
+
+Stop after Phase 4.1.
+
+Wait for my approval before proceeding to
+Phase 4.2 — Intelligent Resume Analyzer.
+
+Begin now.

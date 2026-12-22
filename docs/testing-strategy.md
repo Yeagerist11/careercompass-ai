@@ -1,6 +1,6 @@
 # Testing strategy
 
-**Status** — Stage 2 test plan owner-approved. Stage 3 setup verification passed 8 backend smoke tests on isolated SQLite, 7 frontend unit/component tests and 1 live Edge browser integration test. Full domain, PostgreSQL, security and evaluation tests remain planned. See [Stage 3 results](evidence/03-setup/verification.md). Later feature/test evidence belongs under docs/evidence/05-test and 06-debug.
+**Status** — Stage 2 test plan owner-approved. Phase 4.1 verification passed 24 backend tests on isolated SQLite, 13 frontend unit/component tests and 2 live Edge browser integration tests. Authentication and candidate profile coverage includes token/CSRF lifecycle, validation, ownership, revision conflicts, CRUD, onboarding, password change and account deletion. PostgreSQL concurrency, deployment security checks and later domain/evaluation tests remain pending. See [Phase 4.1 results](evidence/04-build/phase-4.1-authentication/verification.md) and [Stage 3 results](evidence/03-setup/verification.md). Later feature/test evidence belongs under docs/evidence/05-test and 06-debug.
 
 ## Test layers and proposed tooling
 

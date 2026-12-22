@@ -1,6 +1,8 @@
 # Environment, deployment and CI/CD plan
 
-**Status** — Stage 3 local setup verified on 21 December 2026, with PostgreSQL/Docker runtime and remote CI verification pending. Later deployment decisions remain proposals. See [README setup instructions](../README.md) and [actual verification evidence](evidence/03-setup/verification.md).
+**Status** — Stage 3 local setup and Phase 4.1 development migrations were verified on SQLite. PostgreSQL/Docker runtime and remote CI verification remain pending. Later deployment decisions remain proposals. See [README setup instructions](../README.md) and [actual Stage 3 verification evidence](evidence/03-setup/verification.md).
+
+Phase 4.1 adds a database-backed session table and profile/catalog migrations. Run `python manage.py migrate` before restarting the backend. For production settings provision the shared database-backed throttling cache with `python manage.py createcachetable` as part of approved deployment setup. Browser authentication uses loopback HTTP cookies in development and Secure cookies with HTTPS in production. The isolated browser suite uses a separate SQLite file and ports 8001/5174; user development records are independent. Use the [README setup instructions](../README.md) for actual startup commands.
 
 ## Actual Stage 3 setup results
 

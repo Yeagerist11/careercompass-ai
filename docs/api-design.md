@@ -1,12 +1,12 @@
 # API design — /api/v1/
 
-**Status** — Stage 2 contract owner-approved. Stage 3 implements Django REST Framework and Swagger/OpenAPI plus `GET /api/v1/health/` (liveness), `GET /api/v1/health/live/` (alias) and `GET /api/v1/health/ready/` (database check returning 503 when unavailable and an explicit SQLite fallback flag). Career and authentication endpoints below remain planned. All paths are relative to /api/v1/ and include trailing slashes. JSON uses snake_case, UUID strings, ISO 8601 dates/UTC timestamps, numbers for scores and null for unknown. File upload is multipart.
+**Status** — Phase 4.1 implements the authentication, catalog and candidate profile endpoints below. Stage 3 health, readiness and Swagger/OpenAPI routes remain available. Later career modules remain planned. See [Phase 4.1 contract refinements](decisions/0005-auth-profile-phase.md). All paths are relative to /api/v1/ and include trailing slashes. JSON uses snake_case, UUID strings, ISO 8601 dates/UTC timestamps, numbers for scores and null for unknown. File upload is multipart in the later resume phase.
 
 ## Shared contracts
 
 - Public = no bearer required, CSRF enforced for browser auth mutations. Session = refresh cookie with valid CSRF header and origin, with logout allowed to clear an expired/missing cookie. Owner = bearer access JWT plus active session; derive profile from request.user, never accept user_id/profile_id from client. All nested resource IDs resolve within that profile and parent. Catalog = bearer session with read-only active published data. A foreign or nonexistent private ID is 404; unauthenticated 401, forbidden action/CSRF 403. Authenticated endpoints use authorization before reading/parsing large bodies.
 - Every JSON write accepts only defined writable fields, validates enums/lengths/FKs/date ordering against [database-design.md](database-design.md) and rejects unknown or read-only fields (400). Invalid state, outdated revision, duplicate active attempt or concurrent modification returns 409. Unsupported media 415, excessive content 413, well-formed but unscorable/unsupported content 422, throttled 429 with Retry-After, transient bounded-work failure 503. Unexpected failures return generic 500 with request ID.
-- Mutation of profile or its independent child records requires If-Match: "profile:N"; job/requirements mutation uses If-Match: "job:N". Server returns current revision in success body and ETag on profile/job GET. Missing required precondition = 428; stale = 409. Lock parent, validate revision and apply change atomically. Resume confirmation also checks analysis_revision. DELETE uses appropriate revision header where applicable. Attempt submissions and task completions are independently idempotent.
+- Mutation of profile or its independent child records requires If-Match: "profile:N"; job/requirements mutation uses If-Match: "job:N". Aggregate profile responses include current revision and ETag. Child mutation responses include the updated parent ETag (also for 204); reload the aggregate for the complete current state. Missing required precondition = 428; stale = 409. Lock parent, validate revision and apply change atomically. Resume confirmation also checks analysis_revision. DELETE uses appropriate revision header where applicable. Attempt submissions and task completions are independently idempotent.
 - Single objects returned directly. Lists use {count,next,previous,results:[...]} with page and page_size (default 20, max 100), stable secondary ID sort. POST create = 201, ordinary action = 200, delete = 204 or 202 for pending private-file cleanup. Error payload for all rows is {error:{code,message,fields:{field:[message]}},request_id}. Specific error cases in each row supplement the shared rules.
 - All tokens/credentials and private results are Cache-Control: no-store. Access token in memory only. Refresh cookie HttpOnly, Secure in HTTPS, SameSite=Lax, path /api/v1/auth/. Browser bootstraps CSRF via GET, sends X-CSRFToken on login/register/refresh/logout. Logout revokes session and clears cookie. Axios retries once after coordinated refresh. See [security.md](security.md).
 
@@ -24,7 +24,7 @@ Compact schema names below define response structures. Collections use the list 
 | Project | id, title, description, url, start_date, end_date, source_resume_id |
 | Certification | id, name, issuer, issued_on, expires_on, credential_url, source_resume_id |
 | Skill / Role | Skill {id,slug,name,category,active}; Role {id,slug,title,description} |
-| EvidenceSummary | skill:Skill, strength:number, status:matched/partial/missing, evidence:[{id,source_type,confirmation_state,resume_id,attempt_id}], assessment_score:number or null |
+| EvidenceSummary | skill:Skill, strength:number, status:self_reported in Phase 4.1, evidence:[{id,source_type,confirmation_state,proficiency,note,resume_id,attempt_id}], assessment_score:number or null. Matching-specific status is reserved for the later matching/gap modules. |
 | Resume | id, original_name, media_type, size_bytes, status, analysis_revision, error_code, created_at |
 | Analysis | resume:Resume, draft:{education:[],experience:[],projects:[],certifications:[],skills:[{skill_id,source_excerpt,confidence_label}],missing_sections:[],suggestions:[],warnings:[]} or null |
 | Job | id, role_id, title, company, body, requirements_state, requirements:[Requirement], min_experience_months, experience_context, responsibilities, revision |
@@ -49,10 +49,11 @@ Compact schema names below define response structures. Collections use the list 
 | POST | auth/register/ | Public + CSRF | {email,password,display_name} | 201 Auth + refresh cookie | Valid normalized email, password validators, unique email (409 generic account error); creates user/session only. |
 | POST | auth/login/ | Public + CSRF | {email,password} | 200 Auth + refresh cookie | Invalid credentials/inactive/deleting = generic 401; login throttle, session creation. |
 | POST | auth/refresh/ | Session | empty JSON, refresh cookie | 200 Auth + rotated cookie | Signature, type, sid, expiry, current JTI and active user/session; invalid/reused token 401 and revoke compromised session. |
-| POST | auth/logout/ | Session | empty JSON, refresh cookie | 204 + cleared cookie | Revoke matching session if valid; idempotently clear cookie even if missing/expired, enforce CSRF and origin. |
+| POST | auth/logout/ | Session or optional Owner | empty JSON, refresh cookie (bearer when available) | 204 + cleared cookie | Revoke matching session if valid, including an available access session when cookie missing; idempotently clear cookie even if missing/expired, enforce CSRF and origin. |
 | GET | auth/me/ | Owner | none | 200 User | Current user only. |
-| PATCH | auth/me/ | Owner | {display_name?,ai_advice_opt_in?} | 200 User | Current account only. Enabling requires configured provider and a disclosed consent screen; record timestamp, invalid/disabled consent 409. Off clears consent. |
-| DELETE | auth/me/ | Owner | {password} | 204 or 202 {status:"deletion_pending"} | Re-auth verify password (400 generic), atomically revoke sessions and schedule/retry private cleanup. |
+| PATCH | auth/me/ | Owner | {display_name?,ai_advice_opt_in?} | 200 User | Current account only. Phase 4.1 allows off and name edit; enabling returns 409 until provider and consent feature are ready. |
+| POST | auth/password/ | Owner + CSRF | {current_password,new_password} | 204 + cleared cookie | Recheck current password, validate new password, revoke all sessions; sign in again. |
+| DELETE | auth/me/ | Owner + CSRF | {password} | 204 (later 202 if private cleanup pending) | Re-auth verify password (400), atomic cascade of all existing account/profile/session data. Private resume-file cleanup will be introduced in the upload phase. |
 | GET | skills/ | Catalog | query q, category, page | 200 [Skill] | q<=100, valid category; only active catalog. |
 | GET | roles/ | Catalog | q, page | 200 [Role] | q<=100, active roles only. |
 
@@ -77,8 +78,16 @@ Compact schema names below define response structures. Collections use the list 
 | POST | profile/certifications/ | Owner | {name,issuer?,issued_on?,expires_on?,credential_url?} | 201 Certification | If-Match, date order and URL. |
 | GET/PATCH/DELETE | profile/certifications/{id}/ | Owner | GET/DELETE none; PATCH create fields partial | 200 Certification / 204 | Owner + parent, If-Match on writes. |
 | GET | profile/skills/ | Owner | page | 200 [EvidenceSummary] | Aggregate evidence by canonical skill. |
-| POST | profile/skills/ | Owner | {skill_id,note?} | 201 EvidenceSummary | If-Match, active catalog skill, manual source only, duplicate manual claim 409. |
-| PATCH/DELETE | profile/skills/{evidence_id}/ | Owner | PATCH {note}; DELETE none | 200 EvidenceSummary / 204 | If-Match, manual evidence only; assessment-derived evidence server-managed, resume-backed edits via confirmation or resume deletion (409 for unsupported source). |
+| POST | profile/skills/ | Owner | {skill_id,proficiency?,note?} | 201 EvidenceSummary | If-Match, active catalog skill, manual source only, proficiency unspecified/beginner/intermediate/advanced is self-declared, duplicate manual claim 409. |
+| GET/PATCH/DELETE | profile/skills/{evidence_id}/ | Owner | PATCH {proficiency?,note?}; GET/DELETE none | 200 EvidenceSummary / 204 | If-Match for writes, manual evidence only. Future assessment-derived evidence server-managed. |
+
+### Phase 4.1 example workflow
+
+1. GET `/api/v1/auth/csrf/` and send returned `csrf_token` as the `X-CSRFToken` header with cookies on register/login/refresh/logout/password change/account deletion. Example registration body: `{"email":"candidate@example.invalid","display_name":"Example Candidate","password":"Example-passphrase-2026"}`. Access JWT is returned in JSON, refresh is set only in an HttpOnly cookie. No real token appears in this documentation.
+2. GET `/api/v1/roles/?q=Data` with `Authorization: Bearer <access>` and select a returned active role ID. POST `/api/v1/profile/` with `{"headline":"Data science student","summary":"Learning analysis","employment_preference":"remote","available_hours_per_week":5}`. A new profile returns `ETag: "profile:1"`. To select a role pass its ID in both `primary_role_id` and `target_role_ids`.
+3. POST `/api/v1/profile/education/` with current `If-Match: "profile:1"` and `{"institution":"Synthetic Institute","qualification":"Computer Science","field":"Data Science"}`. The response contains the education ID and updated ETag. GET profile and use current ETag on later edits or deletions. A stale write returns 409.
+4. Choose an active `/api/v1/skills/` catalog ID and POST `/api/v1/profile/skills/` with that `skill_id` and `proficiency: "intermediate"`. Response identifies manual evidence, `status: "self_reported"`, `assessment_score: null`. No assessment-derived evidence or job score is inferred.
+5. POST `/api/v1/auth/logout/` with CSRF and cookie. The current access token and refresh session are revoked, and browser cookie is cleared.
 
 ## Resume analysis
 

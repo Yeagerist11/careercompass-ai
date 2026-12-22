@@ -1,6 +1,20 @@
 # Security and privacy plan
 
-**Status** — Stage 2 controls owner-approved. Stage 3 configures strong local keys, separate production/test settings, default authenticated DRF permissions, JWT infrastructure, restricted CORS, private media paths and metadata-safe logging defaults. JWT issuance/revocable session, owner-specific resources, deletion, parser isolation and provider controls remain planned for feature implementation and verification in Stages 4–7. Owner must approve external processing and production retention before deployment.
+**Status** — Phase 4.1 implements JWT issuance and revocable sessions, browser auth CSRF, account/profile ownership, password change and password-confirmed deletion of existing database records. Future upload/parser, model provider and backup controls remain planned. PostgreSQL/production/container verification remains pending.
+
+## Phase 4.1 security review
+
+| Area | Implemented and tested behavior | Remaining limitation |
+| --- | --- | --- |
+| Broken access control | JWT authenticates current active account and non-revoked session each request; owner-scoped child lookups and list filters, foreign IDs return 404. Tests cover A/B profile records for education, experience, projects, certifications and manual skill evidence. | Later modules require their own ownership and privacy review. |
+| Tokens | Access JWT in memory (5 min), absolute seven-day refresh validity in HttpOnly same-origin path-scoped SameSite=Lax cookie, production Secure. Session persists only hashed current refresh JTI. Rotation is transactional, replay revokes session, logout/password change/delete revoke old access. Client singleflight with origin Web Locks and in-tab serial queue. Account-switch detection rejects retry under a different user. | SQLite row locks are limited; real PostgreSQL concurrency and deployed HTTPS/proxy behavior need verification. Browsers lacking Web Locks can require re-login after simultaneous cross-tab refresh. |
+| CSRF | Django CSRF validation explicitly invoked for cookie-auth writes and sensitive password/delete operations. Masked token bootstrap, cookie/header and trusted origins checked. Backend tests reject missing CSRF and untrusted origins. | Confirm real reverse-proxy origin/TLS production config before release. |
+| Inputs and passwords | Strict writable allowlists, Django password validators, normalized unique email, bounded text, date/order and URL validation, owned role/skill catalog references, If-Match preconditions. Passwords hashed via Django. | Catalog expansion and provenance of uploaded/assessed data scheduled later. |
+| Leakage | No plaintext password, password hash, raw refresh token, or signing secret in API user objects or logs. API responses no-store; structured errors hide internal failures. No access token in localStorage; synthetic-only screenshots. | Deployment proxy/access logs and dependency/security audit remain a later release gate. |
+| Deletion | Password-confirmed transaction cascades existing owned profile rows and sessions. Wrong password rejected, unrelated account preserved. | No private uploaded files exist yet; file deletion, retry and restore suppression will be implemented with resume/storage work. |
+| Throttling | DRF registration, account/IP login, session/IP refresh and sensitive-action ceilings. Production uses Django database cache; dev/test local cache. Proxy-forwarded IP not trusted by default. | DRF counters are approximate under bursts. Provision cache table and tested proxy-level limits before public deployment. |
+
+Review references: [Django CSRF](https://docs.djangoproject.com/en/5.2/ref/csrf/), [password management](https://docs.djangoproject.com/en/5.2/topics/auth/passwords/), [Simple JWT authentication](https://django-rest-framework-simplejwt.readthedocs.io/en/latest/rest_framework_simplejwt.html), [DRF throttling](https://www.django-rest-framework.org/api-guide/throttling/). See Phase 4.1 verification evidence for executed tests.
 
 ## Trust boundaries and threat model
 
