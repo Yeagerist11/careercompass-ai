@@ -3,7 +3,7 @@
 ## Scope and collaboration
 
 - Use `docs/requirements.md` and `docs/roadmap.md` as the current scope and acceptance criteria. Record changes when the owner approves them.
-- Complete only the lifecycle stage requested by the owner. Stages 1–3 have owner approval. Stage 4 Phase 4.1 covers authentication and candidate profiles. Begin Phase 4.2 (Intelligent Resume Analyzer) only after owner approval.
+- Complete only the lifecycle stage requested by the owner. Stages 1–3 and Phase 4.1 have owner approval. Stage 4 Phase 4.2 covers the intelligent resume analyzer. Begin Phase 4.3 (ML/NLP and Explainable Job Matching) only after owner approval.
 - Work in small, independently verifiable steps. Preserve existing behavior unless an approved requirement changes it. Explain material stack changes before adopting them and record confirmed architectural decisions under `docs/decisions/`.
 - Keep the React frontend, Django API, ML/NLP subsystem and optional LLM integration modular. Reuse scoring logic across matching, gaps and simulation. Add dependencies only when justified by the approved feature.
 - Prefer moderate reasoning effort for routine implementation and higher effort for complex matching, data security and cross-module design. Use lower effort for straightforward documentation or repetitive tasks. Record actual model and reasoning settings only when verifiable.

@@ -1,6 +1,6 @@
 # Dataset and evaluation strategy
 
-**Status** — Stage 2 research and evaluation plan. Public source metadata and license pages were consulted on 21 December 2026. No datasets were downloaded, imported, labeled or benchmarked. Dataset licensing claims below reflect publisher information, not independent verification of every record's rights.
+**Status** — Phase 4.2 uses an authored [eight-document synthetic resume corpus](../experiments/datasets/synthetic-resumes-v1/README.md), with two development and six separately designated held-out synthetic fixtures. Labels were manually specified in the generator before evaluation. Actual [metrics](evidence/04-build/phase-4.2-resume-analyzer/evaluation-results.json) are for canonical skill IDs only. No external datasets were downloaded. The larger matching evaluation protocol below remains planned.
 
 ## Candidate public data sources
 

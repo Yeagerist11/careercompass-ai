@@ -1,6 +1,6 @@
 # System architecture — Stage 2 plan
 
-**Status** — Phase 4.1 implements account/session services and profile management, read-only role/skill catalogs, revisioned owned resources, secured frontend routing and onboarding. Stage 3 modules, health endpoints and ML config remain. Resume analysis awaits Phase 4.2 approval.
+**Status** — Phase 4.2 adds private resume storage, bounded local parser subprocesses, deterministic extraction/normalization, corrected drafts, explicit profile confirmation and retryable file cleanup to the Phase 4.1 account/profile services. Later matching, assessments, roadmap and simulation remain planned. See [ADR 0006](decisions/0006-resume-analysis-phase.md).
 
 ## System boundaries
 

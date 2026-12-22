@@ -1,0 +1,204 @@
+{
+  "methodology": "resume-rules-v1",
+  "dataset": "synthetic-resumes-v1",
+  "taxonomy_size": 72,
+  "splits": {
+    "development": {
+      "documents": 2,
+      "tp": 11,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9166666666666666,
+      "f1": 0.9565217391304348
+    },
+    "held_out_synthetic": {
+      "documents": 6,
+      "tp": 33,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    }
+  },
+  "documents": [
+    {
+      "file": "dev-data-science.docx",
+      "split": "development",
+      "expected": [
+        "communication",
+        "pandas",
+        "postgresql",
+        "python",
+        "scikit-learn",
+        "statistics"
+      ],
+      "extracted": [
+        "communication",
+        "pandas",
+        "postgresql",
+        "python",
+        "scikit-learn"
+      ],
+      "true_positive": 5,
+      "false_positive": 0,
+      "false_negative": 1
+    },
+    {
+      "file": "dev-full-stack.pdf",
+      "split": "development",
+      "expected": [
+        "csharp",
+        "dotnet",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql"
+      ],
+      "extracted": [
+        "csharp",
+        "dotnet",
+        "javascript",
+        "nodejs",
+        "react",
+        "sql"
+      ],
+      "true_positive": 6,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "file": "graduate.pdf",
+      "split": "held_out_synthetic",
+      "expected": [
+        "machine-learning",
+        "numpy",
+        "pandas",
+        "python",
+        "r",
+        "scikit-learn"
+      ],
+      "extracted": [
+        "machine-learning",
+        "numpy",
+        "pandas",
+        "python",
+        "r",
+        "scikit-learn"
+      ],
+      "true_positive": 6,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "file": "analyst.docx",
+      "split": "held_out_synthetic",
+      "expected": [
+        "excel",
+        "postgresql",
+        "power-bi",
+        "sql"
+      ],
+      "extracted": [
+        "excel",
+        "postgresql",
+        "power-bi",
+        "sql"
+      ],
+      "true_positive": 4,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "file": "ml-engineer.pdf",
+      "split": "held_out_synthetic",
+      "expected": [
+        "mlflow",
+        "nlp",
+        "python",
+        "pytorch",
+        "tensorflow"
+      ],
+      "extracted": [
+        "mlflow",
+        "nlp",
+        "python",
+        "pytorch",
+        "tensorflow"
+      ],
+      "true_positive": 5,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "file": "mlops-engineer.docx",
+      "split": "held_out_synthetic",
+      "expected": [
+        "aws",
+        "ci-cd",
+        "docker",
+        "kubernetes",
+        "mlops",
+        "terraform"
+      ],
+      "extracted": [
+        "aws",
+        "ci-cd",
+        "docker",
+        "kubernetes",
+        "mlops",
+        "terraform"
+      ],
+      "true_positive": 6,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "file": "full-stack.pdf",
+      "split": "held_out_synthetic",
+      "expected": [
+        "django",
+        "drf",
+        "javascript",
+        "nodejs",
+        "postgresql",
+        "react"
+      ],
+      "extracted": [
+        "django",
+        "drf",
+        "javascript",
+        "nodejs",
+        "postgresql",
+        "react"
+      ],
+      "true_positive": 6,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "file": "software-developer.docx",
+      "split": "held_out_synthetic",
+      "expected": [
+        "cpp",
+        "csharp",
+        "dotnet",
+        "git",
+        "go",
+        "javascript"
+      ],
+      "extracted": [
+        "cpp",
+        "csharp",
+        "dotnet",
+        "git",
+        "go",
+        "javascript"
+      ],
+      "true_positive": 6,
+      "false_positive": 0,
+      "false_negative": 0
+    }
+  ]
+}

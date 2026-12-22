@@ -10,7 +10,7 @@ This is a solo project for the OpenAI x GeeksforGeeks Build with Codex competiti
 
 ## Project status
 
-Stages 1–3 are owner-approved. Stage 4 Phase 4.1 implements authentication, candidate profile management, read-only role/skill catalogs, guided onboarding and genuine profile dashboard information. Other career modules remain labeled as planned. PostgreSQL and Docker runtime checks remain pending because the corresponding services/tools were unavailable on this workstation. The explicitly selected local SQLite fallback is used for development and verification. Phase 4.2 begins after owner approval.
+Stages 1–3 and Phase 4.1 are owner-approved. Stage 4 Phase 4.2 implements private PDF/DOCX resume upload, deterministic reviewable extraction, canonical skill evidence, document quality checks, corrected profile imports, resume history and deletion. Authentication, candidate profile management, onboarding and the genuine dashboard remain available. Matching and other later career modules remain planned. Local verification uses the explicit SQLite fallback; PostgreSQL and Docker execution remain pending. Phase 4.3 requires owner approval.
 
 ## Proposed MVP
 
@@ -68,6 +68,15 @@ npm.cmd run dev
 
 Open [http://127.0.0.1:5173](http://127.0.0.1:5173). Register a synthetic account or sign in to an existing development account. New users can save personal information, then add optional education, skills, experience/projects and career goals in onboarding. Review and confirm recorded evidence if applicable. My Profile supports editing/deleting individual records, and Settings supports password changes and password-confirmed account deletion. The protected Dashboard shows actual saved target role, profile milestones and skill count. The same-origin Vite proxy continues to fetch genuine [API health](http://127.0.0.1:8000/api/v1/health/) and [database readiness](http://127.0.0.1:8000/api/v1/health/ready/) indicators. [Swagger UI](http://127.0.0.1:8000/api/v1/docs/) documents implemented operations. Readiness explicitly reports SQLite as a temporary fallback.
 
+### Resume analyzer demonstration
+
+1. Sign in and open **Resume Analyzer**. Select or drop a synthetic [DOCX](experiments/datasets/synthetic-resumes-v1/dev-data-science.docx) or [PDF](experiments/datasets/synthetic-resumes-v1/dev-full-stack.pdf). The default maximum is 5 MiB (`RESUME_MAX_BYTES` can lower it).
+2. Select **Upload and analyze**. Inspect the document checks, extraction warnings and original supporting excerpts for canonical skills. Local extraction supports selectable PDF text and DOCX paragraphs/tables. Scanned documents need OCR, which is outside this phase.
+3. Correct candidate information, select the records and skills to include, and save corrections. Select **Review selected import**, then **Confirm profile import**. My Profile shows imported records and resume-reported skills with provenance.
+4. Use Resume history to open/reprocess a document or confirm deletion. Deletion removes the private file and its linked profile evidence while preserving independent data. If cleanup is pending, retry the resume deletion or use `python manage.py recover_resume_cleanup` as a local operator. Account deletion also cleans uploaded files; pending accounts remain disabled.
+
+The [Phase 4.2 verification report](docs/evidence/04-build/phase-4.2-resume-analyzer/verification.md) records the parser budgets, known layout limitations, actual tests and measured synthetic fixture evaluation. There is no external AI data transfer in this phase.
+
 ### PostgreSQL and Docker
 
 For a fresh PostgreSQL environment, run `python scripts/init_env.py` without `--sqlite`, or edit the existing local `.env` to set `DATABASE_ENGINE=postgresql`, dedicated DB name/user/password and host/port. With an approved native PostgreSQL installation, provision the dedicated development role/database and separate test role/database described in [deployment.md](docs/deployment.md). Then apply migrations using the backend command above. SQLite data is independent and is not automatically transferred.
@@ -110,7 +119,14 @@ $env:PLAYWRIGHT_CHANNEL='msedge'
 npm.cmd run test:browser
 ```
 
-The browser tests now use separate synthetic accounts and a fresh ignored `phase41-e2e-*.sqlite3` database on port 8001, with a Vite test server on port 5174. Stop an already-running Vite server for the same project before launching the isolated suite, because Vite prevents competing dev-server instances. If automatic server teardown hangs in a managed Windows environment, use the isolated external-server commands in the [Phase 4.1 verification report](docs/evidence/04-build/phase-4.1-authentication/verification.md). The [Stage 3 setup verification](docs/evidence/03-setup/verification.md) remains historical evidence. Actual PostgreSQL, Docker and remote CI runs remain pending.
+The browser tests use separate synthetic accounts, a fresh ignored `phase42-e2e-*.sqlite3` database and isolated private upload directory on port 8001, with Vite on port 5174. Stop an already-running Vite server for the same project before launching the isolated suite, because Vite prevents competing dev-server instances. If automatic server teardown hangs in a managed Windows environment, use the isolated external-server commands in the [Phase 4.2 verification report](docs/evidence/04-build/phase-4.2-resume-analyzer/verification.md). Actual PostgreSQL, Docker and remote CI runs remain pending.
+
+From `backend/`, reproduce evaluation against the committed synthetic fixtures after applying migrations:
+
+```powershell
+$env:DJANGO_SETTINGS_MODULE='config.settings.development'
+.\.venv\Scripts\python.exe -m ml.evaluation.resume_metrics ..\experiments\datasets\synthetic-resumes-v1
+```
 
 ### Environment and optional ML foundation
 
@@ -143,7 +159,7 @@ The [ML scoring config](backend/ml/scoring/weights.json) stores the approved 55/
 
 Understand → Plan → Set Up → Build → Test → Debug → Review and Ship → Automate.
 
-Each stage has evidence and completion criteria. Stage 3 established the tested local foundation on `setup/stage-3`. Phase 4.1 uses the local `feature/authentication-profiles` branch. The owner must approve Phase 4.2 before resume-analysis implementation begins.
+Each stage has evidence and completion criteria. Stage 3 established the tested local foundation on `setup/stage-3`. Owner-approved Phase 4.1 is the baseline for `feature/resume-analyzer`. The owner must approve Phase 4.3 before matching implementation begins.
 
 ## Compatibility and privacy
 

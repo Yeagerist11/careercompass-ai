@@ -1,6 +1,6 @@
 # Testing strategy
 
-**Status** — Stage 2 test plan owner-approved. Phase 4.1 verification passed 24 backend tests on isolated SQLite, 13 frontend unit/component tests and 2 live Edge browser integration tests. Authentication and candidate profile coverage includes token/CSRF lifecycle, validation, ownership, revision conflicts, CRUD, onboarding, password change and account deletion. PostgreSQL concurrency, deployment security checks and later domain/evaluation tests remain pending. See [Phase 4.1 results](evidence/04-build/phase-4.1-authentication/verification.md) and [Stage 3 results](evidence/03-setup/verification.md). Later feature/test evidence belongs under docs/evidence/05-test and 06-debug.
+**Status** — Phase 4.2 verification passed 41 backend tests on isolated SQLite, 18 frontend unit/component tests and 3 live Edge browser integration tests (62 total). Includes Phase 4.1 regression coverage, PDF/DOCX upload/parse, malformed/unsupported files and limits, canonical extraction, corrections, private storage and deletion, idempotent owner-scoped import and retryable cleanup. Eight synthetic documents were evaluated for canonical skill extraction. PostgreSQL concurrency, full deployment security checks and later domain/evaluation tests remain pending. See [Phase 4.2 results](evidence/04-build/phase-4.2-resume-analyzer/verification.md) and [Phase 4.1 results](evidence/04-build/phase-4.1-authentication/verification.md).
 
 ## Test layers and proposed tooling
 

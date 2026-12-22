@@ -1,6 +1,6 @@
 # API design — /api/v1/
 
-**Status** — Phase 4.1 implements the authentication, catalog and candidate profile endpoints below. Stage 3 health, readiness and Swagger/OpenAPI routes remain available. Later career modules remain planned. See [Phase 4.1 contract refinements](decisions/0005-auth-profile-phase.md). All paths are relative to /api/v1/ and include trailing slashes. JSON uses snake_case, UUID strings, ISO 8601 dates/UTC timestamps, numbers for scores and null for unknown. File upload is multipart in the later resume phase.
+**Status** — Phase 4.2 implements the authentication, catalog, candidate profile and resume endpoints below. Stage 3 health, readiness and Swagger/OpenAPI remain available. Later career modules remain planned. See [Phase 4.2 contract refinements](decisions/0006-resume-analysis-phase.md). All paths are relative to /api/v1/ and include trailing slashes. JSON uses snake_case, UUID strings, ISO 8601 dates/UTC timestamps, numbers for scores and null for unknown. Resume upload uses multipart.
 
 ## Shared contracts
 
@@ -24,9 +24,9 @@ Compact schema names below define response structures. Collections use the list 
 | Project | id, title, description, url, start_date, end_date, source_resume_id |
 | Certification | id, name, issuer, issued_on, expires_on, credential_url, source_resume_id |
 | Skill / Role | Skill {id,slug,name,category,active}; Role {id,slug,title,description} |
-| EvidenceSummary | skill:Skill, strength:number, status:self_reported in Phase 4.1, evidence:[{id,source_type,confirmation_state,proficiency,note,resume_id,attempt_id}], assessment_score:number or null. Matching-specific status is reserved for the later matching/gap modules. |
+| EvidenceSummary | skill:Skill, strength:number, status:self_reported or resume_reported, evidence:[{id,source_type,confirmation_state,proficiency,note,resume_id,attempt_id}], assessment_score:number or null. Group by canonical ID; strongest confirmed claim 0.75, unconfirmed resume 0.50. Matching-specific status is reserved for later modules. |
 | Resume | id, original_name, media_type, size_bytes, status, analysis_revision, error_code, created_at |
-| Analysis | resume:Resume, draft:{education:[],experience:[],projects:[],certifications:[],skills:[{skill_id,source_excerpt,confidence_label}],missing_sections:[],suggestions:[],warnings:[]} or null |
+| Analysis | resume:Resume, draft:{personal:{name,email,phone,confidence_label?},summary,education:[],experience:[],projects:[],certifications:[],skills:[{skill_id,name,category,source_excerpt,confidence_label}],sections,missing_sections:[],quality:[{key,label,passed,suggestion}],suggestions:[],warnings:[],methodology} or null. Profile includes summary_source_id when imported. |
 | Job | id, role_id, title, company, body, requirements_state, requirements:[Requirement], min_experience_months, experience_context, responsibilities, revision |
 | Requirement | id, skill_id, priority:required/preferred/unspecified, confirmed, source_excerpt |
 | Factor | key:required/preferred/semantic/experience, value:0..1 or null, active_weight:0..1, contribution:0..100, reason_code |
@@ -53,7 +53,7 @@ Compact schema names below define response structures. Collections use the list 
 | GET | auth/me/ | Owner | none | 200 User | Current user only. |
 | PATCH | auth/me/ | Owner | {display_name?,ai_advice_opt_in?} | 200 User | Current account only. Phase 4.1 allows off and name edit; enabling returns 409 until provider and consent feature are ready. |
 | POST | auth/password/ | Owner + CSRF | {current_password,new_password} | 204 + cleared cookie | Recheck current password, validate new password, revoke all sessions; sign in again. |
-| DELETE | auth/me/ | Owner + CSRF | {password} | 204 (later 202 if private cleanup pending) | Re-auth verify password (400), atomic cascade of all existing account/profile/session data. Private resume-file cleanup will be introduced in the upload phase. |
+| DELETE | auth/me/ | Owner + CSRF | {password} | 204 or 202 if private cleanup pending | Re-auth verify password (400), block active extraction (409), disable account/revoke sessions, remove private files and cascade owned rows. Retry pending cleanup using operator recovery command. |
 | GET | skills/ | Catalog | query q, category, page | 200 [Skill] | q<=100, valid category; only active catalog. |
 | GET | roles/ | Catalog | q, page | 200 [Role] | q<=100, active roles only. |
 
@@ -94,11 +94,15 @@ Compact schema names below define response structures. Collections use the list 
 | Method | URL | Auth | Request | Success response | Validation / specific errors and authorization |
 | --- | --- | --- | --- | --- | --- |
 | GET | resumes/ | Owner | page | 200 [Resume] | Current profile only. |
-| POST | resumes/ | Owner | multipart {file} | 201 Resume | 5 MiB supported PDF/DOCX, actual type/container verified, randomized private storage. 413/415/422 invalid file. |
-| POST | resumes/{id}/extract/ | Owner | empty JSON | 200 Analysis | Uploaded/failed/draft; no concurrent extraction (409), bounded parse, 422 unsupported/scanned/encrypted, 503 timeout. Extraction does not update confirmed profile. |
+| GET | resumes/limits/ | Owner | none | 200 {max_bytes,formats} | Effective upload limit and supported extensions. |
+| POST | resumes/ | Owner | multipart {file} | 201 Resume | Configurable maximum up to 5 MiB, verifies extension/signature, private random storage and checksum; full structure validated during extraction. 413/415 invalid file; 20 files per profile. Empty profile created when necessary. |
+| POST | resumes/{id}/extract/ | Owner | empty JSON | 200 Analysis | Uploaded/failed/draft/confirmed; no concurrent user extraction (409), two global leased slots, 422 malformed/empty/scanned/encrypted, 503 timeout/busy. Extraction leaves imported profile data until explicit confirmation. |
 | GET | resumes/{id}/analysis/ | Owner | none | 200 Analysis | Own resume, state and warnings even failed, draft null if not extracted. No storage key/raw text in response. |
-| POST | resumes/{id}/confirm/ | Owner | {analysis_revision,education:[],experience:[],projects:[],certifications:[],skills:[{skill_id,include:boolean,confirmation_state}],copy_to_manual?:[{kind,index}]} | 200 {profile:Profile,resume:Resume} | If-Match, validated selected arrays using corresponding manual create fields; include skill with state draft (retain unconfirmed) or confirmed, active skill IDs only; lock draft revision, atomic replacement of selected resume-backed entries, preserve independent data. Copy-to-manual references selected confirmed entry by kind (education/experience/projects/certifications/skills) and zero-based index in supplied array; preserve an existing manual claim; duplicate retry returns existing outcome or 409 on changed input. |
+| PATCH | resumes/{id}/analysis/ | Owner | {analysis_revision,personal?,summary?,education?,experience?,projects?,certifications?,skills?:[{skill_id}]} | 200 Analysis | Strict input, active skill IDs, validated corrected record arrays and stale-revision 409; advances analysis revision and recomputes checklist. No profile mutation. |
+| POST | resumes/{id}/confirm/ | Owner | {analysis_revision,education:[],experience:[],projects:[],certifications:[],skills:[{skill_id,include:boolean,confirmation_state}],include_summary?,copy_to_manual?:[{kind,index}]} | 200 {profile:Profile,resume:Resume,duplicates_skipped} | If-Match, selected validated records and skills, atomic replacement of this resume's evidence, independent records retained. Selected summary fills blank/same-source summary. Optional independent copies by record kind and index. Identical confirmed revision/payload retry returns current aggregate without advancing revision; changed confirmed payload first requires a new draft revision. |
 | DELETE | resumes/{id}/ | Owner | none | 204 or 202 {status:"deleting"} | Lock owner resume/profile, extraction in progress 409, immediately block access, delete file and derived rows, invalidate snapshots. Pending cleanup retryable. |
+
+Example review sequence using an authenticated client: `POST resumes/` with multipart file, `POST resumes/{id}/extract/` with `{}`, then `PATCH resumes/{id}/analysis/` with `{"analysis_revision":1,"summary":"Reviewed synthetic candidate summary"}`. Fetch `GET profile/` for its current ETag. Confirm selected records with `POST resumes/{id}/confirm/` and `If-Match: "profile:1"` using the returned analysis revision and selected actual catalog UUIDs, for example `{"analysis_revision":2,"skills":[],"include_summary":true}`. The response contains persisted profile data and the new ETag. A failed extraction is visible via `GET resumes/{id}/analysis/` and remains retryable.
 
 ## Jobs, matching, gaps and simulator
 

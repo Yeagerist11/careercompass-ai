@@ -1,6 +1,6 @@
 # Frontend design plan
 
-**Status** — Phase 4.1 implements functional login/registration, protected shell, profile/account management, five-step guided onboarding and authenticated dashboard summary. Themes and responsive navigation are retained; future module pages are explicitly planned. See the [low-fidelity wireframes](diagrams/wireframes.md) and [workflow diagram](diagrams/application-workflows.md).
+**Status** — Phase 4.2 adds the functional Resume Analyzer with drag/drop and file chooser, upload/processing status, resume history, document checklist, extracted evidence, editable and selectable candidate information, prioritized suggestions and confirmed profile synchronization. Profile displays resume-reported evidence separately from manual and demonstrated evidence. The light/dark design system and responsive shell remain in use; later module pages remain planned. See the [observed screenshots](evidence/04-build/phase-4.2-resume-analyzer/verification.md), [wireframes](diagrams/wireframes.md) and [workflow diagram](diagrams/application-workflows.md).
 
 ## Design direction
 

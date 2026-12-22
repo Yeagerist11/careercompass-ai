@@ -1,8 +1,10 @@
 # Environment, deployment and CI/CD plan
 
-**Status** — Stage 3 local setup and Phase 4.1 development migrations were verified on SQLite. PostgreSQL/Docker runtime and remote CI verification remain pending. Later deployment decisions remain proposals. See [README setup instructions](../README.md) and [actual Stage 3 verification evidence](evidence/03-setup/verification.md).
+**Status** — Stage 3 local setup and Phase 4.2 development migrations were verified on SQLite. PostgreSQL/Docker runtime and remote CI verification remain pending. Later deployment decisions remain proposals. See [README setup instructions](../README.md) and [Phase 4.2 verification](evidence/04-build/phase-4.2-resume-analyzer/verification.md).
 
 Phase 4.1 adds a database-backed session table and profile/catalog migrations. Run `python manage.py migrate` before restarting the backend. For production settings provision the shared database-backed throttling cache with `python manage.py createcachetable` as part of approved deployment setup. Browser authentication uses loopback HTTP cookies in development and Secure cookies with HTTPS in production. The isolated browser suite uses a separate SQLite file and ports 8001/5174; user development records are independent. Use the [README setup instructions](../README.md) for actual startup commands.
+
+Phase 4.2 uses `PRIVATE_RESUME_ROOT` as the dedicated private file location and `RESUME_MAX_BYTES` (upper bound 5 MiB). Ensure the directory is writable only by the service account, never served by static routes, and backed up according to the approved deletion policy. Provision a reverse proxy request-body limit accommodating multipart overhead. Run `python manage.py recover_resume_cleanup` in the production maintenance schedule to recover expired leases and retry pending deletion; scheduling/verification awaits deployment. A separate low-privilege parser worker with restricted network/filesystem access and Linux container resource enforcement remains a release requirement. Current native parser uses a 10-second wall timeout and Windows Job Object memory/process limits; Linux worker uses `resource` limits, unverified in Docker.
 
 ## Actual Stage 3 setup results
 
