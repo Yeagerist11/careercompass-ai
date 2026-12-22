@@ -5,6 +5,7 @@ import { modules } from './navigation';
 import { Dashboard, Landing, ModulePage, SettingsPage } from '../features/Pages';
 import { AuthPage } from '../features/auth/AuthPages';
 import { OnboardingPage, ProfilePage } from '../features/profiles/ProfilePage';
+import { ResumePage } from '../features/resumes/ResumePage';
 import { EmptyState, LoadingState } from '../components/Feedback';
 import { initializeAuth, useAuth } from '../services/auth';
 import { Link } from 'react-router';
@@ -35,8 +36,9 @@ export function App() {
         <Route index element={<Dashboard />} />
         <Route path="onboarding" element={<OnboardingPage />} />
         <Route path="profile" element={<ProfilePage />} />
+        <Route path="resumes" element={<ResumePage />} />
         {modules
-          .filter(({ path }) => !['/app', '/app/profile'].includes(path))
+          .filter(({ path }) => !['/app', '/app/profile', '/app/resumes'].includes(path))
           .map((module) => (
             <Route
               key={module.path}

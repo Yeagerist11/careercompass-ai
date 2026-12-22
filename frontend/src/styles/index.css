@@ -978,6 +978,207 @@ progress {
 .settings-card {
   max-width: 640px;
 }
+.resume-review,
+.review-records {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.resume-review > *,
+.review-records > *,
+.resume-drop,
+.resume-file-label,
+.resume-review .form-field {
+  min-width: 0;
+}
+.resume-review fieldset {
+  min-inline-size: 0;
+}
+.resume-review input:not([type='checkbox']),
+.resume-review textarea,
+.resume-review select,
+.resume-file-label input {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+.resume-drop {
+  min-height: 185px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+  border: 2px dashed var(--border);
+  background: var(--canvas);
+  border-radius: 10px;
+  padding: 24px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.resume-drop strong {
+  color: var(--text);
+}
+.resume-drag {
+  border-color: var(--primary);
+  background: var(--selected);
+}
+.resume-file-label {
+  color: var(--primary);
+  font-weight: 600;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  max-width: 100%;
+}
+.resume-file-label input {
+  max-width: 100%;
+  font: inherit;
+  color: var(--muted);
+}
+.resume-file-label input::file-selector-button {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--primary);
+  padding: 8px 12px;
+  cursor: pointer;
+}
+.resume-history {
+  margin-top: 18px;
+}
+.success-message {
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--selected);
+  color: var(--primary);
+  margin-bottom: 12px;
+}
+.resume-history h3 {
+  overflow-wrap: anywhere;
+}
+.resume-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: start;
+  gap: 14px;
+}
+.resume-document {
+  margin: 24px 0 14px;
+}
+.resume-document h2 {
+  overflow-wrap: anywhere;
+}
+.resume-quality-summary {
+  display: grid;
+  gap: 6px;
+  background: var(--canvas);
+  border-radius: 8px;
+  padding: 16px;
+  color: var(--muted);
+}
+.resume-quality-summary strong {
+  font-size: 28px;
+  color: var(--primary);
+}
+.resume-quality-summary progress,
+.resume-drop + progress {
+  width: 100%;
+  accent-color: var(--primary);
+}
+.quality-grid,
+.resume-skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 10px;
+}
+.quality-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.quality-item small {
+  margin-left: auto;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.quality-met {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.quality-review {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.section-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+.section-tags small {
+  color: var(--muted);
+}
+.resume-warnings,
+.resume-confirm {
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+.resume-warnings ul,
+.resume-recommendations {
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+}
+.resume-skill {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  min-width: 0;
+}
+.resume-skill p {
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.resume-add-skill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 10px;
+}
+.resume-add-skill label {
+  flex: 1;
+  min-width: min(100%, 200px);
+}
+.resume-history .record-actions {
+  flex-wrap: wrap;
+}
+.resume-confirm p {
+  margin: 8px 0;
+}
+@media (max-width: 600px) {
+  .resume-history .record-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .resume-review .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .resume-section-heading {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
 @media (max-width: 1024px) {
   .stepper {
     grid-template-columns: repeat(3, minmax(0, 1fr));

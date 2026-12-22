@@ -125,7 +125,7 @@ export function Dashboard() {
       <section className="feature-section">
         <div className="section-heading">
           <h2>Career workflow</h2>
-          <p>Planned workspace modules</p>
+          <p>Explore current and upcoming features</p>
         </div>
         <div className="feature-grid">
           {modules
@@ -140,7 +140,11 @@ export function Dashboard() {
                 <h3>{title}</h3>
                 <p>{description}</p>
                 <span className="feature-footer">
-                  {path === '/app/profile' ? 'Open profile' : 'Planned'}
+                  {path === '/app/profile'
+                    ? 'Open profile'
+                    : path === '/app/resumes'
+                      ? 'Analyze resume'
+                      : 'Planned'}
                   <ArrowRight size={17} />
                 </span>
               </Link>

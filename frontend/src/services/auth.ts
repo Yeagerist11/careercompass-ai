@@ -170,8 +170,16 @@ export async function changePassword(current_password: string, new_password: str
 
 export async function deleteAccount(password: string) {
   const startingEpoch = epoch;
-  await api.delete('auth/me/', { data: { password }, headers: await csrfHeaders() });
-  if (startingEpoch === epoch) clearSession('Your account and profile have been deleted.');
+  const response = await api.delete('auth/me/', {
+    data: { password },
+    headers: await csrfHeaders(),
+  });
+  if (startingEpoch === epoch)
+    clearSession(
+      response.status === 202
+        ? 'Your account is disabled. Private file cleanup is pending.'
+        : 'Your account and profile have been deleted.',
+    );
 }
 
 api.interceptors.request.use((config: AuthConfig) => {

@@ -187,7 +187,7 @@ interface Field {
   required?: boolean;
   maxLength?: number;
 }
-const recordConfig: Record<
+export const recordConfig: Record<
   RecordKind,
   { title: string; singular: string; primary: string; secondary: string; fields: Field[] }
 > = {
@@ -323,6 +323,9 @@ export function RecordSection({ kind, data }: { kind: RecordKind; data: ProfileD
             <div>
               <h3>{String(recordValue(record, config.primary))}</h3>
               <p>{String(recordValue(record, config.secondary))}</p>
+              {recordValue(record, 'source_resume_id') && (
+                <span className="evidence-badge">Resume import</span>
+              )}
               <p className="field-hint">
                 {[
                   String(
@@ -471,6 +474,10 @@ export function SkillsSection({ data }: { data: ProfileData }) {
     profile?.skills.filter((item) =>
       item.evidence.some((entry) => entry.source_type === 'assessment'),
     ) || [];
+  const resumeReported =
+    profile?.skills.filter((item) =>
+      item.evidence.some((entry) => entry.source_type === 'resume'),
+    ) || [];
   function reset() {
     setSelected('');
     setProficiency('unspecified');
@@ -616,6 +623,29 @@ export function SkillsSection({ data }: { data: ProfileData }) {
         )}
       </div>
       <div className="demonstrated-section">
+        <h3>Resume-reported skills ({resumeReported.length})</h3>
+        {resumeReported.length ? (
+          resumeReported.flatMap((item) =>
+            item.evidence
+              .filter((entry) => entry.source_type === 'resume')
+              .map((entry) => (
+                <article className="record-row" key={entry.id}>
+                  <div>
+                    <h3>{item.skill.name}</h3>
+                    <p>
+                      <span className="evidence-badge">Resume-reported</span>{' '}
+                      {entry.confirmation_state === 'confirmed'
+                        ? 'Candidate reviewed'
+                        : 'Unconfirmed'}
+                    </p>
+                    {entry.note && <p>{entry.note}</p>}
+                  </div>
+                </article>
+              )),
+          )
+        ) : (
+          <p className="empty-inline">No resume-reported skills yet.</p>
+        )}
         <h3>Demonstrated skills ({demonstrated.length})</h3>
         {demonstrated.length ? (
           demonstrated.map((item) => <p key={item.skill.id}>{item.skill.name}</p>)
