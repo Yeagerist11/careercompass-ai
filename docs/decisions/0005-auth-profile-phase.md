@@ -1,0 +1,10 @@
+# ADR 0005 — Phase 4.1 contract refinements
+
+**Status** — Implementation decision under the owner-approved Phase 4.1 request.
+
+- Add `POST /api/v1/auth/password/` with `current_password` and `new_password`. Successful change revokes all sessions and clears the refresh cookie (204), requiring a fresh login. This fulfills the newly requested password-change flow.
+- Profile `display_name` is edited through `PATCH auth/me/`, preserving the approved User ownership of name. CandidateProfile retains the approved location and career preferences fields. Child writes return the current profile revision in an `ETag` header, including deletion responses. The frontend reloads the aggregate after mutation and presents revision conflicts to the user.
+- Extend manual skill requests with optional self-declared `proficiency` (`unspecified`, `beginner`, `intermediate`, `advanced`). Evidence response includes this value and `status: self_reported` for the Phase 4.1 manual-only profile endpoint, avoiding a job-match claim without a target job. Approved evidence strength 0.75 is a configuration convention, independent of declared level. Assessment score is null until assessments exist.
+- User-selected skill IDs and role IDs come from seeded canonical read-only catalogs. Resume and assessment tables remain scheduled for later phases. Their provenance FKs will be introduced alongside real source tables; Phase 4.1 exposes null source identifiers and only permits manual skill evidence at the database and API boundaries.
+- Account deletion currently performs password-confirmed atomic cascade of existing personal profile/session rows. Private-file deletion and retry state are introduced with the resume module, since no upload route exists in Phase 4.1.
+- Keep the authenticated dashboard data grounded in the user and aggregate profile. Five completion milestones are based on saved personal details, education, skills, experience/project or known zero experience, and target role; optional steps can be skipped without claiming completion. Profile review is a separate explicit confirmation and requires recorded evidence.

@@ -8,6 +8,7 @@ from .base import *  # noqa: F403
 from .base import postgres_database
 
 DEBUG = False
+REFRESH_COOKIE_SECURE = False
 SECRET_KEY = get_random_secret_key()
 SIMPLE_JWT = {"SIGNING_KEY": get_random_secret_key(), "ACCESS_TOKEN_LIFETIME": timedelta(minutes=5)}
 ALLOWED_HOSTS = ["testserver", "localhost", "127.0.0.1"]
