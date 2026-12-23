@@ -1,6 +1,8 @@
-# Career compatibility scoring — proposed v1
+# Career compatibility scoring — implemented v1
 
 **Purpose** — A bounded index of how the available career evidence aligns with a particular confirmed job description. It represents requirement alignment, never an estimate of job offers or employer decisions. The numbers below are design parameters and hypothetical examples, subject to evaluation.
+
+**Phase 4.3 implementation** — `backend/ml/scoring/engine.py` implements the approved weights from `weights.json` and source-specific maximum strength, missing-factor normalization, the shared reusable scorer and structured per-skill evidence summaries. The version binding includes the weights/config digest, scorer and safe-projection versions, taxonomy version, exact model revision and month. Stored MatchResult snapshots include factors, contributions, reported skill strengths, relevant months, mode and availability reason. They become stale when profile/job revisions, scoring version or month changes. The API ranks with the same mode for all selected jobs and has no skill-gap persistence or simulator mutation in this phase.
 
 ## Normalized input
 
@@ -76,5 +78,9 @@ Simulate acquiring Django and Docker at claim strength 0.75. R becomes (0.75+0.7
 Required SQL (demonstrated 1), Pandas (confirmed 0.75), Statistics (assessment 60%, strength 0.50). Residual cosine 0.50. P and E are N/A. R=0.75, S=0.50. Active weights are 0.55/0.75 and 0.20/0.75. Score=100×(0.55×0.75+0.20×0.50)/0.75=**68.3333 → 68.33**. Baseline uses only R and gives 75.00. A statistics gap is partial and first on the learning plan.
 
 ## Evaluation and version control
+
+Phase 4.3 exercised the approved example with Python .75, missing Django, retained PostgreSQL .50, missing preferred Docker and unknown six-month experience. The actual unit result was **28.6458** baseline points, with the semantic factor unavailable and the 0.80 available-weight denominator. The API fixture with only Python .75, missing Django/PostgreSQL/Docker and unknown experience scored **17.1875**. Both tests use the same shared calculation. For confirmed claims, a matched skill still contributes 0.75; this is the approved evidence-strength convention. No assessment scores are manufactured. The real model factor is clamped cosine and its weight is omitted from a baseline result.
+
+See [measured matching metrics](evidence/04-build/phase-4.3-job-matching/evaluation-results.json) for the actual synthetic baseline/hybrid comparison, held-out labels, latency and limitations. The weights were kept fixed throughout the evaluation.
 
 Treat initial weights/evidence thresholds as hypotheses. Evaluate baseline versus semantic mode on identical labeled groups using Precision@K, Recall@K, NDCG@K, per-role breakdown, error analysis and latency. Compare fixed ablations (remove S, remove E, evidence strengths all binary) on development labels. Keep a separate untouched test split, choose parameters on development only and report when semantic fails to improve baseline. Validate bounds, duplicates, unknown values, comparable modes, monotonic hypothetical increases, evidence source changes, privacy invariance and deterministic tie ordering. Version weights, threshold, taxonomy, preprocessing, model revision, missing-data rules and rounding in configuration. See [dataset strategy](dataset-strategy.md).

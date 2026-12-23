@@ -1,6 +1,6 @@
 # PostgreSQL database design
 
-**Status** — Phase 4.2 adds Resume, ExtractionSlot and real resume provenance FKs to CandidateProfile summary, education, experience, projects, certifications and skill evidence. Five schema/seed migrations were applied on SQLite. Target PostgreSQL runtime and later domain models remain pending. See the [ER diagram](diagrams/entity-relationships.md) for the planned schema and [ADR 0006](decisions/0006-resume-analysis-phase.md) for refinements.
+**Status** — Phase 4.3 adds JobDescription, JobRequiredSkill and MatchResult, expands the catalog to 86 active skills, and applies three new schema/seed migrations on SQLite. The existing Phase 4.2 resume/source FKs remain. Job role/state/priority, duration and employment/workplace metadata are constrained. Match snapshots use profile/job revisions, UTC month, immutable config/taxonomy/model versions, semantic reason and mode to identify reusable results. Resume deletion purges profile match snapshots. PostgreSQL runtime remains pending. See [ADR 0007](decisions/0007-explainable-matching.md).
 
 ## Conventions
 
@@ -11,7 +11,7 @@
 
 ## Models
 
-Phase 4.2 adds nullable source_resume FKs with CASCADE for four profile record types, a nullable summary_source FK with SET_NULL and service-managed clearing, and CandidateSkill.resume with CASCADE. Manual evidence requires null resume and confirmed state; resume evidence requires a resume, draft/confirmed state and unspecified declared proficiency. Per-profile/manual and per-profile/resume uniqueness prevent duplicate evidence. AssessmentAttempt and its FK remain planned. Resume stores draft JSON, original extracted text, extraction version, warnings, analysis revision, status, checksum and confirmation hash; two seeded ExtractionSlot rows provide lease-based admission. The canonical taxonomy now contains 72 skills. PostgreSQL-compatible constraints were exercised on SQLite; actual PostgreSQL execution remains pending.
+Phase 4.2 adds nullable source_resume FKs with CASCADE for four profile record types, a nullable summary_source FK with SET_NULL and service-managed clearing, and CandidateSkill.resume with CASCADE. Manual evidence requires null resume and confirmed state; resume evidence requires a resume, draft/confirmed state and unspecified declared proficiency. Per-profile/manual and per-profile/resume uniqueness prevent duplicate evidence. AssessmentAttempt and its FK remain planned. Resume stores draft JSON, original extracted text, extraction version, warnings, analysis revision, status, checksum and confirmation hash; two seeded ExtractionSlot rows provide lease-based admission. The Phase 4.2 catalog contained 72 skills; Phase 4.3 extends it to 86. PostgreSQL-compatible constraints were exercised on SQLite; actual PostgreSQL execution remains pending.
 
 ### Accounts and profile
 

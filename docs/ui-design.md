@@ -1,6 +1,6 @@
 # Frontend design plan
 
-**Status** — Phase 4.2 adds the functional Resume Analyzer with drag/drop and file chooser, upload/processing status, resume history, document checklist, extracted evidence, editable and selectable candidate information, prioritized suggestions and confirmed profile synchronization. Profile displays resume-reported evidence separately from manual and demonstrated evidence. The light/dark design system and responsive shell remain in use; later module pages remain planned. See the [observed screenshots](evidence/04-build/phase-4.2-resume-analyzer/verification.md), [wireframes](diagrams/wireframes.md) and [workflow diagram](diagrams/application-workflows.md).
+**Status** — Phase 4.3 adds functional job management, editable extracted requirements, confirmed comparison calculations, accessible Recharts factor contribution bars and textual equivalents, matched/partial/missing evidence, limitations and ranked jobs with filters and sortable comparisons. Detailed reports are rendered in the Job Matching workspace. Existing resume/profile and light/dark responsive navigation are retained. Later modules remain planned. See the [observed Phase 4.3 screenshots](evidence/04-build/phase-4.3-job-matching/verification.md).
 
 ## Design direction
 
@@ -16,7 +16,7 @@ CareerCompass AI should feel like a focused career workspace. Use a compact side
 | /app/profile | My Profile | Edit education, experience, projects, certifications, skills and target roles; confirm review |
 | /app/resumes | Resume Analyzer | Upload, extract, inspect warnings, correct selected fields, confirm or delete |
 | /app/jobs | Job Matching | Enter description, extract/confirm requirements, compare saved jobs |
-| /app/jobs/:jobId | Role match detail | Inspect compatibility factors and evidence, navigate to gaps |
+| /app/jobs | Inline role match detail | Inspect compatibility factors and evidence from saved reports; future gap navigation remains planned |
 | /app/gaps/:matchId | Skill-Gap Analysis | Required/preferred tabs, matched/partial/missing, assessment and roadmap actions |
 | /app/assessments | Skill Assessments | Supported skill filters, start/resume quiz, results/history |
 | /app/assessments/:attemptId | Assessment | Answer, review, submit and read evidence/result |

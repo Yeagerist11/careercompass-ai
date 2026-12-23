@@ -1,6 +1,6 @@
 # System architecture — Stage 2 plan
 
-**Status** — Phase 4.2 adds private resume storage, bounded local parser subprocesses, deterministic extraction/normalization, corrected drafts, explicit profile confirmation and retryable file cleanup to the Phase 4.1 account/profile services. Later matching, assessments, roadmap and simulation remain planned. See [ADR 0006](decisions/0006-resume-analysis-phase.md).
+**Status** — Phase 4.3 adds owned job description and requirements services, reusable candidate representation and compatibility scoring, local-only lazy MiniLM inference, persisted match snapshots and same-mode ranking. Existing account/profile/resume functionality is retained. Later complete gaps, assessments, roadmap and simulation remain planned. See [ADR 0007](decisions/0007-explainable-matching.md).
 
 ## System boundaries
 

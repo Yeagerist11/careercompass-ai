@@ -10,7 +10,7 @@ This is a solo project for the OpenAI x GeeksforGeeks Build with Codex competiti
 
 ## Project status
 
-Stages 1–3 and Phase 4.1 are owner-approved. Stage 4 Phase 4.2 implements private PDF/DOCX resume upload, deterministic reviewable extraction, canonical skill evidence, document quality checks, corrected profile imports, resume history and deletion. Authentication, candidate profile management, onboarding and the genuine dashboard remain available. Matching and other later career modules remain planned. Local verification uses the explicit SQLite fallback; PostgreSQL and Docker execution remain pending. Phase 4.3 requires owner approval.
+Stages 1–3 and Phases 4.1–4.2 are owner-approved. Phase 4.3 implements owned job descriptions, reviewable requirement extraction, canonical evidence and experience scoring, local MiniLM semantic matching, explicit fallback, explainable snapshots and comparable job rankings. Authentication, profiles, resume analysis and the genuine dashboard remain available. Skill-gap analysis, assessments, roadmap and simulation remain planned. Local verification uses the explicit SQLite fallback; PostgreSQL and Docker execution remain pending. Phase 4.4 requires owner approval.
 
 ## Proposed MVP
 
@@ -77,6 +77,32 @@ Open [http://127.0.0.1:5173](http://127.0.0.1:5173). Register a synthetic accoun
 
 The [Phase 4.2 verification report](docs/evidence/04-build/phase-4.2-resume-analyzer/verification.md) records the parser budgets, known layout limitations, actual tests and measured synthetic fixture evaluation. There is no external AI data transfer in this phase.
 
+### Explainable job matching demonstration
+
+1. Record genuine skills, a professional summary and any relevant projects/work dates in **My Profile**. Select **Confirm reviewed profile**.
+2. Open **Job Matching**, add a title/company and paste a job description. For a fictional example, use a job from the [synthetic matching fixtures](experiments/datasets/synthetic-job-matching-v1/fixtures.json).
+3. Save and extract requirements. Review the required/preferred priorities, remove ambiguous or unrelated mentions, add canonical skills if needed and confirm the relevant experience context, responsibilities, education and certification fields.
+4. Select **Calculate compatibility**. Auto mode uses the pinned local MiniLM model when available; the baseline remains fully functional without it. Inspect the score, weighted contributions, skill evidence, experience alignment and limitations. Editing the profile or job makes previous snapshots stale.
+5. Add and confirm another job. Select up to ten confirmed jobs under **Rank saved jobs** and compare them using a common scoring mode. Filter results and open individual compatibility reports.
+
+To provision the optional CPU model explicitly from `backend/` (network/model download authorization may be required):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements/matching.txt
+.\.venv\Scripts\python.exe -m ml.embeddings.provision
+```
+
+The model cache is ignored by Git and verified against the pinned file digests. Runtime inference is local-only and loads lazily. Restart the API after provisioning. `SEMANTIC_ENABLED=false` selects the deterministic fallback even when the model is installed. Existing optional dependencies for later features remain separate.
+
+Reproduce matching evaluation against the committed synthetic fixtures after applying migrations (from `backend/`):
+
+```powershell
+$env:DJANGO_SETTINGS_MODULE='config.settings.development'
+.\.venv\Scripts\python.exe -m ml.evaluation.job_matching_metrics ..\experiments\datasets\synthetic-job-matching-v1\fixtures.json --output "$env:TEMP/careercompass-matching-recheck.json" --track
+```
+
+The [Phase 4.3 verification report](docs/evidence/04-build/phase-4.3-job-matching/verification.md) records actual local inference, comparison metrics and limitations, MLflow runs and tests. To view the local MLflow experiment, use `python -m mlflow ui --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5001` in the backend directory. Evaluation uses synthetic data only.
+
 ### PostgreSQL and Docker
 
 For a fresh PostgreSQL environment, run `python scripts/init_env.py` without `--sqlite`, or edit the existing local `.env` to set `DATABASE_ENGINE=postgresql`, dedicated DB name/user/password and host/port. With an approved native PostgreSQL installation, provision the dedicated development role/database and separate test role/database described in [deployment.md](docs/deployment.md). Then apply migrations using the backend command above. SQLite data is independent and is not automatically transferred.
@@ -119,7 +145,7 @@ $env:PLAYWRIGHT_CHANNEL='msedge'
 npm.cmd run test:browser
 ```
 
-The browser tests use separate synthetic accounts, a fresh ignored `phase42-e2e-*.sqlite3` database and isolated private upload directory on port 8001, with Vite on port 5174. Stop an already-running Vite server for the same project before launching the isolated suite, because Vite prevents competing dev-server instances. If automatic server teardown hangs in a managed Windows environment, use the isolated external-server commands in the [Phase 4.2 verification report](docs/evidence/04-build/phase-4.2-resume-analyzer/verification.md). Actual PostgreSQL, Docker and remote CI runs remain pending.
+The browser tests use separate synthetic accounts, a fresh ignored `phase43-e2e-*.sqlite3` database and isolated private upload directory on port 8001, with Vite on port 5174. Stop an already-running Vite server for the same project before launching the isolated suite, because Vite prevents competing dev-server instances. If automatic teardown hangs in a managed Windows environment, use the external-server commands in the [Phase 4.3 verification report](docs/evidence/04-build/phase-4.3-job-matching/verification.md). Actual PostgreSQL, Docker and remote CI runs remain pending.
 
 From `backend/`, reproduce evaluation against the committed synthetic fixtures after applying migrations:
 
@@ -132,7 +158,7 @@ $env:DJANGO_SETTINGS_MODULE='config.settings.development'
 
 The [.env.example](.env.example) lists the public development settings, private server keys, DB settings, separate test database settings, optional provider/model and MLflow configuration. Keep actual `.env` private. `DJANGO_SETTINGS_MODULE` selects development, production or test settings. `VITE_API_BASE_URL` is public, and `API_PROXY_TARGET` is the local proxy destination. PostgreSQL is the default unless SQLite is explicitly selected.
 
-The [ML scoring config](backend/ml/scoring/weights.json) stores the approved 55/15/20/10 percent weights. Heavy ML/NLP and optional AI dependencies have metadata-verified direct pins in [requirements/ml.txt](backend/requirements/ml.txt). They are optional and their complete dependency resolution, runtime import and model provisioning remain pending. The [experiment foundation](experiments/README.md) includes local MLflow tracking configuration. No model weights or datasets were downloaded.
+The [ML scoring config](backend/ml/scoring/weights.json) stores the approved 55/15/20/10 percent weights. [Matching runtime pins](backend/requirements/matching.txt) record the locally verified optional CPU Sentence Transformers and MLflow dependencies. The pinned public safetensors model was downloaded and verified in the ignored model cache. [Other optional ML/AI dependencies](backend/requirements/ml.txt) remain future provisioning candidates. Evaluation uses only project-authored synthetic datasets; the local MLflow runs contain synthetic metrics and fixtures.
 
 ### Troubleshooting
 
@@ -159,7 +185,7 @@ The [ML scoring config](backend/ml/scoring/weights.json) stores the approved 55/
 
 Understand → Plan → Set Up → Build → Test → Debug → Review and Ship → Automate.
 
-Each stage has evidence and completion criteria. Stage 3 established the tested local foundation on `setup/stage-3`. Owner-approved Phase 4.1 is the baseline for `feature/resume-analyzer`. The owner must approve Phase 4.3 before matching implementation begins.
+Each stage has evidence and completion criteria. Owner-approved Phase 4.2 on `feature/resume-analyzer` is the baseline for `feature/explainable-job-matching`. The owner must approve Phase 4.4 before complete skill-gap implementation begins.
 
 ## Compatibility and privacy
 

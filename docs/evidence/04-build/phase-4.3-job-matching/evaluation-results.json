@@ -1,0 +1,2638 @@
+{
+  "dataset_version": "synthetic-job-matching-v1",
+  "as_of_month": "2026-12-01",
+  "scoring": {
+    "version": "v1",
+    "weights": {
+      "required": 55,
+      "preferred": 15,
+      "semantic": 20,
+      "experience": 10
+    }
+  },
+  "scorer_version": "compatibility-v1",
+  "taxonomy_version": "phase-4.3-v1",
+  "taxonomy_size": 86,
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "model_revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+  "model_sha256": "53aa51172d142c89d9012cce15ae4d6cc0ca6895895114379cacb4fab128d9db",
+  "encoder_status": "available",
+  "cold_load_seconds": 16.32246550003765,
+  "runtime": {
+    "python": "3.12.4",
+    "platform": "Windows",
+    "cpu_count": 8,
+    "device": "cpu",
+    "torch_threads": 2,
+    "versions": {
+      "sentence-transformers": "5.7.0",
+      "torch": "2.16.0",
+      "transformers": "5.27.1",
+      "numpy": "2.5.5",
+      "mlflow": "3.19.0"
+    }
+  },
+  "splits": {
+    "development": {
+      "candidates": 4,
+      "jobs": 4,
+      "pairs": 16,
+      "no_relevant_queries": 0,
+      "skill_classification": {
+        "jobs": 4,
+        "tp": 20,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9523809523809523,
+        "recall": 1.0,
+        "f1": 0.975609756097561,
+        "per_job": [
+          {
+            "job_id": "d-ds",
+            "expected": [
+              [
+                "machine-learning",
+                "required"
+              ],
+              [
+                "pandas",
+                "preferred"
+              ],
+              [
+                "python",
+                "required"
+              ],
+              [
+                "scikit-learn",
+                "required"
+              ],
+              [
+                "sql",
+                "preferred"
+              ]
+            ],
+            "predicted": [
+              [
+                "data-science",
+                "unspecified"
+              ],
+              [
+                "machine-learning",
+                "required"
+              ],
+              [
+                "pandas",
+                "preferred"
+              ],
+              [
+                "python",
+                "required"
+              ],
+              [
+                "scikit-learn",
+                "required"
+              ],
+              [
+                "sql",
+                "preferred"
+              ]
+            ],
+            "tp": 5,
+            "fp": 1,
+            "fn": 0
+          },
+          {
+            "job_id": "d-back",
+            "expected": [
+              [
+                "django",
+                "required"
+              ],
+              [
+                "drf",
+                "preferred"
+              ],
+              [
+                "git",
+                "preferred"
+              ],
+              [
+                "postgresql",
+                "required"
+              ],
+              [
+                "python",
+                "required"
+              ]
+            ],
+            "predicted": [
+              [
+                "django",
+                "required"
+              ],
+              [
+                "drf",
+                "preferred"
+              ],
+              [
+                "git",
+                "preferred"
+              ],
+              [
+                "postgresql",
+                "required"
+              ],
+              [
+                "python",
+                "required"
+              ]
+            ],
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          },
+          {
+            "job_id": "d-front",
+            "expected": [
+              [
+                "css",
+                "required"
+              ],
+              [
+                "git",
+                "preferred"
+              ],
+              [
+                "graphql",
+                "unspecified"
+              ],
+              [
+                "javascript",
+                "required"
+              ],
+              [
+                "react",
+                "required"
+              ],
+              [
+                "typescript",
+                "preferred"
+              ]
+            ],
+            "predicted": [
+              [
+                "css",
+                "required"
+              ],
+              [
+                "git",
+                "preferred"
+              ],
+              [
+                "graphql",
+                "unspecified"
+              ],
+              [
+                "javascript",
+                "required"
+              ],
+              [
+                "react",
+                "required"
+              ],
+              [
+                "typescript",
+                "preferred"
+              ]
+            ],
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          {
+            "job_id": "d-ba",
+            "expected": [
+              [
+                "bpmn",
+                "required"
+              ],
+              [
+                "business-analysis",
+                "required"
+              ],
+              [
+                "excel",
+                "required"
+              ],
+              [
+                "jira",
+                "preferred"
+              ]
+            ],
+            "predicted": [
+              [
+                "bpmn",
+                "required"
+              ],
+              [
+                "business-analysis",
+                "required"
+              ],
+              [
+                "excel",
+                "required"
+              ],
+              [
+                "jira",
+                "preferred"
+              ]
+            ],
+            "tp": 4,
+            "fp": 0,
+            "fn": 0
+          }
+        ]
+      },
+      "baseline": {
+        "queries": 4,
+        "metrics": {
+          "precision_at_1": 1.0,
+          "recall_at_1": 0.875,
+          "ndcg_at_1": 1.0,
+          "precision_at_3": 0.41666666666666663,
+          "recall_at_3": 1.0,
+          "ndcg_at_3": 0.9866919190316751,
+          "precision_at_5": 0.3125,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 0.9981548760436755
+        },
+        "eligible_counts": {
+          "precision_at_1": 4,
+          "recall_at_1": 4,
+          "ndcg_at_1": 4,
+          "precision_at_3": 4,
+          "recall_at_3": 4,
+          "ndcg_at_3": 4,
+          "precision_at_5": 4,
+          "recall_at_5": 4,
+          "ndcg_at_5": 4
+        }
+      },
+      "baseline_comparable": {
+        "queries": 4,
+        "metrics": {
+          "precision_at_1": 1.0,
+          "recall_at_1": 0.875,
+          "ndcg_at_1": 1.0,
+          "precision_at_3": 0.41666666666666663,
+          "recall_at_3": 1.0,
+          "ndcg_at_3": 0.9866919190316751,
+          "precision_at_5": 0.3125,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 0.9981548760436755
+        },
+        "eligible_counts": {
+          "precision_at_1": 4,
+          "recall_at_1": 4,
+          "ndcg_at_1": 4,
+          "precision_at_3": 4,
+          "recall_at_3": 4,
+          "ndcg_at_3": 4,
+          "precision_at_5": 4,
+          "recall_at_5": 4,
+          "ndcg_at_5": 4
+        }
+      },
+      "hybrid": {
+        "queries": 4,
+        "metrics": {
+          "precision_at_1": 1.0,
+          "recall_at_1": 0.875,
+          "ndcg_at_1": 1.0,
+          "precision_at_3": 0.41666666666666663,
+          "recall_at_3": 1.0,
+          "ndcg_at_3": 0.9866919190316751,
+          "precision_at_5": 0.3125,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 0.9981548760436755
+        },
+        "eligible_counts": {
+          "precision_at_1": 4,
+          "recall_at_1": 4,
+          "ndcg_at_1": 4,
+          "precision_at_3": 4,
+          "recall_at_3": 4,
+          "ndcg_at_3": 4,
+          "precision_at_5": 4,
+          "recall_at_5": 4,
+          "ndcg_at_5": 4
+        }
+      },
+      "fallback_query_count": 0,
+      "baseline_mean_pair_ms": 2.9225750113255344,
+      "hybrid_mean_pair_ms": 15.587887497531483,
+      "per_query": [
+        {
+          "candidate_id": "dc-research",
+          "relevance": {
+            "d-ds": 3,
+            "d-back": 1,
+            "d-front": 0,
+            "d-ba": 1
+          },
+          "rationale": "Predictive modeling internship and project align with the data role; Python alone gives limited transfer to backend work; minimal business reporting background.",
+          "baseline": {
+            "ranking": [
+              {
+                "job_id": "d-ds",
+                "score": 78.125,
+                "title": "Junior Data Scientist"
+              },
+              {
+                "job_id": "d-back",
+                "score": 17.1875,
+                "title": "Python Backend Developer"
+              },
+              {
+                "job_id": "d-ba",
+                "score": 0.0,
+                "title": "Business Process Analyst"
+              },
+              {
+                "job_id": "d-front",
+                "score": 0.0,
+                "title": "Web Interface Developer"
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333333333333333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.25,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0
+            }
+          },
+          "hybrid": {
+            "ranking": [
+              {
+                "job_id": "d-ds",
+                "score": 81.8543,
+                "title": "Junior Data Scientist",
+                "semantic_factor": 0.9677162476100157,
+                "candidate_phrases": 9,
+                "job_phrases": 5
+              },
+              {
+                "job_id": "d-back",
+                "score": 19.1806,
+                "title": "Python Backend Developer",
+                "semantic_factor": 0.27152797499351833,
+                "candidate_phrases": 9,
+                "job_phrases": 6
+              },
+              {
+                "job_id": "d-ba",
+                "score": 4.7454,
+                "title": "Business Process Analyst",
+                "semantic_factor": 0.21354193469390467,
+                "candidate_phrases": 9,
+                "job_phrases": 3
+              },
+              {
+                "job_id": "d-front",
+                "score": 4.5717,
+                "title": "Web Interface Developer",
+                "semantic_factor": 0.2057282417741015,
+                "candidate_phrases": 9,
+                "job_phrases": 3
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333333333333333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.25,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0
+            }
+          },
+          "fallback_reasons": []
+        },
+        {
+          "candidate_id": "dc-service",
+          "relevance": {
+            "d-ds": 1,
+            "d-back": 3,
+            "d-front": 1,
+            "d-ba": 0
+          },
+          "rationale": "Hands-on Python APIs and databases fit backend work; some transferable software experience for UI roles; no modeling or process-analysis experience.",
+          "baseline": {
+            "ranking": [
+              {
+                "job_id": "d-back",
+                "score": 78.125,
+                "title": "Python Backend Developer"
+              },
+              {
+                "job_id": "d-ds",
+                "score": 17.1875,
+                "title": "Junior Data Scientist"
+              },
+              {
+                "job_id": "d-front",
+                "score": 8.0357,
+                "title": "Web Interface Developer"
+              },
+              {
+                "job_id": "d-ba",
+                "score": 0.0,
+                "title": "Business Process Analyst"
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333333333333333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.25,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0
+            }
+          },
+          "hybrid": {
+            "ranking": [
+              {
+                "job_id": "d-back",
+                "score": 79.6401,
+                "title": "Python Backend Developer",
+                "semantic_factor": 0.8570066089021882,
+                "candidate_phrases": 7,
+                "job_phrases": 6
+              },
+              {
+                "job_id": "d-ds",
+                "score": 18.0005,
+                "title": "Junior Data Scientist",
+                "semantic_factor": 0.21252657524792393,
+                "candidate_phrases": 7,
+                "job_phrases": 5
+              },
+              {
+                "job_id": "d-front",
+                "score": 15.9586,
+                "title": "Web Interface Developer",
+                "semantic_factor": 0.43688693038245857,
+                "candidate_phrases": 7,
+                "job_phrases": 3
+              },
+              {
+                "job_id": "d-ba",
+                "score": 8.2423,
+                "title": "Business Process Analyst",
+                "semantic_factor": 0.3709030910228939,
+                "candidate_phrases": 7,
+                "job_phrases": 3
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333333333333333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.25,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0
+            }
+          },
+          "fallback_reasons": []
+        },
+        {
+          "candidate_id": "dc-ui",
+          "relevance": {
+            "d-ds": 0,
+            "d-back": 1,
+            "d-front": 3,
+            "d-ba": 1
+          },
+          "rationale": "Project portfolio fits an interface role with no duration minimum; limited adjacent backend and user workflow exposure.",
+          "baseline": {
+            "ranking": [
+              {
+                "job_id": "d-front",
+                "score": 75.0,
+                "title": "Web Interface Developer"
+              },
+              {
+                "job_id": "d-back",
+                "score": 7.0313,
+                "title": "Python Backend Developer"
+              },
+              {
+                "job_id": "d-ba",
+                "score": 0.0,
+                "title": "Business Process Analyst"
+              },
+              {
+                "job_id": "d-ds",
+                "score": 0.0,
+                "title": "Junior Data Scientist"
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333333333333333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.25,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0
+            }
+          },
+          "hybrid": {
+            "ranking": [
+              {
+                "job_id": "d-front",
+                "score": 78.0224,
+                "title": "Web Interface Developer",
+                "semantic_factor": 0.8860087409603736,
+                "candidate_phrases": 3,
+                "job_phrases": 3
+              },
+              {
+                "job_id": "d-back",
+                "score": 12.0887,
+                "title": "Python Backend Developer",
+                "semantic_factor": 0.323182636752388,
+                "candidate_phrases": 3,
+                "job_phrases": 6
+              },
+              {
+                "job_id": "d-ba",
+                "score": 3.2089,
+                "title": "Business Process Analyst",
+                "semantic_factor": 0.14439980470107905,
+                "candidate_phrases": 3,
+                "job_phrases": 3
+              },
+              {
+                "job_id": "d-ds",
+                "score": 2.2055,
+                "title": "Junior Data Scientist",
+                "semantic_factor": 0.11027668633971509,
+                "candidate_phrases": 3,
+                "job_phrases": 5
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 1.0,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333333333333333,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.25,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0
+            }
+          },
+          "fallback_reasons": []
+        },
+        {
+          "candidate_id": "dc-process",
+          "relevance": {
+            "d-ds": 2,
+            "d-back": 0,
+            "d-front": 1,
+            "d-ba": 3
+          },
+          "rationale": "Direct process-analysis practice; analytics and reporting transfer to graduate data work, even with a modeling gap; limited interface workflow exposure.",
+          "baseline": {
+            "ranking": [
+              {
+                "job_id": "d-ba",
+                "score": 75.0,
+                "title": "Business Process Analyst"
+              },
+              {
+                "job_id": "d-ds",
+                "score": 7.0313,
+                "title": "Junior Data Scientist"
+              },
+              {
+                "job_id": "d-back",
+                "score": 0.0,
+                "title": "Python Backend Developer"
+              },
+              {
+                "job_id": "d-front",
+                "score": 0.0,
+                "title": "Web Interface Developer"
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.5,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.6666666666666666,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 0.9467676761267002,
+              "precision_at_5": 0.5,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.9926195041747018
+            }
+          },
+          "hybrid": {
+            "ranking": [
+              {
+                "job_id": "d-ba",
+                "score": 75.183,
+                "title": "Business Process Analyst",
+                "semantic_factor": 0.7582362903021742,
+                "candidate_phrases": 7,
+                "job_phrases": 3
+              },
+              {
+                "job_id": "d-ds",
+                "score": 12.0982,
+                "title": "Junior Data Scientist",
+                "semantic_factor": 0.323659177877543,
+                "candidate_phrases": 7,
+                "job_phrases": 5
+              },
+              {
+                "job_id": "d-back",
+                "score": 8.2059,
+                "title": "Python Backend Developer",
+                "semantic_factor": 0.4102961874785683,
+                "candidate_phrases": 7,
+                "job_phrases": 6
+              },
+              {
+                "job_id": "d-front",
+                "score": 7.0208,
+                "title": "Web Interface Developer",
+                "semantic_factor": 0.315935012024398,
+                "candidate_phrases": 7,
+                "job_phrases": 3
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.5,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.6666666666666666,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 0.9467676761267002,
+              "precision_at_5": 0.5,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.9926195041747018
+            }
+          },
+          "fallback_reasons": []
+        }
+      ]
+    },
+    "held_out_synthetic": {
+      "candidates": 9,
+      "jobs": 8,
+      "pairs": 72,
+      "no_relevant_queries": 1,
+      "skill_classification": {
+        "jobs": 8,
+        "tp": 46,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.9387755102040817,
+        "recall": 1.0,
+        "f1": 0.968421052631579,
+        "per_job": [
+          {
+            "job_id": "h-ds",
+            "expected": [
+              [
+                "machine-learning",
+                "required"
+              ],
+              [
+                "matplotlib",
+                "preferred"
+              ],
+              [
+                "numpy",
+                "required"
+              ],
+              [
+                "postgresql",
+                "preferred"
+              ],
+              [
+                "python",
+                "required"
+              ],
+              [
+                "scikit-learn",
+                "required"
+              ]
+            ],
+            "predicted": [
+              [
+                "data-science",
+                "required"
+              ],
+              [
+                "machine-learning",
+                "required"
+              ],
+              [
+                "matplotlib",
+                "preferred"
+              ],
+              [
+                "numpy",
+                "required"
+              ],
+              [
+                "postgresql",
+                "preferred"
+              ],
+              [
+                "python",
+                "required"
+              ],
+              [
+                "scikit-learn",
+                "required"
+              ]
+            ],
+            "tp": 6,
+            "fp": 1,
+            "fn": 0
+          },
+          {
+            "job_id": "h-da",
+            "expected": [
+              [
+                "excel",
+                "required"
+              ],
+              [
+                "power-bi",
+                "required"
+              ],
+              [
+                "power-query",
+                "preferred"
+              ],
+              [
+                "sql",
+                "required"
+              ],
+              [
+                "tableau",
+                "preferred"
+              ]
+            ],
+            "predicted": [
+              [
+                "excel",
+                "required"
+              ],
+              [
+                "power-bi",
+                "required"
+              ],
+              [
+                "power-query",
+                "preferred"
+              ],
+              [
+                "sql",
+                "required"
+              ],
+              [
+                "tableau",
+                "preferred"
+              ]
+            ],
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          },
+          {
+            "job_id": "h-ml",
+            "expected": [
+              [
+                "docker",
+                "preferred"
+              ],
+              [
+                "mlflow",
+                "required"
+              ],
+              [
+                "nlp",
+                "preferred"
+              ],
+              [
+                "python",
+                "required"
+              ],
+              [
+                "pytorch",
+                "required"
+              ]
+            ],
+            "predicted": [
+              [
+                "docker",
+                "preferred"
+              ],
+              [
+                "machine-learning",
+                "unspecified"
+              ],
+              [
+                "mlflow",
+                "required"
+              ],
+              [
+                "nlp",
+                "preferred"
+              ],
+              [
+                "python",
+                "required"
+              ],
+              [
+                "pytorch",
+                "required"
+              ]
+            ],
+            "tp": 5,
+            "fp": 1,
+            "fn": 0
+          },
+          {
+            "job_id": "h-ops",
+            "expected": [
+              [
+                "aws",
+                "required"
+              ],
+              [
+                "docker",
+                "required"
+              ],
+              [
+                "grafana",
+                "preferred"
+              ],
+              [
+                "kubernetes",
+                "required"
+              ],
+              [
+                "mlflow",
+                "preferred"
+              ],
+              [
+                "prometheus",
+                "preferred"
+              ],
+              [
+                "terraform",
+                "required"
+              ]
+            ],
+            "predicted": [
+              [
+                "aws",
+                "required"
+              ],
+              [
+                "docker",
+                "required"
+              ],
+              [
+                "grafana",
+                "preferred"
+              ],
+              [
+                "kubernetes",
+                "required"
+              ],
+              [
+                "mlflow",
+                "preferred"
+              ],
+              [
+                "mlops",
+                "unspecified"
+              ],
+              [
+                "prometheus",
+                "preferred"
+              ],
+              [
+                "terraform",
+                "required"
+              ]
+            ],
+            "tp": 7,
+            "fp": 1,
+            "fn": 0
+          },
+          {
+            "job_id": "h-back",
+            "expected": [
+              [
+                "docker",
+                "preferred"
+              ],
+              [
+                "drf",
+                "required"
+              ],
+              [
+                "pytest",
+                "preferred"
+              ],
+              [
+                "python",
+                "required"
+              ],
+              [
+                "redis",
+                "preferred"
+              ],
+              [
+                "sql-server",
+                "required"
+              ]
+            ],
+            "predicted": [
+              [
+                "docker",
+                "preferred"
+              ],
+              [
+                "drf",
+                "required"
+              ],
+              [
+                "pytest",
+                "preferred"
+              ],
+              [
+                "python",
+                "required"
+              ],
+              [
+                "redis",
+                "preferred"
+              ],
+              [
+                "sql-server",
+                "required"
+              ]
+            ],
+            "tp": 6,
+            "fp": 0,
+            "fn": 0
+          },
+          {
+            "job_id": "h-front",
+            "expected": [
+              [
+                "a-b-testing",
+                "preferred"
+              ],
+              [
+                "css",
+                "required"
+              ],
+              [
+                "git",
+                "preferred"
+              ],
+              [
+                "react-native",
+                "required"
+              ],
+              [
+                "typescript",
+                "required"
+              ]
+            ],
+            "predicted": [
+              [
+                "a-b-testing",
+                "preferred"
+              ],
+              [
+                "css",
+                "required"
+              ],
+              [
+                "git",
+                "preferred"
+              ],
+              [
+                "react-native",
+                "required"
+              ],
+              [
+                "typescript",
+                "required"
+              ]
+            ],
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          },
+          {
+            "job_id": "h-full",
+            "expected": [
+              [
+                "docker",
+                "preferred"
+              ],
+              [
+                "graphql",
+                "unspecified"
+              ],
+              [
+                "javascript",
+                "required"
+              ],
+              [
+                "nextjs",
+                "preferred"
+              ],
+              [
+                "nodejs",
+                "required"
+              ],
+              [
+                "postgresql",
+                "required"
+              ],
+              [
+                "react",
+                "required"
+              ]
+            ],
+            "predicted": [
+              [
+                "docker",
+                "preferred"
+              ],
+              [
+                "graphql",
+                "unspecified"
+              ],
+              [
+                "javascript",
+                "required"
+              ],
+              [
+                "nextjs",
+                "preferred"
+              ],
+              [
+                "nodejs",
+                "required"
+              ],
+              [
+                "postgresql",
+                "required"
+              ],
+              [
+                "react",
+                "required"
+              ]
+            ],
+            "tp": 7,
+            "fp": 0,
+            "fn": 0
+          },
+          {
+            "job_id": "h-ba",
+            "expected": [
+              [
+                "bpmn",
+                "required"
+              ],
+              [
+                "business-analysis",
+                "required"
+              ],
+              [
+                "excel",
+                "preferred"
+              ],
+              [
+                "jira",
+                "preferred"
+              ],
+              [
+                "requirements-analysis",
+                "required"
+              ]
+            ],
+            "predicted": [
+              [
+                "bpmn",
+                "required"
+              ],
+              [
+                "business-analysis",
+                "required"
+              ],
+              [
+                "excel",
+                "preferred"
+              ],
+              [
+                "jira",
+                "preferred"
+              ],
+              [
+                "requirements-analysis",
+                "required"
+              ]
+            ],
+            "tp": 5,
+            "fp": 0,
+            "fn": 0
+          }
+        ]
+      },
+      "baseline": {
+        "queries": 9,
+        "metrics": {
+          "precision_at_1": 0.8888888888888888,
+          "recall_at_1": 0.3645833333333333,
+          "ndcg_at_1": 1.0,
+          "precision_at_3": 0.6296296296296297,
+          "recall_at_3": 0.7604166666666666,
+          "ndcg_at_3": 0.9208952576015785,
+          "precision_at_5": 0.4666666666666667,
+          "recall_at_5": 0.9166666666666666,
+          "ndcg_at_5": 0.9482432863542927
+        },
+        "eligible_counts": {
+          "precision_at_1": 9,
+          "recall_at_1": 8,
+          "ndcg_at_1": 8,
+          "precision_at_3": 9,
+          "recall_at_3": 8,
+          "ndcg_at_3": 8,
+          "precision_at_5": 9,
+          "recall_at_5": 8,
+          "ndcg_at_5": 8
+        }
+      },
+      "baseline_comparable": {
+        "queries": 9,
+        "metrics": {
+          "precision_at_1": 0.8888888888888888,
+          "recall_at_1": 0.3645833333333333,
+          "ndcg_at_1": 1.0,
+          "precision_at_3": 0.6296296296296297,
+          "recall_at_3": 0.7604166666666666,
+          "ndcg_at_3": 0.9208952576015785,
+          "precision_at_5": 0.4666666666666667,
+          "recall_at_5": 0.9166666666666666,
+          "ndcg_at_5": 0.9482432863542927
+        },
+        "eligible_counts": {
+          "precision_at_1": 9,
+          "recall_at_1": 8,
+          "ndcg_at_1": 8,
+          "precision_at_3": 9,
+          "recall_at_3": 8,
+          "ndcg_at_3": 8,
+          "precision_at_5": 9,
+          "recall_at_5": 8,
+          "ndcg_at_5": 8
+        }
+      },
+      "hybrid": {
+        "queries": 9,
+        "metrics": {
+          "precision_at_1": 0.8888888888888888,
+          "recall_at_1": 0.3645833333333333,
+          "ndcg_at_1": 1.0,
+          "precision_at_3": 0.6666666666666666,
+          "recall_at_3": 0.8020833333333334,
+          "ndcg_at_3": 0.9360723611140211,
+          "precision_at_5": 0.5111111111111111,
+          "recall_at_5": 1.0,
+          "ndcg_at_5": 0.9707330996433953
+        },
+        "eligible_counts": {
+          "precision_at_1": 9,
+          "recall_at_1": 8,
+          "ndcg_at_1": 8,
+          "precision_at_3": 9,
+          "recall_at_3": 8,
+          "ndcg_at_3": 8,
+          "precision_at_5": 9,
+          "recall_at_5": 8,
+          "ndcg_at_5": 8
+        }
+      },
+      "fallback_query_count": 0,
+      "baseline_mean_pair_ms": 2.1783527780725205,
+      "hybrid_mean_pair_ms": 8.633836110271254,
+      "per_query": [
+        {
+          "candidate_id": "hc-model-research",
+          "relevance": {
+            "h-ds": 3,
+            "h-da": 2,
+            "h-ml": 2,
+            "h-ops": 1,
+            "h-back": 0,
+            "h-front": 0,
+            "h-full": 1,
+            "h-ba": 1
+          },
+          "rationale": "Applied statistical modeling and data preparation directly match DS, with transferable reporting and model training; operations and application development are peripheral.",
+          "baseline": {
+            "ranking": [
+              {
+                "job_id": "h-ds",
+                "score": 75.7813,
+                "title": "Applied Data Scientist"
+              },
+              {
+                "job_id": "h-ml",
+                "score": 28.6458,
+                "title": "Machine Learning Engineer"
+              },
+              {
+                "job_id": "h-back",
+                "score": 17.1875,
+                "title": "API Backend Developer"
+              },
+              {
+                "job_id": "h-full",
+                "score": 9.8214,
+                "title": "Full Stack Application Developer"
+              },
+              {
+                "job_id": "h-ops",
+                "score": 0.0,
+                "title": "ML Platform Engineer"
+              },
+              {
+                "job_id": "h-front",
+                "score": 0.0,
+                "title": "Mobile Interface Developer"
+              },
+              {
+                "job_id": "h-ba",
+                "score": 0.0,
+                "title": "Product Business Analyst"
+              },
+              {
+                "job_id": "h-da",
+                "score": 0.0,
+                "title": "Reporting Data Analyst"
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.3333333333333333,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.6666666666666666,
+              "recall_at_3": 0.6666666666666666,
+              "ndcg_at_3": 0.8556691603792903,
+              "precision_at_5": 0.4,
+              "recall_at_5": 0.6666666666666666,
+              "ndcg_at_5": 0.8661947041792303
+            }
+          },
+          "hybrid": {
+            "ranking": [
+              {
+                "job_id": "h-ds",
+                "score": 78.8153,
+                "title": "Applied Data Scientist",
+                "semantic_factor": 0.9095143583887069,
+                "candidate_phrases": 9,
+                "job_phrases": 5
+              },
+              {
+                "job_id": "h-ml",
+                "score": 37.2586,
+                "title": "Machine Learning Engineer",
+                "semantic_factor": 0.7170973805214585,
+                "candidate_phrases": 9,
+                "job_phrases": 7
+              },
+              {
+                "job_id": "h-back",
+                "score": 21.3719,
+                "title": "API Backend Developer",
+                "semantic_factor": 0.3810941104515329,
+                "candidate_phrases": 9,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-full",
+                "score": 14.9627,
+                "title": "Full Stack Application Developer",
+                "semantic_factor": 0.32957307335037594,
+                "candidate_phrases": 9,
+                "job_phrases": 3
+              },
+              {
+                "job_id": "h-da",
+                "score": 10.7856,
+                "title": "Reporting Data Analyst",
+                "semantic_factor": 0.4853539315379826,
+                "candidate_phrases": 9,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ops",
+                "score": 7.3918,
+                "title": "ML Platform Engineer",
+                "semantic_factor": 0.369587856909057,
+                "candidate_phrases": 9,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-front",
+                "score": 7.1134,
+                "title": "Mobile Interface Developer",
+                "semantic_factor": 0.3201031111949773,
+                "candidate_phrases": 9,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ba",
+                "score": 6.0078,
+                "title": "Product Business Analyst",
+                "semantic_factor": 0.2703512319944715,
+                "candidate_phrases": 9,
+                "job_phrases": 5
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.3333333333333333,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.6666666666666666,
+              "recall_at_3": 0.6666666666666666,
+              "ndcg_at_3": 0.8556691603792903,
+              "precision_at_5": 0.6,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.9352119765940476
+            }
+          },
+          "fallback_reasons": []
+        },
+        {
+          "candidate_id": "hc-reporting",
+          "relevance": {
+            "h-ds": 2,
+            "h-da": 3,
+            "h-ml": 1,
+            "h-ops": 0,
+            "h-back": 1,
+            "h-front": 0,
+            "h-full": 1,
+            "h-ba": 2
+          },
+          "rationale": "Strong BI portfolio; analytical and stakeholder work transfers to data science and business analysis. Limited application and ML training evidence.",
+          "baseline": {
+            "ranking": [
+              {
+                "job_id": "h-da",
+                "score": 75.0,
+                "title": "Reporting Data Analyst"
+              },
+              {
+                "job_id": "h-back",
+                "score": 11.4583,
+                "title": "API Backend Developer"
+              },
+              {
+                "job_id": "h-ml",
+                "score": 11.4583,
+                "title": "Machine Learning Engineer"
+              },
+              {
+                "job_id": "h-ds",
+                "score": 8.5938,
+                "title": "Applied Data Scientist"
+              },
+              {
+                "job_id": "h-ba",
+                "score": 8.0357,
+                "title": "Product Business Analyst"
+              },
+              {
+                "job_id": "h-full",
+                "score": 0.0,
+                "title": "Full Stack Application Developer"
+              },
+              {
+                "job_id": "h-ops",
+                "score": 0.0,
+                "title": "ML Platform Engineer"
+              },
+              {
+                "job_id": "h-front",
+                "score": 0.0,
+                "title": "Mobile Interface Developer"
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.3333333333333333,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333333333333333,
+              "recall_at_3": 0.3333333333333333,
+              "ndcg_at_3": 0.7823626121533189,
+              "precision_at_5": 0.6,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.9440871577840737
+            }
+          },
+          "hybrid": {
+            "ranking": [
+              {
+                "job_id": "h-da",
+                "score": 78.3866,
+                "title": "Reporting Data Analyst",
+                "semantic_factor": 0.9023949151816895,
+                "candidate_phrases": 9,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ba",
+                "score": 21.7916,
+                "title": "Product Business Analyst",
+                "semantic_factor": 0.6993742332579103,
+                "candidate_phrases": 9,
+                "job_phrases": 5
+              },
+              {
+                "job_id": "h-back",
+                "score": 18.4277,
+                "title": "API Backend Developer",
+                "semantic_factor": 0.4630497696467778,
+                "candidate_phrases": 9,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ml",
+                "score": 16.3767,
+                "title": "Machine Learning Engineer",
+                "semantic_factor": 0.36050186901592524,
+                "candidate_phrases": 9,
+                "job_phrases": 7
+              },
+              {
+                "job_id": "h-ds",
+                "score": 15.8208,
+                "title": "Applied Data Scientist",
+                "semantic_factor": 0.44728896433729287,
+                "candidate_phrases": 9,
+                "job_phrases": 5
+              },
+              {
+                "job_id": "h-full",
+                "score": 9.8066,
+                "title": "Full Stack Application Developer",
+                "semantic_factor": 0.4412985882924053,
+                "candidate_phrases": 9,
+                "job_phrases": 3
+              },
+              {
+                "job_id": "h-ops",
+                "score": 9.5821,
+                "title": "ML Platform Engineer",
+                "semantic_factor": 0.4791033962062115,
+                "candidate_phrases": 9,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-front",
+                "score": 8.8039,
+                "title": "Mobile Interface Developer",
+                "semantic_factor": 0.3961764584495977,
+                "candidate_phrases": 9,
+                "job_phrases": 4
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.3333333333333333,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.6666666666666666,
+              "recall_at_3": 0.6666666666666666,
+              "ndcg_at_3": 0.9037794402528602,
+              "precision_at_5": 0.6,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.9798137418676376
+            }
+          },
+          "fallback_reasons": []
+        },
+        {
+          "candidate_id": "hc-ml-service",
+          "relevance": {
+            "h-ds": 2,
+            "h-da": 1,
+            "h-ml": 3,
+            "h-ops": 2,
+            "h-back": 2,
+            "h-front": 0,
+            "h-full": 1,
+            "h-ba": 0
+          },
+          "rationale": "Direct engineering and serving work fits ML engineering; overlaps in modeling, deployment and backend services make several adjacent jobs plausible.",
+          "baseline": {
+            "ranking": [
+              {
+                "job_id": "h-ml",
+                "score": 78.125,
+                "title": "Machine Learning Engineer"
+              },
+              {
+                "job_id": "h-ops",
+                "score": 26.1719,
+                "title": "ML Platform Engineer"
+              },
+              {
+                "job_id": "h-ds",
+                "score": 25.7813,
+                "title": "Applied Data Scientist"
+              },
+              {
+                "job_id": "h-back",
+                "score": 21.875,
+                "title": "API Backend Developer"
+              },
+              {
+                "job_id": "h-full",
+                "score": 8.0357,
+                "title": "Full Stack Application Developer"
+              },
+              {
+                "job_id": "h-front",
+                "score": 0.0,
+                "title": "Mobile Interface Developer"
+              },
+              {
+                "job_id": "h-ba",
+                "score": 0.0,
+                "title": "Product Business Analyst"
+              },
+              {
+                "job_id": "h-da",
+                "score": 0.0,
+                "title": "Reporting Data Analyst"
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.25,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 1.0,
+              "recall_at_3": 0.75,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.8,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0
+            }
+          },
+          "hybrid": {
+            "ranking": [
+              {
+                "job_id": "h-ml",
+                "score": 82.1638,
+                "title": "Machine Learning Engineer",
+                "semantic_factor": 0.9831922171555435,
+                "candidate_phrases": 9,
+                "job_phrases": 7
+              },
+              {
+                "job_id": "h-ds",
+                "score": 36.9626,
+                "title": "Applied Data Scientist",
+                "semantic_factor": 0.8168807054668302,
+                "candidate_phrases": 9,
+                "job_phrases": 5
+              },
+              {
+                "job_id": "h-ops",
+                "score": 29.852,
+                "title": "ML Platform Engineer",
+                "semantic_factor": 0.4457247059271516,
+                "candidate_phrases": 9,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-back",
+                "score": 23.3117,
+                "title": "API Backend Developer",
+                "semantic_factor": 0.2905834973542876,
+                "candidate_phrases": 9,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-full",
+                "score": 14.2914,
+                "title": "Full Stack Application Developer",
+                "semantic_factor": 0.36186117340054513,
+                "candidate_phrases": 9,
+                "job_phrases": 3
+              },
+              {
+                "job_id": "h-da",
+                "score": 6.9449,
+                "title": "Reporting Data Analyst",
+                "semantic_factor": 0.3125226599387335,
+                "candidate_phrases": 9,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-front",
+                "score": 6.6024,
+                "title": "Mobile Interface Developer",
+                "semantic_factor": 0.2971065323471503,
+                "candidate_phrases": 9,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ba",
+                "score": 5.3025,
+                "title": "Product Business Analyst",
+                "semantic_factor": 0.23861335517313914,
+                "candidate_phrases": 9,
+                "job_phrases": 5
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.25,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 1.0,
+              "recall_at_3": 0.75,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.8,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0
+            }
+          },
+          "fallback_reasons": []
+        },
+        {
+          "candidate_id": "hc-platform",
+          "relevance": {
+            "h-ds": 1,
+            "h-da": 0,
+            "h-ml": 2,
+            "h-ops": 3,
+            "h-back": 2,
+            "h-front": 0,
+            "h-full": 1,
+            "h-ba": 0
+          },
+          "rationale": "Strong operational experience in infrastructure; adjacent model serving/backend responsibilities transfer, while model research and UI design are limited.",
+          "baseline": {
+            "ranking": [
+              {
+                "job_id": "h-ops",
+                "score": 78.125,
+                "title": "ML Platform Engineer"
+              },
+              {
+                "job_id": "h-ml",
+                "score": 41.4063,
+                "title": "Machine Learning Engineer"
+              },
+              {
+                "job_id": "h-back",
+                "score": 21.875,
+                "title": "API Backend Developer"
+              },
+              {
+                "job_id": "h-ds",
+                "score": 12.8906,
+                "title": "Applied Data Scientist"
+              },
+              {
+                "job_id": "h-full",
+                "score": 8.0357,
+                "title": "Full Stack Application Developer"
+              },
+              {
+                "job_id": "h-front",
+                "score": 0.0,
+                "title": "Mobile Interface Developer"
+              },
+              {
+                "job_id": "h-ba",
+                "score": 0.0,
+                "title": "Product Business Analyst"
+              },
+              {
+                "job_id": "h-da",
+                "score": 0.0,
+                "title": "Reporting Data Analyst"
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.3333333333333333,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 1.0,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.6,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0
+            }
+          },
+          "hybrid": {
+            "ranking": [
+              {
+                "job_id": "h-ops",
+                "score": 81.6313,
+                "title": "ML Platform Engineer",
+                "semantic_factor": 0.9565654950064466,
+                "candidate_phrases": 8,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ml",
+                "score": 44.1658,
+                "title": "Machine Learning Engineer",
+                "semantic_factor": 0.5520401557148569,
+                "candidate_phrases": 8,
+                "job_phrases": 7
+              },
+              {
+                "job_id": "h-back",
+                "score": 25.1909,
+                "title": "API Backend Developer",
+                "semantic_factor": 0.3845435601585217,
+                "candidate_phrases": 8,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ds",
+                "score": 17.8115,
+                "title": "Applied Data Scientist",
+                "semantic_factor": 0.37494790768556174,
+                "candidate_phrases": 8,
+                "job_phrases": 5
+              },
+              {
+                "job_id": "h-full",
+                "score": 14.6788,
+                "title": "Full Stack Application Developer",
+                "semantic_factor": 0.3792940256854807,
+                "candidate_phrases": 8,
+                "job_phrases": 3
+              },
+              {
+                "job_id": "h-ba",
+                "score": 9.5107,
+                "title": "Product Business Analyst",
+                "semantic_factor": 0.4279815936594618,
+                "candidate_phrases": 8,
+                "job_phrases": 5
+              },
+              {
+                "job_id": "h-da",
+                "score": 8.9542,
+                "title": "Reporting Data Analyst",
+                "semantic_factor": 0.40293722815906013,
+                "candidate_phrases": 8,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-front",
+                "score": 5.7597,
+                "title": "Mobile Interface Developer",
+                "semantic_factor": 0.2591850336591211,
+                "candidate_phrases": 8,
+                "job_phrases": 4
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.3333333333333333,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 1.0,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.6,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0
+            }
+          },
+          "fallback_reasons": []
+        },
+        {
+          "candidate_id": "hc-api",
+          "relevance": {
+            "h-ds": 1,
+            "h-da": 1,
+            "h-ml": 1,
+            "h-ops": 2,
+            "h-back": 3,
+            "h-front": 1,
+            "h-full": 2,
+            "h-ba": 0
+          },
+          "rationale": "Direct API/database experience meets backend scope; deployment and application development provide useful partial alignment elsewhere.",
+          "baseline": {
+            "ranking": [
+              {
+                "job_id": "h-back",
+                "score": 78.125,
+                "title": "API Backend Developer"
+              },
+              {
+                "job_id": "h-ml",
+                "score": 24.2188,
+                "title": "Machine Learning Engineer"
+              },
+              {
+                "job_id": "h-da",
+                "score": 19.6429,
+                "title": "Reporting Data Analyst"
+              },
+              {
+                "job_id": "h-ds",
+                "score": 12.8906,
+                "title": "Applied Data Scientist"
+              },
+              {
+                "job_id": "h-ops",
+                "score": 12.8906,
+                "title": "ML Platform Engineer"
+              },
+              {
+                "job_id": "h-full",
+                "score": 8.0357,
+                "title": "Full Stack Application Developer"
+              },
+              {
+                "job_id": "h-front",
+                "score": 0.0,
+                "title": "Mobile Interface Developer"
+              },
+              {
+                "job_id": "h-ba",
+                "score": 0.0,
+                "title": "Product Business Analyst"
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.3333333333333333,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333333333333333,
+              "recall_at_3": 0.3333333333333333,
+              "ndcg_at_3": 0.7823626121533189,
+              "precision_at_5": 0.4,
+              "recall_at_5": 0.6666666666666666,
+              "ndcg_at_5": 0.8672514187759652
+            }
+          },
+          "hybrid": {
+            "ranking": [
+              {
+                "job_id": "h-back",
+                "score": 80.5902,
+                "title": "API Backend Developer",
+                "semantic_factor": 0.9045089476357534,
+                "candidate_phrases": 8,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ml",
+                "score": 26.8753,
+                "title": "Machine Learning Engineer",
+                "semantic_factor": 0.3750165831664614,
+                "candidate_phrases": 8,
+                "job_phrases": 7
+              },
+              {
+                "job_id": "h-da",
+                "score": 23.0277,
+                "title": "Reporting Data Analyst",
+                "semantic_factor": 0.34874643970826547,
+                "candidate_phrases": 8,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-full",
+                "score": 22.104,
+                "title": "Full Stack Application Developer",
+                "semantic_factor": 0.7134293378300569,
+                "candidate_phrases": 8,
+                "job_phrases": 3
+              },
+              {
+                "job_id": "h-ops",
+                "score": 18.2041,
+                "title": "ML Platform Engineer",
+                "semantic_factor": 0.394580117062607,
+                "candidate_phrases": 8,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ds",
+                "score": 17.4555,
+                "title": "Applied Data Scientist",
+                "semantic_factor": 0.3571478155951564,
+                "candidate_phrases": 8,
+                "job_phrases": 5
+              },
+              {
+                "job_id": "h-front",
+                "score": 14.2877,
+                "title": "Mobile Interface Developer",
+                "semantic_factor": 0.6429458759861653,
+                "candidate_phrases": 8,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ba",
+                "score": 7.4289,
+                "title": "Product Business Analyst",
+                "semantic_factor": 0.33430230837064717,
+                "candidate_phrases": 8,
+                "job_phrases": 5
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.3333333333333333,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.3333333333333333,
+              "recall_at_3": 0.3333333333333333,
+              "ndcg_at_3": 0.7823626121533189,
+              "precision_at_5": 0.6,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.9440871577840737
+            }
+          },
+          "fallback_reasons": []
+        },
+        {
+          "candidate_id": "hc-mobile",
+          "relevance": {
+            "h-ds": 0,
+            "h-da": 1,
+            "h-ml": 0,
+            "h-ops": 0,
+            "h-back": 1,
+            "h-front": 3,
+            "h-full": 2,
+            "h-ba": 1
+          },
+          "rationale": "Mobile component project aligns with mobile interface role; JavaScript transfers to full-stack work but backend experience is missing and duration unknown.",
+          "baseline": {
+            "ranking": [
+              {
+                "job_id": "h-front",
+                "score": 72.3214,
+                "title": "Mobile Interface Developer"
+              },
+              {
+                "job_id": "h-full",
+                "score": 14.7321,
+                "title": "Full Stack Application Developer"
+              },
+              {
+                "job_id": "h-back",
+                "score": 0.0,
+                "title": "API Backend Developer"
+              },
+              {
+                "job_id": "h-ds",
+                "score": 0.0,
+                "title": "Applied Data Scientist"
+              },
+              {
+                "job_id": "h-ml",
+                "score": 0.0,
+                "title": "Machine Learning Engineer"
+              },
+              {
+                "job_id": "h-ops",
+                "score": 0.0,
+                "title": "ML Platform Engineer"
+              },
+              {
+                "job_id": "h-ba",
+                "score": 0.0,
+                "title": "Product Business Analyst"
+              },
+              {
+                "job_id": "h-da",
+                "score": 0.0,
+                "title": "Reporting Data Analyst"
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.5,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.6666666666666666,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.4,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.9199310623642679
+            }
+          },
+          "hybrid": {
+            "ranking": [
+              {
+                "job_id": "h-front",
+                "score": 76.8408,
+                "title": "Mobile Interface Developer",
+                "semantic_factor": 0.9265877719195896,
+                "candidate_phrases": 5,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-full",
+                "score": 27.7038,
+                "title": "Full Stack Application Developer",
+                "semantic_factor": 0.7310478127173471,
+                "candidate_phrases": 5,
+                "job_phrases": 3
+              },
+              {
+                "job_id": "h-back",
+                "score": 9.6383,
+                "title": "API Backend Developer",
+                "semantic_factor": 0.4819140817935133,
+                "candidate_phrases": 5,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-da",
+                "score": 8.2914,
+                "title": "Reporting Data Analyst",
+                "semantic_factor": 0.3731133882223445,
+                "candidate_phrases": 5,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ds",
+                "score": 6.9813,
+                "title": "Applied Data Scientist",
+                "semantic_factor": 0.34906696467070536,
+                "candidate_phrases": 5,
+                "job_phrases": 5
+              },
+              {
+                "job_id": "h-ml",
+                "score": 6.4101,
+                "title": "Machine Learning Engineer",
+                "semantic_factor": 0.32050442174482663,
+                "candidate_phrases": 5,
+                "job_phrases": 7
+              },
+              {
+                "job_id": "h-ba",
+                "score": 5.8609,
+                "title": "Product Business Analyst",
+                "semantic_factor": 0.26374047975895154,
+                "candidate_phrases": 5,
+                "job_phrases": 5
+              },
+              {
+                "job_id": "h-ops",
+                "score": 4.8487,
+                "title": "ML Platform Engineer",
+                "semantic_factor": 0.24243485423855957,
+                "candidate_phrases": 5,
+                "job_phrases": 4
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.5,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.6666666666666666,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.4,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.9621115832518098
+            }
+          },
+          "fallback_reasons": []
+        },
+        {
+          "candidate_id": "hc-web",
+          "relevance": {
+            "h-ds": 1,
+            "h-da": 1,
+            "h-ml": 1,
+            "h-ops": 1,
+            "h-back": 2,
+            "h-front": 2,
+            "h-full": 3,
+            "h-ba": 0
+          },
+          "rationale": "Direct full-stack product project; backend and UI duties are relevant to adjacent roles despite framework differences; limited operations/data specialization.",
+          "baseline": {
+            "ranking": [
+              {
+                "job_id": "h-full",
+                "score": 72.3214,
+                "title": "Full Stack Application Developer"
+              },
+              {
+                "job_id": "h-front",
+                "score": 39.2857,
+                "title": "Mobile Interface Developer"
+              },
+              {
+                "job_id": "h-back",
+                "score": 15.625,
+                "title": "API Backend Developer"
+              },
+              {
+                "job_id": "h-ops",
+                "score": 8.5938,
+                "title": "ML Platform Engineer"
+              },
+              {
+                "job_id": "h-ds",
+                "score": 7.0313,
+                "title": "Applied Data Scientist"
+              },
+              {
+                "job_id": "h-ml",
+                "score": 4.6875,
+                "title": "Machine Learning Engineer"
+              },
+              {
+                "job_id": "h-ba",
+                "score": 0.0,
+                "title": "Product Business Analyst"
+              },
+              {
+                "job_id": "h-da",
+                "score": 0.0,
+                "title": "Reporting Data Analyst"
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.3333333333333333,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 1.0,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.6,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0
+            }
+          },
+          "hybrid": {
+            "ranking": [
+              {
+                "job_id": "h-full",
+                "score": 77.0343,
+                "title": "Full Stack Application Developer",
+                "semantic_factor": 0.9352932807110313,
+                "candidate_phrases": 5,
+                "job_phrases": 3
+              },
+              {
+                "job_id": "h-front",
+                "score": 47.3196,
+                "title": "Mobile Interface Developer",
+                "semantic_factor": 0.7543838723897975,
+                "candidate_phrases": 5,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-back",
+                "score": 25.3966,
+                "title": "API Backend Developer",
+                "semantic_factor": 0.6448315969366404,
+                "candidate_phrases": 5,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ops",
+                "score": 12.7636,
+                "title": "ML Platform Engineer",
+                "semantic_factor": 0.2944310397417389,
+                "candidate_phrases": 5,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ds",
+                "score": 11.5738,
+                "title": "Applied Data Scientist",
+                "semantic_factor": 0.2974377701320729,
+                "candidate_phrases": 5,
+                "job_phrases": 5
+              },
+              {
+                "job_id": "h-ml",
+                "score": 10.9372,
+                "title": "Machine Learning Engineer",
+                "semantic_factor": 0.35936227906709345,
+                "candidate_phrases": 5,
+                "job_phrases": 7
+              },
+              {
+                "job_id": "h-da",
+                "score": 8.237,
+                "title": "Reporting Data Analyst",
+                "semantic_factor": 0.37066450005398854,
+                "candidate_phrases": 5,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ba",
+                "score": 5.7776,
+                "title": "Product Business Analyst",
+                "semantic_factor": 0.259989792027763,
+                "candidate_phrases": 5,
+                "job_phrases": 5
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.3333333333333333,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 1.0,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 1.0,
+              "precision_at_5": 0.6,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 1.0
+            }
+          },
+          "fallback_reasons": []
+        },
+        {
+          "candidate_id": "hc-business",
+          "relevance": {
+            "h-ds": 1,
+            "h-da": 2,
+            "h-ml": 0,
+            "h-ops": 0,
+            "h-back": 0,
+            "h-front": 0,
+            "h-full": 1,
+            "h-ba": 3
+          },
+          "rationale": "Direct business analysis and process documentation; partial reporting role fit through BI exposure, while technical engineering skills are largely absent.",
+          "baseline": {
+            "ranking": [
+              {
+                "job_id": "h-ba",
+                "score": 75.0,
+                "title": "Product Business Analyst"
+              },
+              {
+                "job_id": "h-da",
+                "score": 32.7381,
+                "title": "Reporting Data Analyst"
+              },
+              {
+                "job_id": "h-back",
+                "score": 0.0,
+                "title": "API Backend Developer"
+              },
+              {
+                "job_id": "h-ds",
+                "score": 0.0,
+                "title": "Applied Data Scientist"
+              },
+              {
+                "job_id": "h-full",
+                "score": 0.0,
+                "title": "Full Stack Application Developer"
+              },
+              {
+                "job_id": "h-ml",
+                "score": 0.0,
+                "title": "Machine Learning Engineer"
+              },
+              {
+                "job_id": "h-ops",
+                "score": 0.0,
+                "title": "ML Platform Engineer"
+              },
+              {
+                "job_id": "h-front",
+                "score": 0.0,
+                "title": "Mobile Interface Developer"
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.5,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.6666666666666666,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 0.9467676761267002,
+              "precision_at_5": 0.4,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.9884819477308039
+            }
+          },
+          "hybrid": {
+            "ranking": [
+              {
+                "job_id": "h-ba",
+                "score": 78.0699,
+                "title": "Product Business Analyst",
+                "semantic_factor": 0.8881460757541312,
+                "candidate_phrases": 6,
+                "job_phrases": 5
+              },
+              {
+                "job_id": "h-da",
+                "score": 38.0108,
+                "title": "Reporting Data Analyst",
+                "semantic_factor": 0.5646524750082343,
+                "candidate_phrases": 6,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ops",
+                "score": 8.6346,
+                "title": "ML Platform Engineer",
+                "semantic_factor": 0.4317322293032134,
+                "candidate_phrases": 6,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-back",
+                "score": 8.1105,
+                "title": "API Backend Developer",
+                "semantic_factor": 0.40552625880754195,
+                "candidate_phrases": 6,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ds",
+                "score": 7.857,
+                "title": "Applied Data Scientist",
+                "semantic_factor": 0.3928510289130683,
+                "candidate_phrases": 6,
+                "job_phrases": 5
+              },
+              {
+                "job_id": "h-full",
+                "score": 7.2339,
+                "title": "Full Stack Application Developer",
+                "semantic_factor": 0.3255239022829972,
+                "candidate_phrases": 6,
+                "job_phrases": 3
+              },
+              {
+                "job_id": "h-front",
+                "score": 7.2117,
+                "title": "Mobile Interface Developer",
+                "semantic_factor": 0.3245248693055968,
+                "candidate_phrases": 6,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ml",
+                "score": 6.0841,
+                "title": "Machine Learning Engineer",
+                "semantic_factor": 0.3042032183424057,
+                "candidate_phrases": 6,
+                "job_phrases": 7
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 1.0,
+              "recall_at_1": 0.5,
+              "ndcg_at_1": 1.0,
+              "precision_at_3": 0.6666666666666666,
+              "recall_at_3": 1.0,
+              "ndcg_at_3": 0.9467676761267002,
+              "precision_at_5": 0.4,
+              "recall_at_5": 1.0,
+              "ndcg_at_5": 0.9446403376495933
+            }
+          },
+          "fallback_reasons": []
+        },
+        {
+          "candidate_id": "hc-switch",
+          "relevance": {
+            "h-ds": 0,
+            "h-da": 1,
+            "h-ml": 0,
+            "h-ops": 0,
+            "h-back": 0,
+            "h-front": 0,
+            "h-full": 0,
+            "h-ba": 1
+          },
+          "rationale": "Career-switcher with broadly transferable communication and workflow interest but insufficient technical evidence for any job in this fixture pool; no relevant jobs under grades 2\u20133.",
+          "baseline": {
+            "ranking": [
+              {
+                "job_id": "h-back",
+                "score": 0.0,
+                "title": "API Backend Developer"
+              },
+              {
+                "job_id": "h-ds",
+                "score": 0.0,
+                "title": "Applied Data Scientist"
+              },
+              {
+                "job_id": "h-full",
+                "score": 0.0,
+                "title": "Full Stack Application Developer"
+              },
+              {
+                "job_id": "h-ml",
+                "score": 0.0,
+                "title": "Machine Learning Engineer"
+              },
+              {
+                "job_id": "h-ops",
+                "score": 0.0,
+                "title": "ML Platform Engineer"
+              },
+              {
+                "job_id": "h-front",
+                "score": 0.0,
+                "title": "Mobile Interface Developer"
+              },
+              {
+                "job_id": "h-ba",
+                "score": 0.0,
+                "title": "Product Business Analyst"
+              },
+              {
+                "job_id": "h-da",
+                "score": 0.0,
+                "title": "Reporting Data Analyst"
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": null,
+              "ndcg_at_1": null,
+              "precision_at_3": 0.0,
+              "recall_at_3": null,
+              "ndcg_at_3": null,
+              "precision_at_5": 0.0,
+              "recall_at_5": null,
+              "ndcg_at_5": null
+            }
+          },
+          "hybrid": {
+            "ranking": [
+              {
+                "job_id": "h-ba",
+                "score": 20.8319,
+                "title": "Product Business Analyst",
+                "semantic_factor": 0.9374363466348984,
+                "candidate_phrases": 3,
+                "job_phrases": 5
+              },
+              {
+                "job_id": "h-da",
+                "score": 9.9528,
+                "title": "Reporting Data Analyst",
+                "semantic_factor": 0.447876060451624,
+                "candidate_phrases": 3,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ops",
+                "score": 8.2108,
+                "title": "ML Platform Engineer",
+                "semantic_factor": 0.4105380101674282,
+                "candidate_phrases": 3,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-back",
+                "score": 6.5732,
+                "title": "API Backend Developer",
+                "semantic_factor": 0.3286607621367008,
+                "candidate_phrases": 3,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-full",
+                "score": 5.4913,
+                "title": "Full Stack Application Developer",
+                "semantic_factor": 0.24710775851420977,
+                "candidate_phrases": 3,
+                "job_phrases": 3
+              },
+              {
+                "job_id": "h-ds",
+                "score": 5.4333,
+                "title": "Applied Data Scientist",
+                "semantic_factor": 0.2716645483579765,
+                "candidate_phrases": 3,
+                "job_phrases": 5
+              },
+              {
+                "job_id": "h-front",
+                "score": 4.8931,
+                "title": "Mobile Interface Developer",
+                "semantic_factor": 0.22019005488435672,
+                "candidate_phrases": 3,
+                "job_phrases": 4
+              },
+              {
+                "job_id": "h-ml",
+                "score": 4.641,
+                "title": "Machine Learning Engineer",
+                "semantic_factor": 0.23204909382508423,
+                "candidate_phrases": 3,
+                "job_phrases": 7
+              }
+            ],
+            "metrics": {
+              "precision_at_1": 0.0,
+              "recall_at_1": null,
+              "ndcg_at_1": null,
+              "precision_at_3": 0.0,
+              "recall_at_3": null,
+              "ndcg_at_3": null,
+              "precision_at_5": 0.0,
+              "recall_at_5": null,
+              "ndcg_at_5": null
+            }
+          },
+          "fallback_reasons": []
+        }
+      ]
+    }
+  },
+  "tracking": {
+    "status": "recorded",
+    "experiment": "careercompass-phase43-job-matching-v1",
+    "runs": [
+      {
+        "split": "development",
+        "approach": "baseline",
+        "run_id": "25894f2e82084b76b5903c7d25d2b543",
+        "experiment_id": "1"
+      },
+      {
+        "split": "development",
+        "approach": "hybrid",
+        "run_id": "220871895d2f4629a475254d55818cc1",
+        "experiment_id": "1"
+      },
+      {
+        "split": "held_out_synthetic",
+        "approach": "baseline",
+        "run_id": "b53b9238e8104b5fa4f80e309eae27df",
+        "experiment_id": "1"
+      },
+      {
+        "split": "held_out_synthetic",
+        "approach": "hybrid",
+        "run_id": "771cabbb77224438b84f7597916a26b1",
+        "experiment_id": "1"
+      }
+    ]
+  }
+}

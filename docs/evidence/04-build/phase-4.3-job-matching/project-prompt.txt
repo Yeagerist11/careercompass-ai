@@ -1,0 +1,719 @@
+Phase 4.2 is approved.
+
+Proceed to Phase 4.3 — ML/NLP and Explainable Job
+Matching for CareerCompass AI.
+
+Read AGENTS.md, README.md, all relevant design documents,
+the approved scoring methodology, dataset strategy,
+and Phase 4.2 verification report.
+
+Inspect the existing implementation before making changes.
+
+Preserve all working authentication, candidate profile,
+resume analysis and profile synchronization features.
+
+==================================================
+1. DEVELOPMENT WORKFLOW
+==================================================
+
+Verify that the working tree is clean.
+
+Create a new feature branch:
+
+feature/explainable-job-matching
+
+Base it on the completed Phase 4.2 implementation.
+
+Implement features incrementally.
+
+Run relevant tests after every major change.
+
+Continue supporting SQLite for development while
+maintaining PostgreSQL compatibility.
+
+Implement only Phase 4.3.
+
+Do not proceed to the complete skill-gap module,
+assessments, learning roadmap or career simulator.
+
+==================================================
+2. JOB DESCRIPTION MANAGEMENT
+==================================================
+
+Implement the approved job-related database models.
+
+Allow authenticated users to:
+
+- Create a job description manually.
+- Paste complete job descriptions.
+- Enter company name.
+- Specify job title.
+- Specify employment type.
+- Specify experience requirements.
+- Specify location and remote-work preference.
+- Save, edit and delete job descriptions.
+- Manage multiple target jobs.
+
+Support PDF and DOCX job description uploads only
+if they can safely reuse the existing document
+processing infrastructure.
+
+Do not add live job portal scraping in this phase.
+
+Use genuine user-provided or clearly labeled
+synthetic job descriptions.
+
+==================================================
+3. JOB DESCRIPTION NLP PIPELINE
+==================================================
+
+Build a reusable job description analysis pipeline.
+
+Extract:
+
+- Job title
+- Required technical skills
+- Preferred technical skills
+- Minimum relevant experience
+- Educational requirements
+- Certifications
+- Responsibilities
+- Domain-specific keywords
+
+Identify required and preferred requirements
+using section-aware extraction.
+
+For example:
+
+"Required qualifications: Python, SQL, Machine Learning"
+
+"Preferred qualifications: Docker, AWS, MLflow"
+
+Reuse the existing 72-skill taxonomy and
+normalization infrastructure where appropriate.
+
+Extend the taxonomy using meaningful,
+documented additions.
+
+Prevent false-positive skill matching.
+
+Allow users to review and correct extracted
+job requirements before calculating compatibility.
+
+Never invent requirements when they are absent.
+
+==================================================
+4. CANDIDATE REPRESENTATION
+==================================================
+
+Build a structured representation of the candidate
+using genuine profile information.
+
+Include:
+
+- Confirmed technical skills
+- Skill evidence sources
+- Education
+- Work experience
+- Internships
+- Projects
+- Certifications
+- Relevant professional summary
+
+Distinguish:
+
+- Self-reported skills
+- Resume-reported skills
+- Demonstrated skills
+
+The assessment module is not implemented yet.
+
+Do not fabricate demonstrated proficiency.
+
+Do not include names, age, gender, photographs,
+religion, ethnicity or unrelated protected personal
+characteristics in compatibility scoring.
+
+Deduplicate skills and evidence sources.
+
+Do not inflate scores through repeated keywords.
+
+==================================================
+5. RULE-BASED MATCHING BASELINE
+==================================================
+
+Implement a transparent deterministic baseline.
+
+Calculate:
+
+A. Required skill coverage
+
+Compare the candidate's confirmed skills
+with required job skills.
+
+B. Preferred skill coverage
+
+Compare the candidate's confirmed skills
+with preferred job skills.
+
+C. Relevant experience
+
+Compare relevant candidate experience with the
+explicitly stated job experience requirement.
+
+Handle missing experience information carefully.
+
+Do not claim that missing information means
+the candidate has no ability.
+
+Do not count overlapping experience periods twice.
+
+Reuse the approved skill evidence-strength
+methodology from docs/scoring-design.md.
+
+Explain every baseline result.
+
+==================================================
+6. SEMANTIC MATCHING ENGINE
+==================================================
+
+Implement semantic matching using an appropriate
+pretrained Sentence Transformer embedding model.
+
+Evaluate the model recommendation from
+docs/ml-design.md.
+
+A lightweight example candidate is:
+
+sentence-transformers/all-MiniLM-L6-v2
+
+Verify model compatibility, model license,
+download requirements and resource usage.
+
+Use an appropriate immutable model revision
+or versioned model configuration.
+
+Check network access before downloading models.
+
+Request approval for model downloads where
+required by the environment.
+
+Generate embeddings from relevant candidate
+profile information and job requirements.
+
+Exclude personal identifiers and unrelated text.
+
+Calculate cosine similarity.
+
+Define and document the transformation from
+raw cosine similarity into a bounded scoring factor.
+
+Do not allow negative or out-of-range final scores.
+
+Cache embeddings where appropriate.
+
+Avoid repeated model loading.
+
+Support CPU inference.
+
+Do not require a GPU.
+
+Use lazy loading so that an unavailable embedding
+model does not prevent Django from starting.
+
+If the model cannot run locally, provide a
+transparent rule-based fallback.
+
+Never simulate a successful semantic inference.
+
+Distinguish fallback results from genuine
+embedding-based results in APIs and UI.
+
+==================================================
+7. SHARED COMPATIBILITY SCORING ENGINE
+==================================================
+
+Implement the approved initial formula:
+
+Required skill coverage: 55%
+Preferred skill coverage: 15%
+Semantic similarity: 20%
+Relevant experience: 10%
+
+Use docs/scoring-design.md as the source of truth.
+
+Requirements:
+
+- Deterministic calculation.
+- Configurable versioned weights.
+- Score constrained to 0-100.
+- Individual factor values.
+- Weighted factor contributions.
+- Transparent evidence sources.
+- Missing factor handling.
+- Weight normalization where applicable.
+- Clear limitations and uncertainty.
+- No duplicated skill contributions.
+- No fabricated proficiency.
+
+Document how absent preferred skills, absent
+experience requirements and unavailable semantic
+inference affect the score.
+
+Do not treat missing required candidate skills
+as unavailable factors.
+
+Handle empty job requirements without producing
+misleading high compatibility scores.
+
+Record the scoring version and available factors.
+
+The same scoring engine will later support the
+Skill-Gap Analyzer and Career Readiness Simulator.
+
+Keep it independent from API views and reusable
+through a shared service interface.
+
+Compatibility must never be described as a
+probability of employment or hiring success.
+
+==================================================
+8. EXPLAINABILITY ENGINE
+==================================================
+
+For every match result, generate structured
+explanations including:
+
+- Overall compatibility score.
+- Required skill coverage.
+- Preferred skill coverage.
+- Semantic similarity.
+- Experience alignment.
+- Matched required skills.
+- Missing required skills.
+- Matched preferred skills.
+- Missing preferred skills.
+- Evidence strength.
+- Major positive contributors.
+- Major score limitations.
+- Missing or unavailable information.
+
+Example:
+
+Overall compatibility: 72%
+
+Required skills:
+Python: matched
+SQL: matched
+Machine Learning: matched
+Docker: missing
+AWS: missing
+
+Experience:
+The job requests two years of relevant experience.
+The candidate has six months of recorded experience.
+
+Provide explanations grounded in actual evidence.
+
+Do not invent reasons using an LLM.
+
+When natural-language AI explanations are used,
+validate them against the genuine scoring output.
+
+==================================================
+9. JOB RANKING
+==================================================
+
+Support ranking multiple saved job descriptions
+against the candidate's current profile.
+
+Sort by compatibility scores.
+
+Display:
+
+- Job title
+- Company
+- Compatibility score
+- Required skills matched
+- Important missing requirements
+- Experience alignment
+- Scoring method and availability
+
+Handle ties consistently.
+
+Do not silently compare incompatible scoring modes.
+
+If semantic matching is unavailable for some jobs,
+use a consistent baseline or clearly separate
+the ranking methods.
+
+==================================================
+10. DATABASE AND API IMPLEMENTATION
+==================================================
+
+Implement necessary approved models, such as:
+
+- JobRole
+- JobDescription
+- JobRequiredSkill
+- MatchResult
+
+Reuse existing models where possible.
+
+Persist scoring snapshots with model and scoring
+versions.
+
+Ensure outdated results are marked stale when
+candidate profiles or job requirements change.
+
+Implement APIs based on docs/api-design.md for:
+
+- Job description CRUD.
+- Job requirement extraction.
+- Requirement review and confirmation.
+- Compatibility calculation.
+- Match result retrieval.
+- Explanation retrieval.
+- Job ranking.
+- Match recalculation.
+
+Implement authentication and ownership enforcement.
+
+Generate migrations.
+
+Update OpenAPI documentation.
+
+==================================================
+11. FRONTEND IMPLEMENTATION
+==================================================
+
+Replace the Job Matching placeholder with a
+professional working interface.
+
+Build the following views:
+
+A. Job management
+
+- Add a job description.
+- Paste job requirements.
+- View saved jobs.
+- Edit and delete jobs.
+
+B. Requirement analysis
+
+- Extracted required skills.
+- Extracted preferred skills.
+- Experience requirements.
+- Editable and confirmable requirements.
+
+C. Compatibility results
+
+- Overall compatibility score.
+- Factor contribution breakdown.
+- Required skill coverage.
+- Preferred skill coverage.
+- Semantic similarity.
+- Experience alignment.
+- Matched and missing skills.
+- Evidence and limitations.
+
+D. Job ranking
+
+- Ranked saved jobs.
+- Filters and sorting.
+- Clear comparisons between target roles.
+- Links to detailed compatibility reports.
+
+E. Recommendations
+
+- Show important missing requirements.
+- Explain the major causes of lower scores.
+- Prepare integration points for the future
+  skill-gap analysis module.
+
+Use Recharts for meaningful visualizations.
+
+Maintain the approved design system.
+
+Support dark mode, mobile responsiveness,
+accessibility, loading and error states.
+
+Render only actual API results.
+
+Do not populate real screens with fabricated
+compatibility scores.
+
+==================================================
+12. EVALUATION DATASET
+==================================================
+
+Create a reproducible synthetic evaluation dataset
+containing diverse candidate profiles and job
+descriptions.
+
+Cover roles such as:
+
+- Data Scientist
+- Data Analyst
+- ML Engineer
+- MLOps Engineer
+- Backend Developer
+- Frontend Developer
+- Full Stack Developer
+- Business Analyst
+
+Include:
+
+- Strong matches
+- Partial matches
+- Weak matches
+- Skill aliases
+- Unrelated keyword overlap
+- Missing required skills
+- Missing experience information
+- Ambiguous job descriptions
+- Similar but distinct technical skills
+
+Create human-reviewable relevance labels.
+
+Separate development fixtures from held-out
+evaluation fixtures.
+
+Do not define relevance labels using the scoring
+formula being evaluated.
+
+Avoid data leakage between evaluation splits.
+
+Document the limitations of synthetic data.
+
+Do not commit personal resumes or confidential
+job descriptions.
+
+==================================================
+13. ML EVALUATION
+==================================================
+
+Compare at least two approaches:
+
+Model A:
+Deterministic rule-based matching baseline.
+
+Model B:
+Hybrid rule-based and semantic matching.
+
+Optionally include a semantic-only comparator
+if it helps demonstrate genuine trade-offs.
+
+Use appropriate metrics for each task.
+
+Skill extraction:
+- Precision
+- Recall
+- F1 score
+
+Job ranking:
+- Precision@K
+- Recall@K
+- NDCG@K
+
+Use actual predefined relevance labels.
+
+Report sample sizes, metric definitions,
+evaluation settings and calculated results.
+
+Handle queries without relevant jobs explicitly.
+
+Do not tune weights using the held-out test set.
+
+Do not claim hybrid matching is superior unless
+the evaluation supports that conclusion.
+
+Record latency and approximate CPU resource
+requirements where practical.
+
+==================================================
+14. MLFLOW INTEGRATION
+==================================================
+
+Attempt installation of the approved optional
+MLflow dependencies if permitted.
+
+Track actual evaluation experiments containing:
+
+- Experiment name
+- Model name and revision
+- Dataset version
+- Scoring configuration
+- Model parameters
+- Evaluation metrics
+- Runtime information
+- Relevant evaluation artifacts
+
+Never log private resume contents or personal
+candidate information into experiment tracking.
+
+If MLflow remains unavailable, retain
+reproducible JSON evaluation results and clearly
+document the limitation.
+
+Do not fabricate experiments or dashboard images.
+
+==================================================
+15. AUTOMATED TESTING
+==================================================
+
+Write backend tests covering:
+
+- Job description CRUD.
+- Required skill extraction.
+- Preferred skill extraction.
+- Skill alias normalization.
+- Accurate skill comparison.
+- Duplicate skill handling.
+- Experience calculation.
+- Semantic similarity integration.
+- Embedding model failure fallback.
+- Score range validation.
+- Weight validation.
+- Missing factor handling.
+- Empty requirement handling.
+- Explainability consistency.
+- Ranking correctness.
+- Stale match results.
+- Cross-user access prevention.
+
+Write frontend tests covering:
+
+- Job description submission.
+- Requirement confirmation.
+- Compatibility result rendering.
+- Factor contribution charts.
+- Error handling.
+- Job ranking.
+- Fallback disclosures.
+
+Add an end-to-end test covering:
+
+Login
+-> Select confirmed candidate profile
+-> Add job description
+-> Review extracted requirements
+-> Calculate compatibility
+-> Inspect explanations
+-> Compare saved jobs
+
+Use isolated synthetic test data.
+
+Run all existing and newly created tests.
+
+==================================================
+16. SECURITY, FAIRNESS AND PRIVACY
+==================================================
+
+Review:
+
+- Candidate data ownership.
+- Job description ownership.
+- Input validation.
+- Resource consumption limits.
+- Model download integrity.
+- Prompt injection resistance.
+- Private information protection.
+- Scoring fairness.
+- Sensitive data exclusion.
+
+Create test cases where irrelevant personal
+characteristics change but technical qualifications
+remain identical.
+
+Verify that excluded characteristics do not
+change the scoring result.
+
+Do not claim this establishes complete fairness.
+
+Document known limitations and remaining risks.
+
+==================================================
+17. VERIFICATION AND EVIDENCE
+==================================================
+
+Run:
+
+- Database migrations
+- Django system checks
+- Backend tests
+- Frontend tests
+- End-to-end browser tests
+- TypeScript checks
+- Linting
+- Production build
+- OpenAPI validation
+- Actual ML evaluation
+
+Capture genuine screenshots of:
+
+- Job description submission
+- Extracted requirements
+- Compatibility report
+- Factor contribution charts
+- Matched and missing skills
+- Ranked jobs
+- Actual evaluation results
+- MLflow experiments, if available
+
+Save evidence under:
+
+docs/evidence/04-build/phase-4.3-job-matching/
+
+Update:
+
+docs/ml-design.md
+docs/scoring-design.md
+docs/dataset-strategy.md
+docs/evidence/codex-usage-log.md
+
+Document actual capabilities used, technical
+decisions, errors, test results, evaluation
+metrics and Git commit hashes.
+
+Record model and reasoning effort only when
+verifiable.
+
+Never fabricate evidence.
+
+Create meaningful local Git commits.
+
+Do not push, merge or publish without approval.
+
+==================================================
+18. COMPLETION REPORT
+==================================================
+
+Provide a structured report containing:
+
+1. Features implemented
+2. Job description extraction methodology
+3. Candidate representation
+4. Rule-based matching logic
+5. Sentence Transformer model used
+6. Embedding and cosine similarity methodology
+7. Compatibility scoring implementation
+8. Worked examples from actual test fixtures
+9. Explainability architecture
+10. Database models and API endpoints
+11. Evaluation dataset and actual metrics
+12. Baseline versus hybrid comparison
+13. MLflow status
+14. Automated test results
+15. Security and privacy verification
+16. Screenshots
+17. Git commits
+18. Known limitations
+19. Demonstration instructions
+
+Stop after Phase 4.3.
+
+Wait for my approval before proceeding to
+Phase 4.4 — Skill-Gap Analysis.
+
+Begin now.

@@ -1,6 +1,12 @@
 # Dataset and evaluation strategy
 
-**Status** — Phase 4.2 uses an authored [eight-document synthetic resume corpus](../experiments/datasets/synthetic-resumes-v1/README.md), with two development and six separately designated held-out synthetic fixtures. Labels were manually specified in the generator before evaluation. Actual [metrics](evidence/04-build/phase-4.2-resume-analyzer/evaluation-results.json) are for canonical skill IDs only. No external datasets were downloaded. The larger matching evaluation protocol below remains planned.
+**Status** — Phase 4.3 adds [synthetic matching fixtures](../experiments/datasets/synthetic-job-matching-v1/README.md) with 13 candidate profiles, 12 jobs and 88 within-split pairs, manual canonical skill/priority labels and independent narrative relevance grades 0–3. Four development queries compare four jobs; nine held-out synthetic queries compare eight different jobs. First evaluation uses fixed 55/15/20/10 weights and pinned actual MiniLM inference. No external dataset was downloaded. The Phase 4.2 eight-document corpus remains historical evidence. The larger target protocol below remains planned.
+
+### Actual Phase 4.3 metrics
+
+Evaluate exact `(job, canonical skill, priority)` pairs: development TP/FP/FN 20/1/0, precision 95.24%, recall 100%, F1 97.56%; held-out synthetic 46/3/0, precision 93.88%, recall 100%, F1 96.84%. Role/experience mentions classified as extra skill suggestions are retained in the measured false positives and made reviewable before confirmation. The scored job requirements use predefined confirmed labels. The [per-query results](evidence/04-build/phase-4.3-job-matching/evaluation-results.json) contain measured baseline/hybrid ranking metrics and run IDs.
+
+Relevance grade >=2 defines binary relevance. Precision@K divides by `min(K, pool size)` and includes all queries; recall and graded NDCG exclude the one held-out query with no relevant job (8 eligible holdout queries). NDCG uses gains `2^grade-1` and log2 rank discount. Both methods used identical candidate/job pools and all 13 queries supported real local semantic inference. The held-out NDCG@3 went from 0.920895 to 0.936072 and NDCG@5 from 0.948243 to 0.970733. Recall@3 went from 0.760417 to 0.802083. Top-1 metrics were unchanged. Development ranking metrics were identical. These small authored fixtures are suitable for reproducible smoke comparison only, and are insufficient to establish general superiority or fairness.
 
 ## Candidate public data sources
 

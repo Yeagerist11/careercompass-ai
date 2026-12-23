@@ -1,6 +1,6 @@
 # API design — /api/v1/
 
-**Status** — Phase 4.2 implements the authentication, catalog, candidate profile and resume endpoints below. Stage 3 health, readiness and Swagger/OpenAPI remain available. Later career modules remain planned. See [Phase 4.2 contract refinements](decisions/0006-resume-analysis-phase.md). All paths are relative to /api/v1/ and include trailing slashes. JSON uses snake_case, UUID strings, ISO 8601 dates/UTC timestamps, numbers for scores and null for unknown. Resume upload uses multipart.
+**Status** — Phase 4.3 adds job management, reviewed requirements, explainable matching, saved snapshots and comparable ranking to the authentication, candidate profile and resume endpoints. Later career modules remain planned. See [Phase 4.3 contract refinements](decisions/0007-explainable-matching.md). All paths are relative to /api/v1/ and include trailing slashes. JSON uses snake_case, UUID strings, ISO 8601 dates/UTC timestamps, numbers for scores and null for unknown. Resume upload uses multipart.
 
 ## Shared contracts
 
@@ -27,11 +27,11 @@ Compact schema names below define response structures. Collections use the list 
 | EvidenceSummary | skill:Skill, strength:number, status:self_reported or resume_reported, evidence:[{id,source_type,confirmation_state,proficiency,note,resume_id,attempt_id}], assessment_score:number or null. Group by canonical ID; strongest confirmed claim 0.75, unconfirmed resume 0.50. Matching-specific status is reserved for later modules. |
 | Resume | id, original_name, media_type, size_bytes, status, analysis_revision, error_code, created_at |
 | Analysis | resume:Resume, draft:{personal:{name,email,phone,confidence_label?},summary,education:[],experience:[],projects:[],certifications:[],skills:[{skill_id,name,category,source_excerpt,confidence_label}],sections,missing_sections:[],quality:[{key,label,passed,suggestion}],suggestions:[],warnings:[],methodology} or null. Profile includes summary_source_id when imported. |
-| Job | id, role_id, title, company, body, requirements_state, requirements:[Requirement], min_experience_months, experience_context, responsibilities, revision |
-| Requirement | id, skill_id, priority:required/preferred/unspecified, confirmed, source_excerpt |
+| Job | id, role_id, title, company, body, employment_type, location, workplace, requirements_state, requirements:[Requirement], min_experience_months, experience_context, responsibilities, education, certifications, extracted_title, domain_keywords, extraction_warnings, extractor_version, revision, created_at, updated_at |
+| Requirement | id, skill_id, skill:Skill, priority:required/preferred/unspecified, confirmed, source_excerpt |
 | Factor | key:required/preferred/semantic/experience, value:0..1 or null, active_weight:0..1, contribution:0..100, reason_code |
 | Gap | skill_id, name, priority, status, strength, priority_rank, evidence_types, rationale |
-| Match | id, job_id, profile_revision, job_revision, as_of_month, score:0..100, mode:baseline/semantic, config_version, taxonomy_version, model_revision, factors:[Factor], gaps:[Gap], limitations:[code], stale:boolean, created_at |
+| Match | id, job_id, job_title, company, profile_revision, job_revision, as_of_month, score:0..100, mode:baseline/semantic, config_version, taxonomy_version, model_revision, semantic_reason, factors:[Factor], gaps:[Gap], experience:{value,required_months,known_months,reason,incomplete}, semantic:{candidate_phrases,job_phrases}, limitations:[text], stale:boolean, created_at |
 | Assessment | id, skill_id, title, version, description, question_count, pass_threshold, duration_minutes |
 | Attempt | id, assessment_id, status, questions:[{id,prompt,options:[{key,text}],topic}], total_count, submitted_at, score, passed, correct_count (score fields null before submission) |
 | AttemptResult | attempt_id, assessment_id, score, correct_count, total_count, passed, topic_results:[{topic,correct,total}], evidence:EvidenceSummary, profile_revision |
@@ -109,18 +109,20 @@ Example review sequence using an authenticated client: `POST resumes/` with mult
 | Method | URL | Auth | Request | Success response | Validation / specific errors and authorization |
 | --- | --- | --- | --- | --- | --- |
 | GET | jobs/ | Owner | role_id?, page | 200 [Job] | Optional active/owned role filter. |
-| POST | jobs/ | Owner | {title,company?,role_id?,body} | 201 Job | Body 20..20000 chars, active role if supplied, new draft. |
-| GET/PATCH/DELETE | jobs/{id}/ | Owner | GET/DELETE none; PATCH {title?,company?,role_id?,body?} | 200 Job / 204 | If-Match on writes, edit invalidates results/requirements as appropriate; delete cascades matching/roadmaps and nulls tracker reference. |
+| POST | jobs/ | Owner | {title,company?,role_id?,body,employment_type?,location?,workplace?} | 201 Job + ETag | Body 20..20000 chars, active role if supplied, new draft. Creates empty profile if necessary; at most 100 saved jobs. |
+| GET/PATCH/DELETE | jobs/{id}/ | Owner | GET/DELETE none; PATCH any create field | 200 Job + ETag / 204 | If-Match on writes/deletion; body/title/role change resets extracted requirements and revision. Metadata updates also advance revision and invalidate snapshots. Delete cascades match snapshots. |
 | POST | jobs/{id}/extract/ | Owner | empty JSON | 200 Job | If-Match; extract draft, classify with evidence; replace draft, revision change, uncertain items retained as unspecified. |
-| PUT | jobs/{id}/requirements/ | Owner | {requirements:[{skill_id,priority}],min_experience_months,experience_context,responsibilities} | 200 Job | If-Match, unique active skills, priority required/preferred only, at least one requirement; validate experience and context, mark confirmed. |
+| PUT | jobs/{id}/requirements/ | Owner | {requirements:[{skill_id,priority}],min_experience_months,experience_context,responsibilities,education?,certifications?} | 200 Job + ETag | If-Match, unique active skills, priority required/preferred only, at least one requirement; positive experience minimum requires reviewed context. |
 | POST | jobs/{id}/match/ | Owner | {mode:"auto" or "baseline"} (default auto) | 200 Match | Reviewed eligible profile and confirmed job (422), current revisions and as-of month checked or 409. Auto tries semantic then explicit baseline fallback, cache/reuse by configuration. |
 | POST | matches/rank/ | Owner | {job_ids:[UUID],mode?} | 200 {mode,results:[Match],limitations:[]} | 1..10 unique owned confirmed jobs and current profile; same mode/config/as-of month for all, ordered score descending then title/id; use baseline for entire batch if any semantic factor unavailable. |
 | GET | matches/ | Owner | job_id?,mode?,current_only?,page | 200 [Match] | Historical results marked stale; scores across modes not ranked together. |
 | GET | matches/{id}/ | Owner | none | 200 Match | Owned match, stale flag derived. |
-| GET | matches/{id}/explanation/ | Owner | none | 200 {score,mode,config_version,factors,gaps,limitations,stale} | Uses immutable snapshot; stale explicitly indicated. |
-| GET | matches/{id}/gaps/ | Owner | status?, priority? | 200 {results:[Gap],stale} | Status matched/partial/missing and priority required/preferred; omit status for all. |
-| GET | matches/{id}/gaps/priorities/ | Owner | none | 200 {results:[Gap],stale} | Missing and partial sorted required first then strength and stable name/id. |
+| GET | matches/{id}/explanation/ | Owner | none | 200 Match | Uses immutable snapshot; stale explicitly indicated. Current job title/company are display metadata. |
+| GET | matches/{id}/gaps/ | Owner | status?, priority? | 200 {results:[Gap],stale} | Planned Phase 4.4. Phase 4.3 exposes the match's evidence rows inline. |
+| GET | matches/{id}/gaps/priorities/ | Owner | none | 200 {results:[Gap],stale} | Planned Phase 4.4. Inline evidence rows are already ordered required first then lower strength. |
 | POST | simulator/ | Owner | {job_ids:[UUID],hypothetical_skill_ids:[UUID],mode?} | 200 {mode,results:[Simulation]} | 1..5 unique owned confirmed jobs, up to 20 unique active skills present in missing/partial requirements of at least one selected job. Current eligibility; consistent mode and snapshots, no database writes, 409 on changed revisions. |
+
+Example sequence: `POST jobs/` with `{"title":"Synthetic Backend Developer","body":"Required: Python, Django. Responsibilities: Build backend services."}`. Use its ETag for `POST jobs/{id}/extract/` with `{}`; review `requirements` and confirm with `PUT jobs/{id}/requirements/` and the returned ETag, actual catalog skill UUIDs, `min_experience_months:null`, `experience_context:""`, and reviewed `responsibilities`. Confirm the candidate profile through the profile API, then `POST jobs/{id}/match/` with `{"mode":"auto"}`. The response includes actual `mode`, `semantic_reason`, individual factor values/weights/points and evidence. Calling the same endpoint recalculates/reuses the current snapshot; profile/job revisions or month changes make previous snapshots stale. Rank multiple confirmed job IDs via `POST matches/rank/` with the same mode. All private IDs are owner-scoped.
 
 ## Assessments, learning and dashboard
 
