@@ -51,7 +51,7 @@ function ProfileReview({ data }: { data: ProfileData }) {
       <p className="card-detail">
         {profile?.profile_confirmed_at
           ? 'Your profile has been reviewed. New edits require another review.'
-          : 'Review your saved details before confirming your profile for future matching.'}
+          : 'Review your saved details before confirming your profile for job matching.'}
       </p>
       <button
         className="primary-button"

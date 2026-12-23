@@ -984,6 +984,175 @@ progress {
   gap: 16px;
   min-width: 0;
 }
+.job-requirement-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(130px, 200px) auto;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+.job-requirement-row p,
+.match-skill-row p,
+.factor-row p,
+.rank-row p {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.job-description-preview {
+  padding: 16px;
+  margin-bottom: 16px;
+}
+.job-description-preview summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.job-description-preview p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-top: 12px;
+  color: var(--muted);
+}
+.match-report {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.match-score-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.match-score-summary > div {
+  background: var(--canvas);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  min-width: 0;
+}
+.match-score-summary strong {
+  color: var(--primary);
+  font-size: 23px;
+}
+.match-score-number strong {
+  font-size: 34px;
+}
+.match-score-summary span,
+.match-score-summary p {
+  color: var(--muted);
+  font-size: 13px;
+}
+.match-report progress {
+  width: 100%;
+  accent-color: var(--primary);
+}
+.match-warning {
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 6px;
+  background: var(--canvas);
+  color: var(--text);
+}
+.match-chart {
+  min-width: 0;
+  width: 100%;
+  height: 220px;
+}
+.factor-list,
+.match-skill-list,
+.match-skill-group {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.factor-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 12px;
+}
+.factor-row h3 {
+  font-size: 15px;
+}
+.match-skill-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 12px;
+}
+.match-status {
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 12px;
+  text-transform: capitalize;
+  font-weight: 650;
+}
+.match-status.matched {
+  color: var(--primary);
+  background: var(--selected);
+}
+.match-status.missing {
+  color: var(--danger);
+}
+.match-status.partial {
+  color: var(--muted);
+}
+.rank-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+.rank-score {
+  text-align: right;
+  display: grid;
+  align-content: start;
+  gap: 5px;
+  justify-items: end;
+}
+.rank-score strong {
+  font-size: 27px;
+  color: var(--primary);
+}
+@media (max-width: 600px) {
+  .job-requirement-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .job-requirement-row .form-field {
+    grid-column: 1;
+  }
+  .match-score-summary,
+  .factor-row,
+  .rank-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rank-score {
+    text-align: left;
+    justify-items: start;
+  }
+  .match-skill-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .match-skill-row > strong {
+    grid-column: 2;
+  }
+  .job-requirement-row input,
+  .job-requirement-row select {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
 .resume-review > *,
 .review-records > *,
 .resume-drop,

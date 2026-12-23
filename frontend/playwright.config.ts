@@ -7,7 +7,7 @@ const frontend = fileURLToPath(new URL('./', import.meta.url));
 const python =
   process.platform === 'win32' ? '.\\.venv\\Scripts\\python.exe' : './.venv/bin/python';
 const origin = 'http://127.0.0.1:5174';
-const database = `phase42-e2e-${process.pid}-${randomBytes(4).toString('hex')}.sqlite3`;
+const database = `phase43-e2e-${process.pid}-${randomBytes(4).toString('hex')}.sqlite3`;
 
 export default defineConfig({
   testDir: './e2e',

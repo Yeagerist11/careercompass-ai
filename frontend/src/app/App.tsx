@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router';
 import { Shell } from './Shell';
 import { modules } from './navigation';
@@ -9,6 +9,10 @@ import { ResumePage } from '../features/resumes/ResumePage';
 import { EmptyState, LoadingState } from '../components/Feedback';
 import { initializeAuth, useAuth } from '../services/auth';
 import { Link } from 'react-router';
+
+const JobPage = lazy(() =>
+  import('../features/jobs/JobPage').then((module) => ({ default: module.JobPage })),
+);
 
 function ProtectedShell() {
   const auth = useAuth();
@@ -37,8 +41,18 @@ export function App() {
         <Route path="onboarding" element={<OnboardingPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="resumes" element={<ResumePage />} />
+        <Route
+          path="jobs"
+          element={
+            <Suspense fallback={<LoadingState label="Loading job workspace…" />}>
+              <JobPage />
+            </Suspense>
+          }
+        />
         {modules
-          .filter(({ path }) => !['/app', '/app/profile', '/app/resumes'].includes(path))
+          .filter(
+            ({ path }) => !['/app', '/app/profile', '/app/resumes', '/app/jobs'].includes(path),
+          )
           .map((module) => (
             <Route
               key={module.path}
