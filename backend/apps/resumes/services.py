@@ -314,6 +314,7 @@ def delete_resume(user, pk):
             for serializer in RECORD_SERIALIZERS.values():
                 serializer.Meta.model.objects.filter(source_resume=resume).delete()
             CandidateSkill.objects.filter(resume=resume).delete()
+            profile.matches.all().delete()
             profiles.advance(profile)
     return finish_resume_delete(resume)
 

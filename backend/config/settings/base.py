@@ -134,6 +134,8 @@ REST_FRAMEWORK = {
         "sensitive": "5/min",
         "resume_upload": "10/hour",
         "resume_extract": "20/hour",
+        "job_extract": "30/hour",
+        "job_match": "30/hour",
     },
     "EXCEPTION_HANDLER": "config.api.structured_exception_handler",
     "DEFAULT_PAGINATION_CLASS": "config.api.StandardPagination",
@@ -143,9 +145,14 @@ REST_FRAMEWORK = {
 
 SPECTACULAR_SETTINGS = {
     "TITLE": "CareerCompass API",
-    "DESCRIPTION": "Phase 4.2 health, authentication, profiles and private resume analysis API.",
-    "VERSION": "0.3.0",
+    "DESCRIPTION": "Phase 4.3 health, authentication, profiles, resume analysis and explainable job matching API.",
+    "VERSION": "0.4.0",
     "SERVE_INCLUDE_SCHEMA": False,
+    "ENUM_NAME_OVERRIDES": {
+        "MatchingRequestModeEnum": [("auto", "auto"), ("baseline", "baseline")],
+        "MatchingResultModeEnum": "apps.matching.models.MatchMode",
+        "WorkplacePreferenceEnum": "apps.profiles.models.EmploymentPreference",
+    },
 }
 LOGGING = {
     "version": 1,

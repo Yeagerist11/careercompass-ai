@@ -9,9 +9,8 @@ def extract_skills(parts, taxonomy):
         if section not in {"skills", "summary", "experience", "projects", "certifications"}:
             continue
         for line in lines:
+            matches = []
             for skill in taxonomy:
-                if skill["slug"] in hits:
-                    continue
                 aliases = sorted({skill["name"], *skill["aliases"]}, key=len, reverse=True)
                 for alias in aliases:
                     if alias in {"C", "R", "Go"}:
@@ -45,13 +44,24 @@ def extract_skills(parts, taxonomy):
                         flags = re.I
                     # Technical punctuation is significant; C must not match C++ or C#.
                     pattern = r"(?<![\w.+#])" + re.escape(alias) + r"(?![\w+#]|\.\w)"
-                    if re.search(pattern, line, flags):
-                        hits[skill["slug"]] = {
-                            "skill_id": str(skill["id"]),
-                            "name": skill["name"],
-                            "category": skill["category"],
-                            "source_excerpt": line[:500],
-                            "confidence_label": "contextual" if len(alias) <= 2 else "taxonomy_match",
-                        }
-                        break
+                    for match in re.finditer(pattern, line, flags):
+                        matches.append((match.start(), match.end(), skill, alias))
+            occupied = []
+            # A longer canonical phrase wins overlapping spans, e.g. React Native vs React.
+            for start, end, skill, alias in sorted(
+                matches, key=lambda item: (-(item[1] - item[0]), item[0], item[2]["slug"])
+            ):
+                if any(start < right and end > left for left, right in occupied):
+                    continue
+                occupied.append((start, end))
+                hits.setdefault(
+                    skill["slug"],
+                    {
+                        "skill_id": str(skill["id"]),
+                        "name": skill["name"],
+                        "category": skill["category"],
+                        "source_excerpt": line[:500],
+                        "confidence_label": "contextual" if len(alias) <= 2 else "taxonomy_match",
+                    },
+                )
     return sorted(hits.values(), key=lambda item: item["name"].casefold())

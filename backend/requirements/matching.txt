@@ -1,0 +1,12 @@
+# Verified optional local CPU inference and experiment runtime pins for Phase 4.3.
+# Install in the project virtual environment after core requirements.
+sentence-transformers==5.7.0
+torch==2.16.0
+transformers==5.27.1
+huggingface-hub==2.8.0
+tokenizers==0.23.3
+safetensors==0.8.0
+numpy==2.5.5
+scikit-learn==1.10.0
+pandas==3.1.2
+mlflow==3.19.0
