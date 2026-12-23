@@ -51,6 +51,8 @@ The engine refuses unreviewed/empty profiles and unconfirmed or skill-less jobs 
 
 For each requirement, e=0 → missing, 0<e<0.75 → partial, e>=0.75 → matched. Each matched skill still identifies whether claimed or demonstrated. For remediation, required missing/partial precede preferred missing/partial, then lower strength, then canonical name/ID. Contribution of an acquisition is 100 × active group weight × (new e − current e) / number of skills in that group. The gap reason shows the job priority, original evidence and concrete skill title. Roadmap uses this ordered list and curated prerequisite/learning templates. A completion records activity, not new proficiency until the user adds evidence or succeeds on an assessment.
 
+Phase 4.4 labels partial evidence as unverified in the gap workspace while preserving the existing match status. Preview uses the shared weighted factor calculation on the current match snapshot, raising selected skill strengths to 0.75 and holding semantic and experience factors fixed. It is read-only. Common gaps use current canonical evidence and confirmed saved-job requirements, ordered by required frequency, total frequency and evidence strength.
+
 ## Worked examples (hypothetical)
 
 ### A — Frontend candidate, semantic mode

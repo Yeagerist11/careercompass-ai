@@ -146,7 +146,9 @@ export function Dashboard() {
                       ? 'Analyze resume'
                       : path === '/app/jobs'
                         ? 'Match jobs'
-                        : 'Planned'}
+                        : path === '/app/gaps'
+                          ? 'Review skill gaps'
+                          : 'Planned'}
                   <ArrowRight size={17} />
                 </span>
               </Link>

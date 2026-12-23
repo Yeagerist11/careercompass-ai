@@ -10,6 +10,29 @@ SCORER_VERSION = "compatibility-v1"
 TAXONOMY_VERSION = "phase-4.3-v1"
 
 
+def weighted_factors(values, reasons, weights):
+    denominator = sum(weights[key] for key, value in values.items() if value is not None)
+    factors = [
+        {
+            "key": key,
+            "value": value,
+            "base_weight": weights[key] / 100,
+            "active_weight": weights[key] / denominator if value is not None else 0,
+            "contribution": 100 * weights[key] * value / denominator if value is not None else 0,
+            "reason_code": reasons[key],
+        }
+        for key, value in values.items()
+    ]
+    score = Decimal(str(max(0, min(100, math.fsum(item["contribution"] for item in factors))))).quantize(
+        Decimal("0.0001"), rounding=ROUND_HALF_UP
+    )
+    return score, factors
+
+
+def gap_status(strength):
+    return "missing" if strength == 0 else "partial" if strength < 0.75 else "matched"
+
+
 def score_match(
     candidate, job, as_of_month, taxonomy, semantic_value=None, semantic_reason="baseline_requested", config=None
 ):
@@ -34,7 +57,7 @@ def score_match(
     for requirement in requirements:
         found = evidence.get(requirement.skill_id)
         strength = found.strength if found else 0.0
-        status = "missing" if strength == 0 else "partial" if strength < 0.75 else "matched"
+        status = gap_status(strength)
         groups[requirement.priority].append(strength)
         gaps.append(
             {
@@ -62,21 +85,7 @@ def score_match(
         "semantic": semantic_reason,
         "experience": experience["reason"],
     }
-    denominator = sum(weights[key] for key, value in values.items() if value is not None)
-    factors = [
-        {
-            "key": key,
-            "value": value,
-            "base_weight": weights[key] / 100,
-            "active_weight": weights[key] / denominator if value is not None else 0,
-            "contribution": 100 * weights[key] * value / denominator if value is not None else 0,
-            "reason_code": reasons[key],
-        }
-        for key, value in values.items()
-    ]
-    score = Decimal(str(max(0, min(100, math.fsum(factor["contribution"] for factor in factors))))).quantize(
-        Decimal("0.0001"), rounding=ROUND_HALF_UP
-    )
+    score, factors = weighted_factors(values, reasons, weights)
     limitations = [
         "Compatibility reflects recorded evidence; it is not a hiring probability.",
         "Education, certification text, location and employment preferences are informational.",

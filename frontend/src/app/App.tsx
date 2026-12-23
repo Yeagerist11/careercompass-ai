@@ -6,6 +6,7 @@ import { Dashboard, Landing, ModulePage, SettingsPage } from '../features/Pages'
 import { AuthPage } from '../features/auth/AuthPages';
 import { OnboardingPage, ProfilePage } from '../features/profiles/ProfilePage';
 import { ResumePage } from '../features/resumes/ResumePage';
+import { GapPage } from '../features/jobs/GapPage';
 import { EmptyState, LoadingState } from '../components/Feedback';
 import { initializeAuth, useAuth } from '../services/auth';
 import { Link } from 'react-router';
@@ -41,6 +42,7 @@ export function App() {
         <Route path="onboarding" element={<OnboardingPage />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="resumes" element={<ResumePage />} />
+        <Route path="gaps" element={<GapPage />} />
         <Route
           path="jobs"
           element={
@@ -51,7 +53,8 @@ export function App() {
         />
         {modules
           .filter(
-            ({ path }) => !['/app', '/app/profile', '/app/resumes', '/app/jobs'].includes(path),
+            ({ path }) =>
+              !['/app', '/app/profile', '/app/resumes', '/app/jobs', '/app/gaps'].includes(path),
           )
           .map((module) => (
             <Route

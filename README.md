@@ -10,7 +10,7 @@ This is a solo project for the OpenAI x GeeksforGeeks Build with Codex competiti
 
 ## Project status
 
-Stages 1–3 and Phases 4.1–4.2 are owner-approved. Phase 4.3 implements owned job descriptions, reviewable requirement extraction, canonical evidence and experience scoring, local MiniLM semantic matching, explicit fallback, explainable snapshots and comparable job rankings. Authentication, profiles, resume analysis and the genuine dashboard remain available. Skill-gap analysis, assessments, roadmap and simulation remain planned. Local verification uses the explicit SQLite fallback; PostgreSQL and Docker execution remain pending. Phase 4.4 requires owner approval.
+Stages 1–3 and Phases 4.1–4.3 are owner-approved. Phase 4.4 adds skill-gap analysis, required and preferred skill priorities, hypothetical score improvements and common gaps across confirmed saved jobs. Authentication, profiles, resume analysis, job matching and the dashboard remain available. Assessments, roadmap and full career simulation remain planned. Local verification uses the explicit SQLite fallback; PostgreSQL and Docker execution remain pending.
 
 ## Proposed MVP
 
@@ -185,7 +185,7 @@ The [ML scoring config](backend/ml/scoring/weights.json) stores the approved 55/
 
 Understand → Plan → Set Up → Build → Test → Debug → Review and Ship → Automate.
 
-Each stage has evidence and completion criteria. Owner-approved Phase 4.2 on `feature/resume-analyzer` is the baseline for `feature/explainable-job-matching`. The owner must approve Phase 4.4 before complete skill-gap implementation begins.
+Each stage has evidence and completion criteria. See the [Phase 4.4 verification report](docs/evidence/04-build/phase-4.4-skill-gap-analysis/verification.md). Further phases require owner approval.
 
 ## Compatibility and privacy
 

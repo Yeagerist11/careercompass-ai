@@ -1,0 +1,31 @@
+Proceed with Phase 4.4 — Skill-Gap Analysis.
+
+Follow AGENTS.md and reuse the existing job matching,
+candidate profile, skill taxonomy and scoring services.
+
+Implement:
+
+1. Required and preferred skill-gap detection.
+2. Matched, missing and unverified skill classification.
+3. Explainable skill improvement priorities.
+4. Hypothetical score improvement using the existing
+   scoring engine without modifying candidate data.
+5. Common missing skills across saved jobs.
+6. A functional Skill-Gap Analysis frontend page.
+7. Required APIs and ownership validation.
+8. Focused backend and frontend tests.
+
+Reuse existing components and avoid unnecessary
+dependencies, abstractions and database models.
+
+Maintain compatibility with existing features.
+
+Run relevant tests, fix failures, and create a local
+Git commit.
+
+Update the competition evidence log concisely.
+
+Report implemented features, test results, commit hash
+and remaining limitations.
+
+Stop after Phase 4.4.
