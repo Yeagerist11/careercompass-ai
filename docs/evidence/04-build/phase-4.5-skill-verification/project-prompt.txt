@@ -1,0 +1,45 @@
+Phase 4.4 is approved.
+
+Proceed to Phase 4.5 — Skill Verification Engine.
+
+Follow AGENTS.md and reuse existing profile, skill,
+matching, scoring and frontend components.
+
+Implement:
+
+1. Skill-based MCQ assessments using curated questions.
+2. Initial question banks for Python, SQL, Machine
+   Learning, Git, Docker and REST APIs.
+3. Assessment attempts, answer submission and
+   server-side scoring.
+4. Assessment results with correct answer explanations.
+5. Configurable proficiency thresholds.
+6. Update demonstrated skill evidence based on actual
+   assessment results.
+7. Integrate assessment evidence with the existing
+   skill-gap and compatibility scoring engines.
+8. Mark affected compatibility results as stale.
+9. A functional Skill Assessments frontend page with
+   assessment history and skill proficiency results.
+10. Authenticated APIs with ownership validation.
+
+Do not expose correct answers before submission.
+Prevent duplicate submissions and score manipulation.
+Do not execute user-submitted programming code.
+Do not treat short MCQ assessments as proof of
+complete professional competence.
+
+Use the approved database design and add only
+necessary models.
+
+Avoid new dependencies unless essential.
+
+Run focused backend and frontend tests, fix failures,
+and create a local Git commit.
+
+Update the competition evidence log concisely.
+
+Report features, test results, commit hash and
+remaining limitations.
+
+Stop after Phase 4.5.
