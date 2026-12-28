@@ -16,6 +16,11 @@ import { Link } from 'react-router';
 const JobPage = lazy(() =>
   import('../features/jobs/JobPage').then((module) => ({ default: module.JobPage })),
 );
+const SimulatorPage = lazy(() =>
+  import('../features/simulator/SimulatorPage').then((module) => ({
+    default: module.SimulatorPage,
+  })),
+);
 
 function ProtectedShell() {
   const auth = useAuth();
@@ -48,6 +53,14 @@ export function App() {
         <Route path="assessments" element={<AssessmentPage />} />
         <Route path="roadmap" element={<RoadmapPage />} />
         <Route
+          path="simulator"
+          element={
+            <Suspense fallback={<LoadingState label="Loading simulator…" />}>
+              <SimulatorPage />
+            </Suspense>
+          }
+        />
+        <Route
           path="jobs"
           element={
             <Suspense fallback={<LoadingState label="Loading job workspace…" />}>
@@ -66,6 +79,7 @@ export function App() {
                 '/app/gaps',
                 '/app/assessments',
                 '/app/roadmap',
+                '/app/simulator',
               ].includes(path),
           )
           .map((module) => (

@@ -65,6 +65,22 @@ async function open() {
   await userEvent.selectOptions(await screen.findByLabelText('Target job'), 'job');
 }
 
+it('opens the selected job and highlights simulator skills without changing the roadmap', async () => {
+  vi.mocked(api.get).mockResolvedValue({ data: { results: [plan] } });
+  render(
+    <MemoryRouter initialEntries={['/app/roadmap?job_id=job&skill_id=docker']}>
+      <RoadmapPage />
+    </MemoryRouter>,
+  );
+  expect(await screen.findByText('Selected in simulator')).toBeVisible();
+  expect(screen.getByLabelText('Target job')).toHaveValue('job');
+  expect(screen.getByRole('link', { name: /Reassess Docker/ })).toHaveTextContent(
+    'Selected in simulator',
+  );
+  expect(api.post).not.toHaveBeenCalled();
+  expect(api.patch).not.toHaveBeenCalled();
+});
+
 it('generates a plan from a current match with the chosen time budget', async () => {
   await open();
   expect(screen.queryByRole('option', { name: 'Draft' })).not.toBeInTheDocument();

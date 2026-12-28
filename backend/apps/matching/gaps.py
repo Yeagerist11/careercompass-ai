@@ -1,7 +1,6 @@
 """Read-only skill-gap analysis over existing match evidence and current saved jobs."""
 
 from collections import Counter
-from math import fsum
 
 from django.db import transaction
 from django.shortcuts import get_object_or_404
@@ -16,7 +15,7 @@ from apps.profiles.models import CandidateProfile
 from apps.profiles.services import lock_profile
 from config.api import Conflict, StrictSerializer
 from ml.matching.representation import merge_evidence
-from ml.scoring.engine import gap_status, weighted_factors
+from ml.scoring.engine import gap_status, simulate
 
 from .services import candidate_representation, owned_matches, stale
 
@@ -117,18 +116,7 @@ class GapPreviewView(APIView):
         eligible = {r["skill_id"] for r in rows if r["status"] != "matched"}
         if not selected <= eligible:
             raise ValidationError({"skill_ids": ["Choose only missing or unverified requirements in this match."]})
-        values = {f["key"]: f["value"] for f in snapshot.factors}
-        reasons = {f["key"]: f["reason_code"] for f in snapshot.factors}
-        weights = {f["key"]: round(f["base_weight"] * 100) for f in snapshot.factors}
-        for priority in ("required", "preferred"):
-            group = [
-                max(0.75, r["strength"]) if r["skill_id"] in selected else r["strength"]
-                for r in rows
-                if r["priority"] == priority
-            ]
-            if group:
-                values[priority] = fsum(group) / len(group)
-        after, factors = weighted_factors(values, reasons, weights)
+        after, factors, _ = simulate(rows, snapshot.factors, dict.fromkeys(selected, 0.75))
         return Response(
             {
                 "before": float(snapshot.score),

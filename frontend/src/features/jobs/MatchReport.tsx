@@ -1,7 +1,7 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { Factor, Match } from './api';
 
-const factorLabels = {
+export const factorLabels = {
   required: 'Required skill coverage',
   preferred: 'Preferred skill coverage',
   semantic: 'Semantic similarity',

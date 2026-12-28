@@ -8,6 +8,7 @@ from ml.scoring.config import load_scoring_config
 
 SCORER_VERSION = "compatibility-v1"
 TAXONOMY_VERSION = "phase-4.3-v1"
+REQUIRED_GAP_LIMITATION = "Some required skills have missing or partial recorded evidence."
 
 
 def weighted_factors(values, reasons, weights):
@@ -33,6 +34,35 @@ def gap_status(strength):
     return "missing" if strength == 0 else "partial" if strength < 0.75 else "matched"
 
 
+def skill_coverage(gaps):
+    groups = {"required": [], "preferred": []}
+    for row in gaps:
+        groups[row["priority"]].append(row["strength"])
+    return {key: math.fsum(items) / len(items) if items else None for key, items in groups.items()}
+
+
+def simulate(gaps, factors, improvements):
+    """Recompute all coverage from a copy, keeping the original non-skill factors fixed."""
+    rows = []
+    for original in gaps:
+        row = original.copy()
+        strength = improvements.get(row["skill_id"], 0)
+        if strength > row["strength"]:
+            row.update(
+                strength=strength,
+                status=gap_status(strength),
+                evidence_types=[*row["evidence_types"], "hypothetical"],
+                reason_code="hypothetical_evidence",
+            )
+        rows.append(row)
+    values = {f["key"]: f["value"] for f in factors}
+    values.update(skill_coverage(rows))
+    reasons = {f["key"]: f["reason_code"] for f in factors}
+    weights = {f["key"]: round(f["base_weight"] * 100) for f in factors}
+    score, updated = weighted_factors(values, reasons, weights)
+    return score, updated, rows
+
+
 def score_match(
     candidate, job, as_of_month, taxonomy, semantic_value=None, semantic_reason="baseline_requested", config=None
 ):
@@ -52,13 +82,11 @@ def score_match(
     if job.minimum_months is not None and (type(job.minimum_months) is not int or not 0 <= job.minimum_months <= 600):
         raise ValueError("Invalid minimum experience requirement.")
     evidence = merge_evidence(candidate.evidence)
-    groups = {"required": [], "preferred": []}
     gaps = []
     for requirement in requirements:
         found = evidence.get(requirement.skill_id)
         strength = found.strength if found else 0.0
         status = gap_status(strength)
-        groups[requirement.priority].append(strength)
         gaps.append(
             {
                 "skill_id": requirement.skill_id,
@@ -77,11 +105,11 @@ def score_match(
     experience = experience_alignment(candidate, job, as_of_month, taxonomy)
     if semantic_value is not None and (not math.isfinite(semantic_value) or not 0 <= semantic_value <= 1):
         semantic_value, semantic_reason = None, "semantic_invalid_vector"
-    values = {name: math.fsum(items) / len(items) if items else None for name, items in groups.items()}
+    values = skill_coverage(gaps)
     values.update(semantic=semantic_value, experience=experience["value"])
     reasons = {
-        "required": "distinct_required_evidence" if groups["required"] else "no_required_skills",
-        "preferred": "distinct_preferred_evidence" if groups["preferred"] else "no_preferred_skills",
+        "required": "distinct_required_evidence" if values["required"] is not None else "no_required_skills",
+        "preferred": "distinct_preferred_evidence" if values["preferred"] is not None else "no_preferred_skills",
         "semantic": semantic_reason,
         "experience": experience["reason"],
     }
@@ -100,7 +128,7 @@ def score_match(
             "Relevant experience is incomplete or unknown; only supported recorded months receive credit."
         )
     if any(row["status"] != "matched" and row["priority"] == "required" for row in gaps):
-        limitations.append("Some required skills have missing or partial recorded evidence.")
+        limitations.append(REQUIRED_GAP_LIMITATION)
     gaps.sort(
         key=lambda item: (item["priority"] != "required", item["strength"], item["name"].casefold(), item["skill_id"])
     )

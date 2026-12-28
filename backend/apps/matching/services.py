@@ -104,7 +104,7 @@ def compute_semantic(candidate, job, catalog):
     return value, reason, len(left), len(right)
 
 
-def calculate(user, ids, requested_mode="auto", *, ranking=False):
+def calculate(user, ids, requested_mode="auto", *, ranking=False, persist=True):
     month = current_month()
     config = load_scoring_config()
     with transaction.atomic():
@@ -149,13 +149,18 @@ def calculate(user, ids, requested_mode="auto", *, ranking=False):
     results = []
     with transaction.atomic():
         current = profiles.lock_profile(user)
-        if current.revision != profile_revision or not current.profile_confirmed_at or current_month() != month:
+        if (
+            current.revision != profile_revision
+            or not current.profile_confirmed_at
+            or current_month() != month
+            or config_version() != config_version(config)
+        ):
             raise Conflict("Your profile or the scoring month changed during calculation. Recalculate compatibility.")
         for job_id, revision, result, semantic in zip(ids, revisions, scores, semantics, strict=True):
             job = get_object_or_404(JobDescription.objects.select_for_update().filter(profile=current), pk=job_id)
             if job.revision != revision or job.requirements_state != RequirementState.CONFIRMED:
                 raise Conflict("A job changed during calculation. Recalculate compatibility.")
-            snapshot, _ = MatchResult.objects.get_or_create(
+            identity = dict(
                 profile=current,
                 job=job,
                 profile_revision=profile_revision,
@@ -166,17 +171,21 @@ def calculate(user, ids, requested_mode="auto", *, ranking=False):
                 mode=result["mode"],
                 model_revision=MODEL_REVISION if result["mode"] == "semantic" else "",
                 semantic_reason=result["semantic_reason"],
-                defaults={
-                    "score": result["score"],
-                    "factors": result["factors"],
-                    "evidence_summary": {
-                        "gaps": result["gaps"],
-                        "experience": result["experience"],
-                        "semantic": {"candidate_phrases": semantic[2], "job_phrases": semantic[3]},
-                    },
-                    "limitations": result["limitations"],
-                },
             )
+            data = {
+                "score": result["score"],
+                "factors": result["factors"],
+                "evidence_summary": {
+                    "gaps": result["gaps"],
+                    "experience": result["experience"],
+                    "semantic": {"candidate_phrases": semantic[2], "job_phrases": semantic[3]},
+                },
+                "limitations": result["limitations"],
+            }
+            if persist:
+                snapshot, _ = MatchResult.objects.get_or_create(**identity, defaults=data)
+            else:
+                snapshot = MatchResult(**identity, **data)
             results.append(snapshot)
     results.sort(key=lambda item: (-item.score, item.job.title.casefold(), str(item.job_id)))
     return results, ranking_limitations

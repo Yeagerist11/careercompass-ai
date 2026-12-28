@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { EmptyState, ErrorState, LoadingState } from '../../components/Feedback';
 import { api } from '../../services/api';
 import { errorMessage } from '../../services/auth';
@@ -38,10 +38,12 @@ function TaskList({
   plan,
   busy,
   update,
+  focusSkills,
 }: {
   plan: Roadmap;
   busy: boolean;
   update: (task: Task, status: Status) => void;
+  focusSkills: string[];
 }) {
   const remaining = plan.tasks.filter((task) => task.status !== 'completed');
   const completed = plan.tasks.filter((task) => task.status === 'completed');
@@ -54,6 +56,9 @@ function TaskList({
           <h3>
             {task.skill_name} · {task.title}
           </h3>
+          {focusSkills.includes(task.skill_id) && (
+            <span className="evidence-badge">Selected in simulator</span>
+          )}
           <p>
             {task.completed_at
               ? `Completed ${new Date(task.completed_at).toLocaleDateString()}`
@@ -114,6 +119,8 @@ function TaskList({
 }
 
 export function RoadmapPage() {
+  const [params] = useSearchParams();
+  const target = params.get('job_id');
   const [jobs, setJobs] = useState<Job[]>([]);
   const [jobId, setJobId] = useState('');
   const [defaultHours, setDefaultHours] = useState(5);
@@ -135,19 +142,32 @@ export function RoadmapPage() {
     }
   }, []);
 
+  const loadPlan = useCallback(async (id: string, available: number) => {
+    setJobId(id);
+    setPlan(null);
+    setHours(String(available));
+    setWeeks('');
+    if (!id) return;
+    const { data } = await api.get<{ results: Roadmap[] }>('roadmaps/', { params: { job_id: id } });
+    const saved = data.results[0];
+    if (saved) {
+      setPlan(saved);
+      setHours(String(saved.hours_per_week));
+      setWeeks(saved.preferred_weeks ? String(saved.preferred_weeks) : '');
+    }
+  }, []);
+
   const load = useCallback(
     () =>
       run('Loading saved jobs…', async () => {
         const [items, profile] = await Promise.all([listJobs(), fetchProfile()]);
         const available = profile?.available_hours_per_week ?? 5;
         setDefaultHours(available);
-        setHours(String(available));
-        setJobs(items.filter((job) => job.requirements_state === 'confirmed'));
-        setJobId('');
-        setWeeks('');
-        setPlan(null);
+        const confirmed = items.filter((job) => job.requirements_state === 'confirmed');
+        setJobs(confirmed);
+        await loadPlan(confirmed.find((job) => job.id === target)?.id ?? '', available);
       }),
-    [run],
+    [run, loadPlan, target],
   );
 
   useEffect(() => {
@@ -155,24 +175,10 @@ export function RoadmapPage() {
   }, [load]);
 
   function choose(id: string) {
-    setJobId(id);
-    setPlan(null);
-    setHours(String(defaultHours));
-    setWeeks('');
-    setError('');
-    if (!id) return;
-    void run('Loading your roadmap…', async () => {
-      const { data } = await api.get<{ results: Roadmap[] }>('roadmaps/', {
-        params: { job_id: id },
-      });
-      const saved = data.results[0];
-      if (saved) {
-        setPlan(saved);
-        setHours(String(saved.hours_per_week));
-        setWeeks(saved.preferred_weeks ? String(saved.preferred_weeks) : '');
-      }
-    });
+    void run('Loading your roadmap…', () => loadPlan(id, defaultHours));
   }
+
+  const focusSkills = jobId && jobId === target ? params.getAll('skill_id') : [];
 
   function generate() {
     const job = jobs.find((item) => item.id === jobId);
@@ -221,6 +227,12 @@ export function RoadmapPage() {
         </Link>
       </header>
       {busy && <LoadingState label={busy} />}
+      {focusSkills.length > 0 && (
+        <p className="notice">
+          Simulator selections highlight matching activities and assessment links. Generate a
+          roadmap to see all current gaps for this job.
+        </p>
+      )}
       {error && <ErrorState message={error} retry={() => (jobId ? choose(jobId) : void load())} />}
       {jobs.length ? (
         <form
@@ -340,12 +352,13 @@ export function RoadmapPage() {
                     to={`/app/assessments?skill_id=${item.skill_id}`}
                   >
                     {item.reassessment ? 'Reassess' : 'Assess'} {item.name}
+                    {focusSkills.includes(item.skill_id) && ' · Selected in simulator'}
                   </Link>
                 ))}
               </div>
             )}
           </section>
-          <TaskList plan={plan} busy={!!busy} update={update} />
+          <TaskList plan={plan} busy={!!busy} update={update} focusSkills={focusSkills} />
         </>
       )}
     </>

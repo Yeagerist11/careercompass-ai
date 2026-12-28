@@ -10,7 +10,7 @@ This is a solo project for the OpenAI x GeeksforGeeks Build with Codex competiti
 
 ## Project status
 
-Stages 1–3 and Phases 4.1–4.5 are owner-approved. Phase 4.6 adds personalized practice schedules and saved progress. Run the Django migrations, then select a confirmed job at `/app/roadmap` with a reviewed profile. Choose weekly hours and an optional duration. Regeneration preserves completed activities. The six assessment banks remain available at `/app/assessments` and can be restored with `python manage.py seed_assessments`. Local verification uses SQLite. PostgreSQL and Docker verification remain pending.
+Stages 1–3 and Phases 4.1–4.6 are owner-approved. Phase 4.7 adds the Career Simulator at `/app/simulator`. With a reviewed profile, select up to five confirmed jobs and compare hypothetical evidence improvements. Use the roadmap link to highlight selected activities at `/app/roadmap`. Run Django migrations to install the assessment banks and roadmap tables. The six assessment banks remain available at `/app/assessments` and can be restored with `python manage.py seed_assessments`. Local verification uses SQLite. PostgreSQL and Docker verification remain pending.
 
 ## Proposed MVP
 
@@ -185,7 +185,7 @@ The [ML scoring config](backend/ml/scoring/weights.json) stores the approved 55/
 
 Understand → Plan → Set Up → Build → Test → Debug → Review and Ship → Automate.
 
-Each stage has evidence and completion criteria. See the [Phase 4.6 verification report](docs/evidence/04-build/phase-4.6-learning-roadmap/verification.md). Further phases require owner approval.
+Each stage has evidence and completion criteria. See the [Phase 4.7 verification report](docs/evidence/04-build/phase-4.7-career-simulator/verification.md). Further phases require owner approval.
 
 ## Compatibility and privacy
 
