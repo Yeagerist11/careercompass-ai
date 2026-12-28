@@ -1,0 +1,57 @@
+Phase 4.5 is approved.
+
+Proceed to Phase 4.6 — Personalized Learning Roadmap.
+
+Follow AGENTS.md and reuse existing skill-gap,
+assessment, profile, scoring and frontend services.
+
+Implement:
+
+1. Generate personalized learning roadmaps based on
+   a selected target job and actual skill gaps.
+
+2. Prioritize required skills, missing skills and
+   skills with insufficient assessment evidence.
+
+3. Organize learning topics in prerequisite order.
+
+4. Allow users to specify available study time
+   and preferred learning duration.
+
+5. Generate daily or weekly learning tasks with
+   topics, practical exercises and project suggestions.
+
+6. Allow users to mark tasks as pending, in progress
+   or completed.
+
+7. Track actual learning progress and allow roadmap
+   regeneration when candidate skills change.
+
+8. Recommend reassessments for supported skills.
+   Completing a learning task must not automatically
+   verify a skill.
+
+9. Implement a functional Learning Roadmap page
+   with progress indicators and required APIs.
+
+10. Enforce authentication and data ownership.
+
+Use deterministic recommendations and a curated
+learning resource catalog. Keep the core functionality
+independent of paid AI APIs.
+
+Do not invent course URLs, certifications or learning
+outcomes. Label estimated learning durations clearly.
+
+Reuse existing components and avoid unnecessary
+dependencies and database models.
+
+Run focused backend and frontend tests.
+
+Create a local Git commit and update the competition
+evidence log concisely.
+
+Report features, test results, commit hash and
+remaining limitations.
+
+Stop after Phase 4.6.

@@ -181,3 +181,11 @@ Stage 3 [actual screenshot](03-setup/live-dashboard.png) is an observed browser 
 - [Verification and commands](04-build/phase-4.5-skill-verification/verification.md) cover the assessment app, profile and match integration, UI, tests and design docs. SQLite migrated successfully. 65 backend and 28 frontend tests passed, with lint, type, schema and build checks passing.
 - Model and reasoning effort unavailable. Owner confirmation requested if visible. Human review of Phase 4.5 pending.
 - Local branch `feature/skill-verification`, implementation `5ed71b2bd09a7818526c60fa22e4412efe2a0fe8`. No push or merge.
+
+## 2026-12-28 — Stage 04 Build, Phase 4.6
+
+- [Owner request](04-build/phase-4.6-learning-roadmap/project-prompt.txt) approved Phase 4.5 and requested a personalized learning roadmap.
+- Codex inspected existing services, implemented Django models, APIs and a React page, authored local practice briefs, ran tests and committed changes. Reused current match gaps and assessment availability for deterministic recommendations without new dependencies.
+- [Verification and commands](04-build/phase-4.6-learning-roadmap/verification.md) cover scheduling, progress, regeneration, ownership and assessment links. SQLite migration applied. 70 backend and 32 frontend tests passed, along with lint, types, schema and build checks.
+- Codex model and reasoning effort unavailable. Owner confirmation requested if visible. Human review pending.
+- Local branch `feature/learning-roadmap`, implementation `d032b904e0cfcb45fd69acba22ef3556196df8f6`. No push or merge.
