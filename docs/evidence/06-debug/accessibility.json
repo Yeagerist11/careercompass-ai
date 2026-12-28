@@ -1,0 +1,272 @@
+[
+    {
+        "name":  "assessment-mobile",
+        "version":  "4.11.1",
+        "violations":  [
+
+                       ],
+        "incomplete":  [
+
+                       ],
+        "contrast":  [
+
+                     ]
+    },
+    {
+        "name":  "dashboard-desktop",
+        "version":  "4.11.1",
+        "violations":  [
+
+                       ],
+        "incomplete":  [
+                           "color-contrast"
+                       ],
+        "contrast":  [
+                         {
+                             "target":  [
+                                            ".recharts-cartesian-axis-tick-label.recharts-layer:nth-child(1) \u003e text[fill=\"var(--muted)\"][font-size=\"11\"][y=\"102\"] \u003e tspan[dy=\"0.71em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+                         },
+                         {
+                             "target":  [
+                                            "tspan[x=\"205.25\"][dy=\"0.71em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "tspan[x=\"302.5\"][dy=\"0.71em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "tspan[x=\"399.75\"][dy=\"0.71em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "tspan[x=\"497\"][dy=\"0.71em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "tspan[dy=\"-0.14500000000000002em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "tspan[dy=\"1em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "tspan[dy=\"0.355em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         }
+                     ]
+    },
+    {
+        "name":  "dashboard-mobile",
+        "version":  "4.11.1",
+        "violations":  [
+
+                       ],
+        "incomplete":  [
+                           "color-contrast"
+                       ],
+        "contrast":  [
+                         {
+                             "target":  [
+                                            ".recharts-cartesian-axis-tick-label.recharts-layer:nth-child(1) \u003e text[fill=\"var(--muted)\"][font-size=\"11\"][y=\"58\"] \u003e tspan[dy=\"0.71em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+                         },
+                         {
+                             "target":  [
+                                            "tspan[x=\"154.25\"][dy=\"0.71em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "tspan[x=\"200.5\"][dy=\"0.71em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "tspan[x=\"246.75\"][dy=\"0.71em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "tspan[x=\"293\"][dy=\"0.71em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "tspan[dy=\"0.355em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         }
+                     ]
+    },
+    {
+        "name":  "gaps-mobile",
+        "version":  "4.11.1",
+        "violations":  [
+
+                       ],
+        "incomplete":  [
+
+                       ],
+        "contrast":  [
+
+                     ]
+    },
+    {
+        "name":  "match",
+        "version":  "4.11.1",
+        "violations":  [
+
+                       ],
+        "incomplete":  [
+                           "color-contrast"
+                       ],
+        "contrast":  [
+                         {
+                             "target":  [
+                                            ".recharts-cartesian-axis-tick-label.recharts-layer:nth-child(1) \u003e text[fill=\"var(--muted)\"][y=\"193\"][text-anchor=\"middle\"] \u003e tspan[dy=\"0.71em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "tspan[x=\"359.75\"][dy=\"0.71em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "tspan[x=\"594.5\"][dy=\"0.71em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "tspan[x=\"829.25\"][dy=\"0.71em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "tspan[x=\"1062.1640625\"][dy=\"0.71em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "text[y=\"27.5\"] \u003e tspan[dy=\"-0.14500000000000002em\"][x=\"117\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "text[y=\"27.5\"] \u003e tspan[dy=\"1em\"][x=\"117\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "text[y=\"72.5\"] \u003e tspan[dy=\"-0.14500000000000002em\"][x=\"117\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "text[y=\"72.5\"] \u003e tspan[dy=\"1em\"][x=\"117\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "tspan[dy=\"0.355em\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "text[y=\"162.5\"] \u003e tspan[dy=\"-0.14500000000000002em\"][x=\"117\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         },
+                         {
+                             "target":  [
+                                            "text[y=\"162.5\"] \u003e tspan[dy=\"1em\"][x=\"117\"]"
+                                        ],
+                             "failureSummary":  "Fix any of the following:\n  Element\u0027s background color could not be determined because element contains an image node"
+                         }
+                     ]
+    },
+    {
+        "name":  "profile-dark",
+        "version":  "4.11.1",
+        "violations":  [
+
+                       ],
+        "incomplete":  [
+
+                       ],
+        "contrast":  [
+
+                     ]
+    },
+    {
+        "name":  "resume",
+        "version":  "4.11.1",
+        "violations":  [
+
+                       ],
+        "incomplete":  [
+
+                       ],
+        "contrast":  [
+
+                     ]
+    },
+    {
+        "name":  "roadmap-mobile",
+        "version":  "4.11.1",
+        "violations":  [
+
+                       ],
+        "incomplete":  [
+
+                       ],
+        "contrast":  [
+
+                     ]
+    },
+    {
+        "name":  "simulator-mobile",
+        "version":  "4.11.1",
+        "violations":  [
+
+                       ],
+        "incomplete":  [
+
+                       ],
+        "contrast":  [
+
+                     ]
+    }
+]

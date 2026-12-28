@@ -1,0 +1,57 @@
+Stage 5 is approved as a completed testing milestone.
+
+Proceed to Stage 6 — Debug.
+
+Follow AGENTS.md and read the Stage 5 testing report,
+dependency audit and reproduction steps.
+
+Do not introduce new features.
+
+Fix the following identified issues:
+
+1. Dependency vulnerabilities:
+   - Prioritize the pypdf advisory GHSA-vxwm-8m4v-3m2w.
+   - Verify patched versions and dependency compatibility.
+   - Update vulnerable packages and dependency pins.
+   - Re-run dependency audits.
+   - Document any unresolved vulnerabilities.
+
+2. Scoring explanation inconsistency:
+   - Investigate semantic_disabled versus
+     ranking_common_baseline.
+   - Preserve meaningful differences between scoring modes.
+   - Correct the implementation or incorrect test
+     expectation based on the documented API contract.
+   - Do not remove tests merely to obtain passing results.
+
+3. Accessibility:
+   - Fix focusable charts inside aria-hidden containers.
+   - Verify keyboard navigation.
+   - Investigate inconclusive contrast checks.
+
+4. Production security:
+   - Address the Django HSTS warnings appropriately.
+   - Preserve HTTP-based local development.
+   - Document production HTTPS requirements.
+
+Reproduce each issue before fixing it.
+Make minimal changes and add regression tests.
+
+Run focused tests after each fix, followed by the
+complete regression suite and dependency audits.
+
+Verify PostgreSQL and Docker only if available.
+Document blocked runtime verification honestly.
+
+Create a concise debugging report under:
+
+docs/evidence/06-debug/
+
+Include root causes, fixes, before-and-after test
+results, dependency changes and remaining limitations.
+
+Update the competition evidence log and commit locally.
+
+Do not push or deploy.
+
+Stop after Stage 6.

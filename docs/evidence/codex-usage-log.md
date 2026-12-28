@@ -212,3 +212,10 @@ Stage 3 [actual screenshot](03-setup/live-dashboard.png) is an observed browser 
 - [Testing report](05-test/testing-report.md) records commands, results and reproduction steps. Final counts were 81 backend passes and one diagnostic failure, 39 frontend passes and four browser passes. No skips. Eight distinct dependency advisories and one accessibility rule recorded. PostgreSQL and Docker blocked.
 - Exact Codex model and reasoning effort unavailable. Owner confirmation requested if visible. Human review pending.
 - Local branch `test/stage-5-regression`, test commit `ad2a3202c04f32d41e000dee736738eabffc545a`. No application fixes, push, deployment or merge.
+
+## 2026-12-28 — Stage 06 Debug
+
+- [Owner prompt](06-debug/project-prompt.txt) approved Stage 5 and authorized fixes. Codex reproduced the findings, checked advisories, updated Python pins, scoped fallback explanations, corrected chart focus and added explicit production HSTS controls.
+- [Debugging report](06-debug/debugging-report.md) records commands, regression changes, browser measurements and remaining limitations. 88 backend, 39 frontend and four Edge tests passed. Pillow remains affected. PostgreSQL and Docker verification blocked.
+- Model and effort unavailable. Owner confirmation requested if visible. Human review pending.
+- Local branch `fix/stage-6-debug`, fix commit `f3fe9294199c98533e88508f7723d05ca2db437e`. No push, merge or deployment.

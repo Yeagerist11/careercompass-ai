@@ -77,4 +77,4 @@ Total estimate 20 focus days, including overlapping planning and testing checkpo
 
 Stage 1 has owner approval, and Stage 2 provides the detailed system, database, API, ML, scoring, dataset, UI, testing, security and deployment plans along with diagrams and decision records. Review outstanding assumptions below and the proposed [decision records](decisions/0001-approved-mvp-and-monolith.md).
 
-Stages 1–4 were owner-approved. Stage 5 covers regression testing, browser journeys, reproducible evaluations, security and accessibility checks. See the [Stage 5 testing report](evidence/05-test/testing-report.md) for defects and infrastructure blockers. Stage 6 debugging awaits owner approval.
+Stages 1–5 were owner-approved. Stage 6 covers dependency, scoring explanation, accessibility and production security corrections. See the [Stage 6 debugging report](evidence/06-debug/debugging-report.md) for verification and remaining limitations. Stage 7 awaits owner approval.
