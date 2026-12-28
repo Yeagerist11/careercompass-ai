@@ -189,3 +189,11 @@ Stage 3 [actual screenshot](03-setup/live-dashboard.png) is an observed browser 
 - [Verification and commands](04-build/phase-4.6-learning-roadmap/verification.md) cover scheduling, progress, regeneration, ownership and assessment links. SQLite migration applied. 70 backend and 32 frontend tests passed, along with lint, types, schema and build checks.
 - Codex model and reasoning effort unavailable. Owner confirmation requested if visible. Human review pending.
 - Local branch `feature/learning-roadmap`, implementation `d032b904e0cfcb45fd69acba22ef3556196df8f6`. No push or merge.
+
+## 2026-12-28 — Stage 04 Build, Phase 4.7
+
+- [Owner prompt](04-build/phase-4.7-career-simulator/project-prompt.txt) approved Phase 4.6 and requested the career simulator.
+- Codex inspected the shared scorer and gap preview, implemented a read-only Django API, React comparisons and roadmap links, ran tests and committed changes. Shared coverage math prevents double counting.
+- [Verification and commands](04-build/phase-4.7-career-simulator/verification.md) record 75 backend and 36 frontend tests passing, plus lint, type, schema and build checks.
+- Codex model and reasoning effort unavailable. Owner confirmation requested if visible. Human review pending.
+- Local branch `feature/career-simulator`, implementation `113d638abd6f010bdbc7396c3507a715bc89e999`. No push or merge.

@@ -1,0 +1,48 @@
+Phase 4.6 is approved.
+
+Proceed to Phase 4.7 — Career Readiness Simulator.
+
+Follow AGENTS.md and reuse the existing compatibility
+scoring engine, hypothetical improvement service,
+skill-gap analysis and frontend components.
+
+Implement:
+
+1. Select a saved target job.
+2. Display the candidate's current compatibility score.
+3. Select missing or insufficiently demonstrated skills
+   to simulate hypothetical improvements.
+4. Allow users to simulate skill evidence improvements.
+5. Recalculate compatibility using the existing
+   scoring engine.
+6. Display current versus simulated scores, factor
+   contributions and remaining skill gaps.
+7. Compare hypothetical improvements across saved jobs.
+8. Connect simulated skill selections to the existing
+   learning roadmap.
+9. Implement the Career Simulator frontend page and
+   necessary authenticated APIs.
+
+Never modify actual candidate skills or assessment
+results during simulation.
+
+Recalculate combined improvements rather than adding
+individual score gains.
+
+Clearly disclose hypothetical assumptions and any
+fixed semantic or experience factors.
+
+Do not present simulated scores as hiring probabilities.
+
+Reuse existing components and avoid unnecessary
+dependencies or database models.
+
+Run focused backend and frontend tests.
+
+Create a local Git commit and update the competition
+evidence log concisely.
+
+Report features, test results, commit hash and
+remaining limitations.
+
+Stop after Phase 4.7.
