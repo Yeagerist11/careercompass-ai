@@ -10,39 +10,38 @@ This is a solo project for the OpenAI x GeeksforGeeks Build with Codex competiti
 
 ## Project status
 
-Stages 1–3 and Phases 4.1–4.7 are owner-approved. Phase 4.8 integrates the personalized dashboard at `/app` with resume analysis, matching, gaps, assessments, learning plans and simulation. Run Django migrations to install assessment banks and roadmap tables. Local verification uses SQLite. PostgreSQL and Docker verification remain pending.
+Stages 1–5 are owner-approved. Stage 6 debugging is complete. The personalized dashboard at `/app` connects resume analysis, job matching, skill gaps, assessments, learning plans and simulation. Django migrations install the assessment banks and roadmap tables. Local verification uses SQLite. PostgreSQL and Docker verification remain pending. See the [debugging report](docs/evidence/06-debug/debugging-report.md) for test results and the remaining Pillow advisory.
 
 ## Competition demo
 
 In the backend directory, after migrations, run `python manage.py seed_demo` with development settings and debug enabled. Choose a password at the hidden prompt or supply `CAREERCOMPASS_DEMO_PASSWORD` via the environment. Sign in as `demo@example.invalid` using that password. The command processes a synthetic DOCX, grades a practice assessment, matches two jobs in baseline mode and records activity progress through existing services. Repeated runs preserve the account and its data. An unrelated account with that address blocks seeding. No password is bundled.
 
-## Proposed MVP
+## Implemented features
 
 - JWT-authenticated accounts and editable career profiles.
 - PDF/DOCX resume upload, extraction, correction and deletion.
 - Manually entered job descriptions, ranked matches and transparent compatibility breakdowns.
 - Required/preferred skill gaps, a small curated assessment flow and a personalized learning plan with progress tracking.
 - A career simulator using the same compatibility calculation as real matches.
-- A responsive dashboard and a lightweight application tracker. The tracker is a stretch deliverable if the core workflow is stable early enough.
+- A responsive dashboard with current match comparisons, skill priorities and learning progress.
 
-Full AI mock interviews, arbitrary code execution, rich application analytics, automated reminders and advanced personalization are follow-on features.
+The application tracker, AI mock interviews, arbitrary code execution, extended analytics, automated reminders and advanced personalization are follow-on features.
 
-## Proposed stack
+## Technology stack
 
-| Layer | Proposed technology |
+| Layer | Technology |
 | --- | --- |
 | Web | React, Vite, TypeScript, Tailwind CSS, React Router, Recharts, Axios, Lucide |
 | API | Python, Django, Django REST Framework, JWT, OpenAPI documentation |
-| Data | PostgreSQL and private resume storage |
+| Data | SQLite for local development, PostgreSQL configuration and private resume storage |
 | ML/NLP | Scikit-learn, Pandas, NumPy, spaCy, Sentence Transformers, cosine similarity, MLflow |
-| AI | Provider-independent service with optional OpenAI integration, structured responses and supported deterministic fallbacks |
 | Delivery | Git, GitHub, Docker, Docker Compose, GitHub Actions, Pytest and frontend tests |
 
-The verified Windows environment has Python 3.12.4, pip 24.0, Node.js v26.14.0, npm 11.21.3 and Git 2.56.1.windows.1. The local backend uses Django 5.2.20 and the frontend uses React 19.3.1 and Vite 8.4.5. Exact installed versions appear in the [backend lock](backend/requirements/dev.txt) and [frontend lock](frontend/package-lock.json). Python 3.12.4 is an old security patch; use the selected patched container/runtime for release. See the [environment plan](docs/deployment.md).
+The verified Windows environment has Python 3.12.4, pip 26.2, Node.js v26.14.0, npm 11.21.3 and Git 2.56.1.windows.1. The local backend uses Django 5.2.20 and the frontend uses React 19.3.1 and Vite 8.4.5. Exact installed versions appear in the [backend lock](backend/requirements/dev.txt) and [frontend lock](frontend/package-lock.json). Use a current security patch of Python 3.12 for release. See the [environment plan](docs/deployment.md).
 
 ## Local Windows development
 
-Prerequisites are Python 3.12, Node 26, npm and Git. PostgreSQL 17 and Docker with Compose are the preferred infrastructure; on a workstation without them the local SQLite option supports infrastructure smoke tests only.
+Prerequisites are Python 3.12, Node 26, npm and Git. SQLite supports the local development workflow and browser tests. PostgreSQL 17 and Docker with Compose are optional for local setup.
 
 From the repository root, create the ignored environment if absent. The script generates local secret keys without printing them and preserves any existing `.env`.
 
@@ -134,7 +133,7 @@ Backend commands (from `backend/`):
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-Pytest defaults to its independent in-memory SQLite test database. A PostgreSQL test run requires `TEST_DATABASE_ENGINE=postgresql` and separate `TEST_*` credentials. CI is configured with a disposable PostgreSQL service.
+Pytest defaults to its independent in-memory SQLite test database. A PostgreSQL test run requires `TEST_DATABASE_ENGINE=postgresql` and separate `TEST_*` credentials. CI is configured with a disposable PostgreSQL service. For the full semantic regression suite, install the optional matching dependencies and provision MiniLM as described above. Without the model, the two live encoder cases skip and the baseline and fallback tests still run.
 
 Frontend commands (from `frontend/`):
 
@@ -167,7 +166,7 @@ The [ML scoring config](backend/ml/scoring/weights.json) stores the approved 55/
 ### Troubleshooting
 
 - **API offline** — Start Django on `127.0.0.1:8000`, then use the dashboard refresh button. Check `API_PROXY_TARGET` if a different development port is selected.
-- **Database unavailable** — Confirm the dedicated PostgreSQL service/credentials. For setup smoke tests only, explicitly set `DATABASE_ENGINE=sqlite` in `.env` and run migrations against the local SQLite file.
+- **Database unavailable** — Confirm the dedicated PostgreSQL service and credentials. For local development, explicitly set `DATABASE_ENGINE=sqlite` in `.env` and run migrations against the local SQLite file.
 - **PowerShell npm script restrictions** — Use `npm.cmd` as shown; no change to the execution policy is needed.
 - **Docker unavailable** — Use the native development commands above. Provision Docker/Desktop WSL or native PostgreSQL only after owner authorization.
 - **Package resolution** — Use the provided lockfiles and matching Python/Node runtime families. If the registry is restricted, request approved network access for dependency installation.

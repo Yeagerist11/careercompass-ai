@@ -7,6 +7,10 @@
 !**/.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+*.jks
+.envrc
 .venv/
 .venv-*/
 venv/
@@ -19,7 +23,10 @@ __pycache__/
 htmlcov/
 *.sqlite3
 *.sqlite3-*
+*.sqlite
+*.sqlite-*
 *.db
+*.db-*
 private_resumes/
 uploads/
 media/
@@ -34,6 +41,12 @@ test-results/
 mlruns/
 mlartifacts/
 model_cache/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.gguf
 experiments/datasets/local/
 .npm-cache/
 .pip-cache/

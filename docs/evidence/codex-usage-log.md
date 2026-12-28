@@ -219,3 +219,10 @@ Stage 3 [actual screenshot](03-setup/live-dashboard.png) is an observed browser 
 - [Debugging report](06-debug/debugging-report.md) records commands, regression changes, browser measurements and remaining limitations. 88 backend, 39 frontend and four Edge tests passed. Pillow remains affected. PostgreSQL and Docker verification blocked.
 - Model and effort unavailable. Owner confirmation requested if visible. Human review pending.
 - Local branch `fix/stage-6-debug`, fix commit `f3fe9294199c98533e88508f7723d05ca2db437e`. No push, merge or deployment.
+
+## 2026-12-28 — Local publication preparation
+
+- Owner requested a public repository review, preservation of history and preparation of local main pending URL and push approval. Codex inspected Git history, tracked content, synthetic documents, screenshots, ignore rules and setup instructions. Model and reasoning effort unavailable. Owner verification pending.
+- Reviewed all 25 existing commits with `git rev-list --objects --all` and `git cat-file --batch`. No live credentials or private resumes detected. Personal Git email remains visible in metadata. The Stage 6 Pillow advisory remains open.
+- Updated README.md, .gitignore and the optional MiniLM test in backend/tests/test_stage5_integration.py for fresh checkouts. Pytest passed three integration cases with the model. Without it, one fallback passed, two model cases skipped and 15 were deselected. Ruff lint, formatting and pip check passed.
+- This local preparation commit includes the evidence entry. Publication awaits explicit approval.

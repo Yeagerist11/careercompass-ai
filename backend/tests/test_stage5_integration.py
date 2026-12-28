@@ -7,6 +7,7 @@ from rest_framework.test import APIClient
 
 from apps.accounts.models import AuthSession
 from apps.resumes.models import Resume
+from ml.embeddings.config import model_path
 from ml.embeddings.encoder import load_encoder
 from tests.test_phase41_api import ROOT, revision, signed_client
 from tests.test_phase43_matching import confirmed_job, endpoint, reviewed, skill_id
@@ -24,6 +25,8 @@ def reset_throttles():
 
 @pytest.mark.parametrize("enabled", [True, False], ids=["local-model", "configured-fallback"])
 def test_cross_service_scores_with_real_runtime(monkeypatch, enabled):
+    if enabled and not model_path().exists():
+        pytest.skip("Optional MiniLM model absent. Run python -m ml.embeddings.provision to enable this case.")
     monkeypatch.setenv("SEMANTIC_ENABLED", str(enabled).lower())
     load_encoder.cache_clear()
     try:
