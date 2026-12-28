@@ -24,7 +24,7 @@ Compact schema names below define response structures. Collections use the list 
 | Project | id, title, description, url, start_date, end_date, source_resume_id |
 | Certification | id, name, issuer, issued_on, expires_on, credential_url, source_resume_id |
 | Skill / Role | Skill {id,slug,name,category,active}; Role {id,slug,title,description} |
-| EvidenceSummary | skill:Skill, strength:number, status:self_reported or resume_reported, evidence:[{id,source_type,confirmation_state,proficiency,note,resume_id,attempt_id}], assessment_score:number or null. Group by canonical ID; strongest confirmed claim 0.75, unconfirmed resume 0.50. Matching-specific status is reserved for later modules. |
+| EvidenceSummary | skill:Skill, strength:number, status:self_reported/resume_reported/assessment_demonstrated, evidence:[{id,source_type,confirmation_state,proficiency,note,resume_id,attempt_id}], assessment_score:number or null. Group by canonical ID and use maximum strength. The assessment score is the best positive-evidence score. |
 | Resume | id, original_name, media_type, size_bytes, status, analysis_revision, error_code, created_at |
 | Analysis | resume:Resume, draft:{personal:{name,email,phone,confidence_label?},summary,education:[],experience:[],projects:[],certifications:[],skills:[{skill_id,name,category,source_excerpt,confidence_label}],sections,missing_sections:[],quality:[{key,label,passed,suggestion}],suggestions:[],warnings:[],methodology} or null. Profile includes summary_source_id when imported. |
 | Job | id, role_id, title, company, body, employment_type, location, workplace, requirements_state, requirements:[Requirement], min_experience_months, experience_context, responsibilities, education, certifications, extracted_title, domain_keywords, extraction_warnings, extractor_version, revision, created_at, updated_at |
@@ -32,9 +32,9 @@ Compact schema names below define response structures. Collections use the list 
 | Factor | key:required/preferred/semantic/experience, value:0..1 or null, active_weight:0..1, contribution:0..100, reason_code |
 | Gap | skill_id, name, priority, status, strength, priority_rank, evidence_types, rationale |
 | Match | id, job_id, job_title, company, profile_revision, job_revision, as_of_month, score:0..100, mode:baseline/semantic, config_version, taxonomy_version, model_revision, semantic_reason, factors:[Factor], gaps:[Gap], experience:{value,required_months,known_months,reason,incomplete}, semantic:{candidate_phrases,job_phrases}, limitations:[text], stale:boolean, created_at |
-| Assessment | id, skill_id, title, version, description, question_count, pass_threshold, duration_minutes |
-| Attempt | id, assessment_id, status, questions:[{id,prompt,options:[{key,text}],topic}], total_count, submitted_at, score, passed, correct_count (score fields null before submission) |
-| AttemptResult | attempt_id, assessment_id, score, correct_count, total_count, passed, topic_results:[{topic,correct,total}], evidence:EvidenceSummary, profile_revision |
+| Assessment | id, skill_id, title, version, description, question_count, partial_threshold, pass_threshold, duration_minutes |
+| Attempt | id, assessment_id, title, status, questions:[{id,prompt,options:[{key,text}],topic}], total_count, created_at, submitted_at, score, passed, correct_count, strength (score fields null and strength zero before submission) |
+| AttemptResult | attempt_id, assessment_id, title, score, correct_count, total_count, passed, strength, topic_results:[{topic,correct,total}], evidence:EvidenceSummary or null, profile_revision, questions:[public question with selected_option_key,correct_option_key,is_correct,explanation] |
 | Roadmap | id, job_id, match_id, profile_revision, job_revision, status, stale, hours_per_week, tasks:[Task], progress:{completed,total,percent} |
 | Task | id, skill_id, title, description, week_number, day_number, position, estimated_minutes, status, completed_at |
 | Simulation | job_id, profile_revision, job_revision, as_of_month, mode, config_version, model_revision, before:{score,factors,gaps,limitations}, after:{score,factors,gaps,limitations}, delta, hypothetical_skills:[skill_id], assumptions:[string] |
@@ -79,7 +79,7 @@ Compact schema names below define response structures. Collections use the list 
 | GET/PATCH/DELETE | profile/certifications/{id}/ | Owner | GET/DELETE none; PATCH create fields partial | 200 Certification / 204 | Owner + parent, If-Match on writes. |
 | GET | profile/skills/ | Owner | page | 200 [EvidenceSummary] | Aggregate evidence by canonical skill. |
 | POST | profile/skills/ | Owner | {skill_id,proficiency?,note?} | 201 EvidenceSummary | If-Match, active catalog skill, manual source only, proficiency unspecified/beginner/intermediate/advanced is self-declared, duplicate manual claim 409. |
-| GET/PATCH/DELETE | profile/skills/{evidence_id}/ | Owner | PATCH {proficiency?,note?}; GET/DELETE none | 200 EvidenceSummary / 204 | If-Match for writes, manual evidence only. Future assessment-derived evidence server-managed. |
+| GET/PATCH/DELETE | profile/skills/{evidence_id}/ | Owner | PATCH {proficiency?,note?}; GET/DELETE none | 200 EvidenceSummary / 204 | If-Match for writes, manual evidence only. Assessment-derived evidence is server-managed. |
 
 ### Phase 4.1 example workflow
 
@@ -130,9 +130,9 @@ Example sequence: `POST jobs/` with `{"title":"Synthetic Backend Developer","bod
 
 | Method | URL | Auth | Request | Success response | Validation / specific errors and authorization |
 | --- | --- | --- | --- | --- | --- |
-| GET | assessments/ | Catalog | skill_id?, page | 200 [Assessment] | Only published active versions. Unsupported skills return empty list. |
+| GET | assessments/ | Authenticated | skill_id?, page | 200 paginated Assessment | Only published active versions. Unsupported skills return empty results. |
 | POST | assessments/{id}/start/ | Owner | empty JSON | 201 Attempt or 200 existing | Active reviewed version, freeze IDs and options order; one in-progress per profile/version; no answer key. Expire overdue attempt as configured. |
-| GET | assessment-attempts/ | Owner | page | 200 [Attempt] | Own history, only public question data. |
+| GET | assessment-attempts/ | Owner | page | 200 paginated Attempt | Own history, only public question data. |
 | GET | assessment-attempts/{id}/ | Owner | none | 200 Attempt | Own attempt, no answer key. |
 | POST | assessment-attempts/{id}/submit/ | Owner | {answers:[{question_id,option_key}]} | 200 AttemptResult | Complete unique frozen questions, option keys valid. Row lock, grade server-side, same payload retry returns stored result; altered resubmission 409. In same transaction store evidence and advance profile revision when evidence changes. |
 | GET | assessment-attempts/{id}/result/ | Owner | none | 200 AttemptResult | Submitted only, 409 otherwise. No independent client setter for demonstrated skills. |

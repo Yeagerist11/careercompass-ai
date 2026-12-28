@@ -5,6 +5,7 @@ from .catalogs import RoleCatalog, SkillCatalog
 from .health import HealthView, ReadinessView
 
 urlpatterns = [
+    path("api/v1/", include("apps.assessments.urls")),
     path("api/v1/auth/", include("apps.accounts.urls")),
     path("api/v1/profile/", include("apps.profiles.urls")),
     path("api/v1/resumes/", include("apps.resumes.urls")),

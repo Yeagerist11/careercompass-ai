@@ -498,8 +498,7 @@ export function SkillsSection({ data }: { data: ProfileData }) {
     <section className="card profile-section">
       <h2>Technical and professional skills</h2>
       <p className="card-detail">
-        Add your own skill claims. These remain self-reported until assessment evidence is
-        available.
+        Your skill claims are self-reported. Assessment results appear separately below.
       </p>
       <form className="form-stack skill-form" onSubmit={submit}>
         <div className="form-grid">
@@ -648,10 +647,15 @@ export function SkillsSection({ data }: { data: ProfileData }) {
         )}
         <h3>Demonstrated skills ({demonstrated.length})</h3>
         {demonstrated.length ? (
-          demonstrated.map((item) => <p key={item.skill.id}>{item.skill.name}</p>)
+          demonstrated.map((item) => (
+            <p key={item.skill.id}>
+              {item.skill.name} · Best assessment score {item.assessment_score}% ·{' '}
+              {item.strength === 1 ? 'Passed' : 'Partial knowledge'}
+            </p>
+          ))
         ) : (
           <p className="empty-inline">
-            No assessment evidence recorded. Skill assessments are a future module.
+            Complete a skill assessment to record evidence of your knowledge.
           </p>
         )}
       </div>

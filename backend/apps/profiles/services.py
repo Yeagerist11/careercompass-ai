@@ -11,7 +11,13 @@ from .models import CandidateProfile
 
 def aggregate_profiles():
     return CandidateProfile.objects.prefetch_related(
-        "target_roles", "education", "experience", "projects", "certifications", "skill_evidence__skill"
+        "target_roles",
+        "education",
+        "experience",
+        "projects",
+        "certifications",
+        "skill_evidence__skill",
+        "skill_evidence__attempt__assessment",
     )
 
 

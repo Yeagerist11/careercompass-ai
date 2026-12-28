@@ -148,7 +148,9 @@ export function Dashboard() {
                         ? 'Match jobs'
                         : path === '/app/gaps'
                           ? 'Review skill gaps'
-                          : 'Planned'}
+                          : path === '/app/assessments'
+                            ? 'Assess skills'
+                            : 'Planned'}
                   <ArrowRight size={17} />
                 </span>
               </Link>
@@ -261,7 +263,7 @@ export function Landing() {
             {auth.user ? 'Open workspace' : 'Build your profile'} <ArrowRight size={18} />
           </Link>
           <p className="card-detail">
-            Profile management is available. Resume analysis and matching are planned.
+            Analyze your resume, compare saved jobs and assess your knowledge in six skills.
           </p>
         </div>
         <div className="landing-workflow card">

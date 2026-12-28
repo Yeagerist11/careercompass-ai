@@ -11,7 +11,9 @@
 
 ## Models
 
-Phase 4.2 adds nullable source_resume FKs with CASCADE for four profile record types, a nullable summary_source FK with SET_NULL and service-managed clearing, and CandidateSkill.resume with CASCADE. Manual evidence requires null resume and confirmed state; resume evidence requires a resume, draft/confirmed state and unspecified declared proficiency. Per-profile/manual and per-profile/resume uniqueness prevent duplicate evidence. AssessmentAttempt and its FK remain planned. Resume stores draft JSON, original extracted text, extraction version, warnings, analysis revision, status, checksum and confirmation hash; two seeded ExtractionSlot rows provide lease-based admission. The Phase 4.2 catalog contained 72 skills; Phase 4.3 extends it to 86. PostgreSQL-compatible constraints were exercised on SQLite; actual PostgreSQL execution remains pending.
+Phase 4.2 adds nullable source_resume FKs with CASCADE for four profile record types, a nullable summary_source FK with SET_NULL and service-managed clearing, and CandidateSkill.resume with CASCADE. Manual evidence requires null resume and confirmed state; resume evidence requires a resume, draft/confirmed state and unspecified declared proficiency. Per-profile/manual and per-profile/resume uniqueness prevent duplicate evidence. Resume stores draft JSON, original extracted text, extraction version, warnings, analysis revision, status, checksum and confirmation hash; two seeded ExtractionSlot rows provide lease-based admission. The Phase 4.2 catalog contained 72 skills; Phase 4.3 extends it to 86. PostgreSQL-compatible constraints were exercised on SQLite; actual PostgreSQL execution remains pending.
+
+Phase 4.5 implements the four assessment tables and CandidateSkill.attempt. Each version has a partial threshold (default 50) below its pass threshold (default 80). Attempt question_order freezes public prompts, topics and ordered options. Submission stores profile_revision for consistent retries. Positive results link to a single assessed skill row. The migration and repeatable seed command install six version-one banks.
 
 ### Accounts and profile
 

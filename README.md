@@ -10,7 +10,7 @@ This is a solo project for the OpenAI x GeeksforGeeks Build with Codex competiti
 
 ## Project status
 
-Stages 1–3 and Phases 4.1–4.3 are owner-approved. Phase 4.4 adds skill-gap analysis, required and preferred skill priorities, hypothetical score improvements and common gaps across confirmed saved jobs. Authentication, profiles, resume analysis, job matching and the dashboard remain available. Assessments, roadmap and full career simulation remain planned. Local verification uses the explicit SQLite fallback; PostgreSQL and Docker execution remain pending.
+Stages 1–3 and Phases 4.1–4.4 are owner-approved. Phase 4.5 adds six curated skill assessments, server-side grading, topic explanations, history and evidence-based compatibility updates. Run the Django migrations to install the banks, then open Skill Assessments at `/app/assessments` with a candidate profile. The repeatable `python manage.py seed_assessments` command restores missing version-one banks. Local verification uses SQLite. PostgreSQL and Docker verification remain pending.
 
 ## Proposed MVP
 
@@ -185,7 +185,7 @@ The [ML scoring config](backend/ml/scoring/weights.json) stores the approved 55/
 
 Understand → Plan → Set Up → Build → Test → Debug → Review and Ship → Automate.
 
-Each stage has evidence and completion criteria. See the [Phase 4.4 verification report](docs/evidence/04-build/phase-4.4-skill-gap-analysis/verification.md). Further phases require owner approval.
+Each stage has evidence and completion criteria. See the [Phase 4.5 verification report](docs/evidence/04-build/phase-4.5-skill-verification/verification.md). Further phases require owner approval.
 
 ## Compatibility and privacy
 

@@ -37,13 +37,14 @@ def config_version(config=None):
 def candidate_representation(profile):
     evidence = []
     for item in profile.skill_evidence.all():
-        if item.source_type not in {"manual", "resume"} or not item.skill.active:
+        if not item.skill.active:
             continue
+        source = f"resume_{item.confirmation_state}" if item.source_type == "resume" else item.source_type
         evidence.append(
             Evidence(
                 str(item.skill_id),
-                0.75 if item.confirmation_state == "confirmed" else 0.5,
-                ("manual" if item.source_type == "manual" else f"resume_{item.confirmation_state}",),
+                item.strength,
+                (source,),
             )
         )
     return Candidate(

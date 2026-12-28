@@ -187,7 +187,7 @@ class SkillList(OwnedListCreate):
     model, serializer_class = CandidateSkill, EvidenceSummarySerializer
 
     def get_queryset(self):
-        return super().get_queryset().select_related("skill")
+        return super().get_queryset().select_related("skill", "attempt__assessment")
 
     def list(self, request, *args, **kwargs):
         get_object_or_404(CandidateProfile, user=request.user)

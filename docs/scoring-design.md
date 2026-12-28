@@ -21,6 +21,8 @@
 
 An assessment below 50% creates attempt history with no new positive strength. A pass is knowledge evidence for the reviewed questions, not a certificate or broad professional qualification. The maximum prior evidence for that skill is used until explicitly removed by data deletion. This design gives verified evidence additional weight within coverage. No separate demonstrated-proficiency factor is added because it would count the same skill twice.
 
+Phase 4.5 stores the partial and pass thresholds on each published assessment version. The first banks use 50% and 80%. With five equally weighted questions, three correct answers earn partial evidence and four earn a pass. Positive attempts add a distinct evidence row and advance the profile revision, making prior matches stale. Failed attempts remain in history. The profile and matching services share the same evidence strength calculation.
+
 ## Factor definitions and initial weights
 
 | Factor | Definition (0–1) | Initial weight |

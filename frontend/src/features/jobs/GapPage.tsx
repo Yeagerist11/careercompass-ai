@@ -24,11 +24,7 @@ interface Preview {
   mode: string;
 }
 const label = (status: Gap['status']) =>
-  status === 'partial'
-    ? 'Unverified'
-    : status === 'matched'
-      ? 'Matched (reported evidence)'
-      : 'Missing';
+  status === 'partial' ? 'Unverified' : status === 'matched' ? 'Matched' : 'Missing';
 
 export function GapPage() {
   const [jobs, setJobs] = useState<Job[]>([]);
@@ -177,8 +173,8 @@ export function GapPage() {
               ))}
             </div>
             <p className="card-detail">
-              Matched claims can be self-reported or resume-reported. Unverified here means retained
-              evidence below confirmed strength; assessments are still planned.
+              Matched skills can include reported claims or assessment evidence. Unverified means
+              evidence below confirmed strength, including partial assessment results.
             </p>
             <label className="form-field">
               Requirement filter

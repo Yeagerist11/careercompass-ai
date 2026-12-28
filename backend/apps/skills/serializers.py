@@ -26,7 +26,11 @@ class EvidenceSummarySerializer(serializers.Serializer):
     strength = serializers.SerializerMethodField()
     status = serializers.SerializerMethodField()
     evidence = serializers.SerializerMethodField()
-    assessment_score = serializers.FloatField(allow_null=True, default=None)
+    assessment_score = serializers.SerializerMethodField()
+
+    def get_assessment_score(self, instance) -> float | None:
+        values = instance if isinstance(instance, list) else [instance]
+        return max((float(item.attempt.score) for item in values if item.source_type == "assessment"), default=None)
 
     def get_evidence(self, instance) -> list[dict]:
         return EvidenceSerializer(instance if isinstance(instance, list) else [instance], many=True).data
@@ -37,10 +41,12 @@ class EvidenceSummarySerializer(serializers.Serializer):
 
     def get_strength(self, instance) -> float:
         values = instance if isinstance(instance, list) else [instance]
-        return max(0.75 if item.confirmation_state == "confirmed" else 0.5 for item in values)
+        return max(item.strength for item in values)
 
     def get_status(self, instance) -> str:
         values = instance if isinstance(instance, list) else [instance]
+        if any(item.source_type == "assessment" for item in values):
+            return "assessment_demonstrated"
         return "self_reported" if any(item.source_type == "manual" for item in values) else "resume_reported"
 
 

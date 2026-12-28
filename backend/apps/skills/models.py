@@ -50,6 +50,9 @@ class CandidateSkill(UUIDRecord):
     profile = models.ForeignKey("profiles.CandidateProfile", on_delete=models.CASCADE, related_name="skill_evidence")
     skill = models.ForeignKey(Skill, on_delete=models.PROTECT)
     source_type = models.CharField(max_length=20, default="manual", editable=False)
+    attempt = models.ForeignKey(
+        "assessments.AssessmentAttempt", on_delete=models.CASCADE, null=True, blank=True, related_name="skill_evidence"
+    )
     resume = models.ForeignKey(
         "resumes.Resume", on_delete=models.CASCADE, null=True, blank=True, related_name="skill_evidence"
     )
@@ -66,11 +69,19 @@ class CandidateSkill(UUIDRecord):
             ),
             models.CheckConstraint(
                 condition=(
-                    Q(source_type="manual", confirmation_state="confirmed", resume__isnull=True)
+                    Q(source_type="manual", confirmation_state="confirmed", resume__isnull=True, attempt__isnull=True)
                     | Q(
                         source_type="resume",
                         confirmation_state__in=["draft", "confirmed"],
                         resume__isnull=False,
+                        attempt__isnull=True,
+                        proficiency="unspecified",
+                    )
+                    | Q(
+                        source_type="assessment",
+                        confirmation_state="assessed",
+                        resume__isnull=True,
+                        attempt__isnull=False,
                         proficiency="unspecified",
                     )
                 ),
@@ -80,4 +91,15 @@ class CandidateSkill(UUIDRecord):
                 fields=["profile", "skill", "resume"], condition=Q(source_type="resume"), name="unique_resume_skill"
             ),
             models.CheckConstraint(condition=Q(proficiency__in=Proficiency.values), name="skill_proficiency_valid"),
+            models.UniqueConstraint(
+                fields=["profile", "skill", "attempt"],
+                condition=Q(source_type="assessment"),
+                name="unique_assessment_skill",
+            ),
         ]
+
+    @property
+    def strength(self):
+        if self.source_type == "assessment":
+            return self.attempt.strength
+        return 0.75 if self.confirmation_state == "confirmed" else 0.5

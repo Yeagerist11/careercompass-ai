@@ -89,7 +89,7 @@ def score_match(
     limitations = [
         "Compatibility reflects recorded evidence; it is not a hiring probability.",
         "Education, certification text, location and employment preferences are informational.",
-        "Assessment-demonstrated evidence is unavailable in this phase.",
+        "Assessment evidence covers only the tested topics and does not certify professional competence.",
     ]
     if semantic_value is None:
         limitations.append(

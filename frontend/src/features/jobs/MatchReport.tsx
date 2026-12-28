@@ -173,7 +173,8 @@ export function MatchReport({ match }: { match: Match }) {
         <h2>Matched and missing skills</h2>
         <p className="card-detail">
           Evidence strength reflects recorded claims. Confirmed self-reported and resume-reported
-          claims contribute 0.75; demonstrated evidence will require assessments.
+          claims contribute 0.75. Assessment evidence contributes 0.50 for partial knowledge or 1.00
+          for a pass.
         </p>
         {(['required', 'preferred'] as const).map((priority) => (
           <div key={priority} className="match-skill-group">
@@ -196,7 +197,9 @@ export function MatchReport({ match }: { match: Match }) {
                                   ? 'Self-reported'
                                   : source === 'resume_confirmed'
                                     ? 'Resume-reported · reviewed'
-                                    : 'Resume-reported · unconfirmed',
+                                    : source === 'assessment'
+                                      ? 'Assessment evidence'
+                                      : 'Resume-reported · unconfirmed',
                               )
                               .join(' · ')
                           : 'No recorded evidence'}
