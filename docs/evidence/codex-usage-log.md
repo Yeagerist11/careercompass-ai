@@ -205,3 +205,10 @@ Stage 3 [actual screenshot](03-setup/live-dashboard.png) is an observed browser 
 - [Verification, commands and captures](04-build/phase-4.8-dashboard/verification.md) record 79 backend, 39 frontend and four Edge tests passing. Lint, types, schema, migration consistency and build passed.
 - Exact Codex model and reasoning effort unavailable. Owner confirmation requested if visible. Human review pending.
 - Local branch `feature/dashboard-integration`, implementation `a70d2cd3e8e083a2bfd1f9c8a31fd63434c77921`. No push or merge.
+
+## 2026-12-28 — Stage 05 Test
+
+- [Owner prompt](05-test/project-prompt.txt) approved Stage 4 and authorized tests only. Codex extended pytest and Playwright coverage, ran regressions, inspected accessibility, audited dependencies and verified local MLflow records. Isolated scanner tools preserved the application environment.
+- [Testing report](05-test/testing-report.md) records commands, results and reproduction steps. Final counts were 81 backend passes and one diagnostic failure, 39 frontend passes and four browser passes. No skips. Eight distinct dependency advisories and one accessibility rule recorded. PostgreSQL and Docker blocked.
+- Exact Codex model and reasoning effort unavailable. Owner confirmation requested if visible. Human review pending.
+- Local branch `test/stage-5-regression`, test commit `ad2a3202c04f32d41e000dee736738eabffc545a`. No application fixes, push, deployment or merge.

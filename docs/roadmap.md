@@ -77,4 +77,4 @@ Total estimate 20 focus days, including overlapping planning and testing checkpo
 
 Stage 1 has owner approval, and Stage 2 provides the detailed system, database, API, ML, scoring, dataset, UI, testing, security and deployment plans along with diagrams and decision records. Review outstanding assumptions below and the proposed [decision records](decisions/0001-approved-mvp-and-monolith.md).
 
-Stage 3 and Phases 4.1–4.7 were owner-approved. Phase 4.8 integrates the personalized dashboard, contextual navigation and a local synthetic demo command. See [Phase 4.8 verification](evidence/04-build/phase-4.8-dashboard/verification.md). Docker, WSL and PostgreSQL remain pending infrastructure verification. Subsequent stages await owner approval.
+Stages 1–4 were owner-approved. Stage 5 covers regression testing, browser journeys, reproducible evaluations, security and accessibility checks. See the [Stage 5 testing report](evidence/05-test/testing-report.md) for defects and infrastructure blockers. Stage 6 debugging awaits owner approval.

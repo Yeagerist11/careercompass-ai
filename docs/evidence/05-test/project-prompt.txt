@@ -1,0 +1,61 @@
+Stage 4 is approved.
+
+Proceed to Stage 5 — Test for CareerCompass AI.
+
+Follow AGENTS.md and reuse existing test infrastructure.
+Do not introduce new application features.
+
+Perform:
+
+1. Full backend and frontend regression testing.
+
+2. End-to-end browser testing of the complete workflow:
+   Registration -> Profile -> Resume Upload -> Job Matching
+   -> Skill Gaps -> Assessment -> Learning Roadmap
+   -> Career Simulator -> Dashboard.
+
+3. Verify authentication, authorization, cross-user data
+   isolation, private resume storage and token handling.
+
+4. Test invalid inputs, empty profiles, failed uploads,
+   stale results, expired sessions and ML fallback behavior.
+
+5. Verify scoring consistency across job matching,
+   skill gaps and career simulation.
+
+6. Run existing reproducible ML evaluation scripts and
+   verify recorded MLflow results.
+
+7. Test desktop and mobile responsiveness, keyboard
+   navigation and basic accessibility.
+
+8. Run dependency vulnerability checks.
+
+9. Verify PostgreSQL and Docker runtime if available.
+   If unavailable, document the blockers without
+   installing system software.
+
+10. Run linting, type checking, migrations, OpenAPI
+    validation and the production build.
+
+Record discovered bugs with reproduction steps,
+severity, expected behavior and actual behavior.
+
+Do not fix application bugs during this stage.
+Reserve fixes for Stage 6 — Debug.
+
+Add necessary tests without duplicating existing coverage.
+
+Create a concise testing report under:
+
+docs/evidence/05-test/
+
+Update the competition evidence log and commit locally.
+
+Report actual test counts, failures, skipped tests,
+security findings, accessibility findings, infrastructure
+blockers and Git commit hash.
+
+Do not push or deploy.
+
+Stop after Stage 5.

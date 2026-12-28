@@ -1,0 +1,50 @@
+[
+  {
+    "split": "development",
+    "approach": "baseline",
+    "run_id": "de30c385b17545d186ba79234a60b2d4",
+    "experiment_id": "1",
+    "status": "FINISHED",
+    "verified_metrics": 15,
+    "verified_artifacts": [
+      "fixtures.json",
+      "matching-results.json"
+    ]
+  },
+  {
+    "split": "development",
+    "approach": "hybrid",
+    "run_id": "63a57308eaea42c081ce39c5599406f5",
+    "experiment_id": "1",
+    "status": "FINISHED",
+    "verified_metrics": 15,
+    "verified_artifacts": [
+      "fixtures.json",
+      "matching-results.json"
+    ]
+  },
+  {
+    "split": "held_out_synthetic",
+    "approach": "baseline",
+    "run_id": "4167bc5e530441ee924cec1e314231d2",
+    "experiment_id": "1",
+    "status": "FINISHED",
+    "verified_metrics": 15,
+    "verified_artifacts": [
+      "fixtures.json",
+      "matching-results.json"
+    ]
+  },
+  {
+    "split": "held_out_synthetic",
+    "approach": "hybrid",
+    "run_id": "08b3bd686b4946ebb95cf5fd578530f2",
+    "experiment_id": "1",
+    "status": "FINISHED",
+    "verified_metrics": 15,
+    "verified_artifacts": [
+      "fixtures.json",
+      "matching-results.json"
+    ]
+  }
+]
