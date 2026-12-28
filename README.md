@@ -4,13 +4,29 @@
 
 *Understand your skills. Discover your gaps. Build your career.*
 
-CareerCompass AI is a proposed career development platform for students, fresh graduates and job seekers. It turns a resume and job requirements into an editable candidate profile, explains role compatibility, identifies skill gaps and recommends practical ways to improve readiness. Its skill evidence and simulator are intended to help users evaluate progress over time.
+CareerCompass AI is a career development platform for students, fresh graduates and job seekers. It turns a resume and job requirements into an editable candidate profile, explains role compatibility, identifies skill gaps and recommends practical ways to improve readiness. Its skill evidence and simulator are intended to help users evaluate progress over time.
 
 This is a solo project for the OpenAI x GeeksforGeeks Build with Codex competition. The development plan records authentic Codex contributions across the software development lifecycle.
 
 ## Project status
 
-Stages 1–5 are owner-approved. Stage 6 debugging is complete. The personalized dashboard at `/app` connects resume analysis, job matching, skill gaps, assessments, learning plans and simulation. Django migrations install the assessment banks and roadmap tables. Local verification uses SQLite. PostgreSQL and Docker verification remain pending. See the [debugging report](docs/evidence/06-debug/debugging-report.md) for test results and the remaining Pillow advisory.
+Stages 1–5 are owner-approved. Stage 6 debugging is complete. The personalized dashboard at `/app` connects resume analysis, job matching, skill gaps, assessments, learning plans and simulation. Django migrations install the assessment banks and roadmap tables. Local verification uses SQLite. PostgreSQL and Docker verification remain pending. See the [release notes](docs/evidence/07-review-ship/release-notes.md) and [debugging report](docs/evidence/06-debug/debugging-report.md) for test results and the remaining Pillow advisory.
+
+## Architecture
+
+React and TypeScript use a same-origin REST API. Django REST Framework checks session-backed JWTs and ownership before accessing profiles, jobs, assessment attempts and roadmaps. PostgreSQL stores application data. Resume bytes live on a separate private volume. Local extraction builds editable evidence. Matching, gap previews and the simulator use one scoring engine. Optional MiniLM inference runs locally on CPU. The default release uses deterministic scoring.
+
+## Screenshots
+
+![Dashboard with compatibility and learning progress](docs/evidence/05-test/dashboard-desktop.png)
+
+[Mobile dashboard](docs/evidence/05-test/dashboard-375.png) ? [Resume analysis](docs/evidence/04-build/phase-4.2-resume-analyzer/resume-analysis.png) ? [Compatibility report](docs/evidence/04-build/phase-4.3-job-matching/compatibility-report.png)
+
+## ML evaluation
+
+The [held-out resume evaluation](docs/evidence/04-build/phase-4.2-resume-analyzer/evaluation-results.json) found 33 of 33 expected skills with no false positives across six synthetic documents. Development F1 was 0.957 on two documents.
+
+The [held-out ranking evaluation](docs/evidence/04-build/phase-4.3-job-matching/evaluation-results.json) compared nine synthetic profiles against eight jobs. Baseline and hybrid precision at rank one were both 0.889. NDCG at rank three increased from 0.921 to 0.936 across eight eligible queries. CPU model cold load took 16.3 seconds on the evaluation machine. These small synthetic samples cannot establish real-world accuracy.
 
 ## Competition demo
 
@@ -38,6 +54,10 @@ The application tracker, AI mock interviews, arbitrary code execution, extended 
 | Delivery | Git, GitHub, Docker, Docker Compose, GitHub Actions, Pytest and frontend tests |
 
 The verified Windows environment has Python 3.12.4, pip 26.2, Node.js v26.14.0, npm 11.21.3 and Git 2.56.1.windows.1. The local backend uses Django 5.2.20 and the frontend uses React 19.3.1 and Vite 8.4.5. Exact installed versions appear in the [backend lock](backend/requirements/dev.txt) and [frontend lock](frontend/package-lock.json). Use a current security patch of Python 3.12 for release. See the [environment plan](docs/deployment.md).
+
+## Runnable source release
+
+Extract the source archive into a new directory. Follow the Windows setup below with `requirements/runtime.txt` instead of `requirements/dev.txt` for a smaller installation. Use the demo command in a third terminal from `backend/` with the same virtual environment. The release needs Python, Node and access to the package registries or a populated package cache. The model is optional. For the separate HTTPS deployment configuration, see [production setup](docs/evidence/07-review-ship/release-notes.md).
 
 ## Local Windows development
 
@@ -97,7 +117,7 @@ To provision the optional CPU model explicitly from `backend/` (network/model do
 
 The model cache is ignored by Git and verified against the pinned file digests. Runtime inference is local-only and loads lazily. Restart the API after provisioning. `SEMANTIC_ENABLED=false` selects the deterministic fallback even when the model is installed. Existing optional dependencies for later features remain separate.
 
-Reproduce matching evaluation against the committed synthetic fixtures after applying migrations (from `backend/`):
+For offline experiment tracking, use a separate evaluation environment with the core requirements and `python -m pip install -r requirements/evaluation.txt`. This adds MLflow and its vulnerable Pillow dependency. Keep that environment isolated from public services. Reproduce matching evaluation against the committed synthetic fixtures after applying migrations (from `backend/`):
 
 ```powershell
 $env:DJANGO_SETTINGS_MODULE='config.settings.development'
@@ -110,7 +130,7 @@ The [Phase 4.3 verification report](docs/evidence/04-build/phase-4.3-job-matchin
 
 For a fresh PostgreSQL environment, run `python scripts/init_env.py` without `--sqlite`, or edit the existing local `.env` to set `DATABASE_ENGINE=postgresql`, dedicated DB name/user/password and host/port. With an approved native PostgreSQL installation, provision the dedicated development role/database and separate test role/database described in [deployment.md](docs/deployment.md). Then apply migrations using the backend command above. SQLite data is independent and is not automatically transferred.
 
-With Docker and Compose installed and running, from the root:
+For development only, with Docker and Compose installed and running, from the root:
 
 ```powershell
 docker compose config --quiet
@@ -133,7 +153,7 @@ Backend commands (from `backend/`):
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-Pytest defaults to its independent in-memory SQLite test database. A PostgreSQL test run requires `TEST_DATABASE_ENGINE=postgresql` and separate `TEST_*` credentials. CI is configured with a disposable PostgreSQL service. For the full semantic regression suite, install the optional matching dependencies and provision MiniLM as described above. Without the model, the two live encoder cases skip and the baseline and fallback tests still run.
+Pytest defaults to its independent in-memory SQLite test database. A PostgreSQL test run requires `TEST_DATABASE_ENGINE=postgresql` and separate `TEST_*` credentials. CI is configured with a disposable PostgreSQL service. For the full semantic regression suite, install the optional matching dependencies and provision MiniLM as described in the matching section. Without the model, the two live encoder cases skip and the baseline and fallback tests still run.
 
 Frontend commands (from `frontend/`):
 
@@ -161,7 +181,7 @@ $env:DJANGO_SETTINGS_MODULE='config.settings.development'
 
 The [.env.example](.env.example) lists the public development settings, private server keys, DB settings, separate test database settings, optional provider/model and MLflow configuration. Keep actual `.env` private. `DJANGO_SETTINGS_MODULE` selects development, production or test settings. `VITE_API_BASE_URL` is public, and `API_PROXY_TARGET` is the local proxy destination. PostgreSQL is the default unless SQLite is explicitly selected.
 
-The [ML scoring config](backend/ml/scoring/weights.json) stores the approved 55/15/20/10 percent weights. [Matching runtime pins](backend/requirements/matching.txt) record the locally verified optional CPU Sentence Transformers and MLflow dependencies. The pinned public safetensors model was downloaded and verified in the ignored model cache. [Other optional ML/AI dependencies](backend/requirements/ml.txt) remain future provisioning candidates. Evaluation uses only project-authored synthetic datasets; the local MLflow runs contain synthetic metrics and fixtures.
+The [ML scoring config](backend/ml/scoring/weights.json) stores the approved 55/15/20/10 percent weights. [Matching runtime pins](backend/requirements/matching.txt) record the locally verified optional CPU Sentence Transformers dependencies. The pinned public safetensors model was downloaded and verified in the ignored model cache. [Other optional ML/AI dependencies](backend/requirements/ml.txt) remain future provisioning candidates. Evaluation uses only project-authored synthetic datasets; the local MLflow runs contain synthetic metrics and fixtures.
 
 ### Troubleshooting
 
@@ -189,6 +209,10 @@ The [ML scoring config](backend/ml/scoring/weights.json) stores the approved 55/
 Understand → Plan → Set Up → Build → Test → Debug → Review and Ship → Automate.
 
 Each stage has evidence and completion criteria. See the [Phase 4.8 verification report](docs/evidence/04-build/phase-4.8-dashboard/verification.md). Further stages require owner approval.
+
+## Known limitations
+
+Scanned resumes require OCR outside this application. Layouts and ambiguous skills need human review. Short assessments measure question performance. Semantic inference depends on verified local weights and falls back to baseline when unavailable. Local SQLite is for development. Production PostgreSQL, Docker and public TLS still require runtime verification. The optional evaluation environment has an open Pillow advisory.
 
 ## Compatibility and privacy
 

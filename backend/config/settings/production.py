@@ -14,6 +14,10 @@ if os.getenv("DATABASE_ENGINE", "postgresql") != "postgresql":
     raise ImproperlyConfigured("Production requires PostgreSQL.")
 
 DEBUG = False
+if env_flag("TRUST_HTTPS_PROXY"):
+    # Only for a private upstream whose proxy overwrites this header.
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    REST_FRAMEWORK = {**REST_FRAMEWORK, "NUM_PROXIES": 1}  # noqa: F405
 DATABASES = {"default": postgres_database()}
 SECURE_SSL_REDIRECT = True
 SESSION_COOKIE_SECURE = True

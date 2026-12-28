@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: careercompass
+      POSTGRES_USER: careercompass
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Required}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "careercompass", "-d", "careercompass"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  backend:
+    build:
+      context: ./backend
+      target: production
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.production
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:?Required}
+      JWT_SIGNING_KEY: ${JWT_SIGNING_KEY:?Required}
+      ALLOWED_HOSTS: ${PUBLIC_HOST:?Required}
+      CSRF_TRUSTED_ORIGINS: https://${PUBLIC_HOST:?Required}
+      TRUST_HTTPS_PROXY: "true"
+      DATABASE_HOST: db
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Required}
+      PRIVATE_RESUME_ROOT: /app/private_resumes
+      SEMANTIC_ENABLED: "false"
+    volumes:
+      - private_resumes:/app/private_resumes
+    depends_on:
+      db:
+        condition: service_healthy
+  web:
+    build:
+      context: ./frontend
+      target: production
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:?Required}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - tls_data:/data
+    depends_on:
+      - backend
+volumes:
+  db_data:
+  private_resumes:
+  tls_data:

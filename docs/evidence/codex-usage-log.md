@@ -226,3 +226,9 @@ Stage 3 [actual screenshot](03-setup/live-dashboard.png) is an observed browser 
 - Reviewed all 25 existing commits with `git rev-list --objects --all` and `git cat-file --batch`. No live credentials or private resumes detected. Personal Git email remains visible in metadata. The Stage 6 Pillow advisory remains open.
 - Updated README.md, .gitignore and the optional MiniLM test in backend/tests/test_stage5_integration.py for fresh checkouts. Pytest passed three integration cases with the model. Without it, one fallback passed, two model cases skipped and 15 were deselected. Ruff lint, formatting and pip check passed.
 - This local preparation commit includes the evidence entry. Publication awaits explicit approval.
+
+## 2026-12-28 ? Stage 7 Review and Ship
+
+- Owner approved Stage 6 and requested local release preparation, security review, runnable fallback and deployment guidance. Codex inspected Git objects, dependency metadata and production boundaries, separated runtime and evaluation dependencies, prepared HTTPS configuration, tests and README. Model and effort unavailable. Owner verification pending.
+- [Review and commands](07-review-ship/review.md) ? [Release notes](07-review-ship/release-notes.md). Backend 89 and frontend 39 passed. Four browser journeys passed across retries. Optional Pillow advisory, Git email exposure and infrastructure checks remain open.
+- The local release commit contains this entry. No push or deployment.

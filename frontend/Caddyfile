@@ -1,0 +1,18 @@
+{$PUBLIC_HOST} {
+    header {
+        X-Content-Type-Options nosniff
+        X-Frame-Options DENY
+        Referrer-Policy same-origin
+    }
+    handle /api/* {
+        request_body {
+            max_size 6MB
+        }
+        reverse_proxy backend:8000
+    }
+    handle {
+        root * /srv
+        try_files {path} /index.html
+        file_server
+    }
+}
