@@ -1,0 +1,61 @@
+Phase 4.7 is approved.
+
+Proceed to Phase 4.8 — Dashboard and Application
+Integration.
+
+Follow AGENTS.md and reuse existing APIs, services,
+frontend components and design system.
+
+Implement:
+
+1. A fully functional personalized dashboard displaying
+   genuine candidate data.
+
+2. Dashboard metrics:
+   - Profile completion
+   - Latest resume analysis
+   - Saved jobs
+   - Latest compatibility scores
+   - Priority skill gaps
+   - Assessment performance
+   - Learning roadmap progress
+
+3. Recommended next actions based on actual user
+   progress.
+
+4. Meaningful visualizations using existing Recharts
+   components.
+
+5. Seamless navigation between:
+   Resume Analyzer -> Job Matching -> Skill Gaps
+   -> Assessments -> Learning Roadmap -> Career Simulator.
+
+6. Consistent loading, error, empty and stale-result states.
+
+7. Improve responsive layouts, navigation and UI
+   consistency across existing modules.
+
+8. Remove or clearly label unfinished features.
+
+9. Create a synthetic demonstration account or
+   idempotent demo-data command for competition judging.
+
+10. Ensure all dashboard APIs enforce data ownership.
+
+Do not implement mock interviews or additional stretch
+features during this phase.
+
+Do not fabricate analytics, assessment results or
+compatibility scores.
+
+Avoid unnecessary dependencies and major refactoring.
+
+Run focused tests and fix integration issues.
+
+Create a local Git commit and update the competition
+evidence log concisely.
+
+Report features, test results, commit hash
+and remaining limitations.
+
+Stop after Phase 4.8.

@@ -197,3 +197,11 @@ Stage 3 [actual screenshot](03-setup/live-dashboard.png) is an observed browser 
 - [Verification and commands](04-build/phase-4.7-career-simulator/verification.md) record 75 backend and 36 frontend tests passing, plus lint, type, schema and build checks.
 - Codex model and reasoning effort unavailable. Owner confirmation requested if visible. Human review pending.
 - Local branch `feature/career-simulator`, implementation `113d638abd6f010bdbc7396c3507a715bc89e999`. No push or merge.
+
+## 2026-12-28 — Stage 04 Build, Phase 4.8
+
+- [Owner prompt](04-build/phase-4.8-dashboard/project-prompt.txt) approved Phase 4.7 and requested dashboard integration.
+- Codex inspected existing services, built the authenticated summary and React dashboard, connected workflow links, implemented demo seeding, ran tests and captured browser evidence. Existing services supplied all metrics and grades.
+- [Verification, commands and captures](04-build/phase-4.8-dashboard/verification.md) record 79 backend, 39 frontend and four Edge tests passing. Lint, types, schema, migration consistency and build passed.
+- Exact Codex model and reasoning effort unavailable. Owner confirmation requested if visible. Human review pending.
+- Local branch `feature/dashboard-integration`, implementation `a70d2cd3e8e083a2bfd1f9c8a31fd63434c77921`. No push or merge.
