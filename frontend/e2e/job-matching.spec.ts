@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
-import { password, registerCandidate } from './fixture';
+import { analyzeFixture, password, registerCandidate } from './fixture';
+import { scan } from './accessibility';
 
-test('login, review profile, extract job, match, explain and rank jobs', async ({
+test('complete career workflow from registration and resume import to dashboard', async ({
   page,
 }, testInfo) => {
   test.setTimeout(240000);
@@ -39,6 +40,17 @@ test('login, review profile, extract job, match, explain and rank jobs', async (
   );
   await known.click();
   await expect(known).toBeChecked();
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Resume Analyzer' })
+    .click();
+  await analyzeFixture(page);
+  await scan(page, testInfo, 'resume');
+  await page.getByRole('button', { name: 'Review selected import' }).click();
+  await page.getByRole('button', { name: 'Confirm profile import' }).click();
+  await expect(page.getByText('Profile import confirmed.', { exact: false })).toBeVisible();
+  await page.getByRole('link', { name: 'View saved profile' }).click();
+  await expect(page.getByRole('heading', { name: /Resume-reported skills \([1-9]/ })).toBeVisible();
   await page.getByRole('button', { name: 'Confirm reviewed profile' }).click();
   await expect(page.getByRole('button', { name: 'Profile reviewed' })).toBeVisible();
   await page
@@ -69,6 +81,7 @@ test('login, review profile, extract job, match, explain and rank jobs', async (
   await page.getByRole('button', { name: 'Calculate compatibility' }).click();
   const report = page.getByRole('heading', { name: 'Compatibility report' });
   await expect(report).toBeVisible({ timeout: 90000 });
+  await scan(page, testInfo, 'match');
   await expect(page.getByText('6 months', { exact: true })).toBeVisible();
   await report
     .locator('xpath=ancestor::section[1]')
@@ -111,7 +124,20 @@ test('login, review profile, extract job, match, explain and rank jobs', async (
     .getByRole('link', { name: 'Dashboard' })
     .click();
   await expect(page.getByRole('heading', { name: 'Saved jobs (2)' })).toBeVisible();
+  await expect(page.getByText('dev-data-science.docx', { exact: true })).toBeVisible();
   await expect(page.locator('.dashboard-chart svg.recharts-surface')).toBeVisible();
+  await scan(page, testInfo, 'dashboard-desktop');
+  const chart = page.locator('.dashboard-chart svg.recharts-surface');
+  await testInfo.attach('chart-focus.json', {
+    body: JSON.stringify(
+      await chart.evaluate((svg) => ({
+        tabIndex: svg.getAttribute('tabindex'),
+        role: svg.getAttribute('role'),
+        hiddenAncestor: !!svg.closest('[aria-hidden="true"]'),
+      })),
+    ),
+    contentType: 'application/json',
+  });
   await expect(page.getByRole('heading', { name: 'Priority skill gaps' })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('dashboard-desktop.png'), fullPage: true });
   for (const width of [768, 375]) {
@@ -125,16 +151,26 @@ test('login, review profile, extract job, match, explain and rank jobs', async (
   await page.getByRole('link', { name: 'View skill gaps' }).click();
   await expect(page.getByRole('heading', { name: 'Skill-Gap Analysis' })).toBeVisible();
   await expect(page.getByLabel('Saved confirmed job')).not.toHaveValue('');
+  await scan(page, testInfo, 'gaps-mobile');
   const selected = await page.getByLabel('Saved confirmed job').inputValue();
   expect(selected).not.toBe('');
   await page.getByRole('link', { name: 'Continue to Assessments' }).click();
   await page.getByRole('button', { name: 'Start Python' }).click();
   await expect(page.locator('fieldset')).toHaveCount(5);
-  for (const group of await page.locator('fieldset').all()) {
-    await group.getByRole('radio').first().check();
+  await scan(page, testInfo, 'assessment-mobile');
+  // Select by answer text, independent of the shuffled question and answer order.
+  for (const answer of [
+    'set',
+    'Index and item pairs',
+    'On each call',
+    'except ValueError',
+    'None',
+  ]) {
+    await page.getByRole('radio', { name: answer, exact: true }).check();
   }
   await page.getByRole('button', { name: 'Submit answers' }).click();
   await expect(page.getByRole('heading', { name: 'Python results' })).toBeVisible();
+  await expect(page.getByText(/80% · 4 of 5 correct/)).toBeVisible();
   await page.getByRole('link', { name: 'Continue to Learning Roadmap' }).click();
   await expect(page.getByLabel('Target job')).toHaveValue(selected);
   await page.getByRole('button', { name: 'Generate roadmap' }).click();
@@ -146,6 +182,7 @@ test('login, review profile, extract job, match, explain and rank jobs', async (
     .first()
     .selectOption('completed');
   await expect(page.getByRole('heading', { name: 'Completed activities' })).toBeVisible();
+  await scan(page, testInfo, 'roadmap-mobile');
   await page.getByRole('link', { name: 'Continue to Career Simulator' }).click();
   await expect(page.getByLabel('Target job')).toHaveValue(selected);
   await expect(page.getByRole('progressbar', { name: /Current compatibility/ })).toBeVisible({
@@ -153,6 +190,10 @@ test('login, review profile, extract job, match, explain and rank jobs', async (
   });
   await page.locator('select:has(option[value="reported"])').first().selectOption('reported');
   await page.getByRole('button', { name: 'Simulate improvements' }).click();
+  await expect(page.getByRole('progressbar', { name: /Simulated compatibility/ })).toBeVisible({
+    timeout: 90000,
+  });
+  await scan(page, testInfo, 'simulator-mobile');
   await page
     .getByRole('link', { name: 'Explore selected skills in roadmap' })
     .click({ timeout: 90000 });
@@ -164,4 +205,7 @@ test('login, review profile, extract job, match, explain and rank jobs', async (
     .click();
   await expect(page.getByText(/1 of .* tasks complete/)).toBeVisible();
   await expect(page.getByText(/of 1 submissions passed/)).toBeVisible();
+  await expect(page.getByText('Outdated', { exact: true }).first()).toBeVisible();
+  await scan(page, testInfo, 'dashboard-mobile');
+  await page.screenshot({ path: testInfo.outputPath('completed-workflow.png'), fullPage: true });
 });

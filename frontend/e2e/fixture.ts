@@ -1,5 +1,18 @@
 import { expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { fileURLToPath } from 'node:url';
+
+export const documentPath = fileURLToPath(
+  new URL('../../experiments/datasets/synthetic-resumes-v1/dev-data-science.docx', import.meta.url),
+);
+
+export async function analyzeFixture(page: Page) {
+  await page.getByLabel('Choose resume file').setInputFiles(documentPath);
+  await page.getByRole('button', { name: 'Upload and analyze' }).click();
+  await expect(page.getByRole('heading', { name: 'Analysis overview' })).toBeVisible({
+    timeout: 30000,
+  });
+}
 
 export const password = 'Synthetic-browser!2026';
 

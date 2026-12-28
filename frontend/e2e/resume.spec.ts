@@ -1,10 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { fileURLToPath } from 'node:url';
-import { password, registerCandidate } from './fixture';
-
-const documentPath = fileURLToPath(
-  new URL('../../experiments/datasets/synthetic-resumes-v1/dev-data-science.docx', import.meta.url),
-);
+import { analyzeFixture, password, registerCandidate } from './fixture';
 
 test('login, upload, extract, correct, import profile and delete resume', async ({
   page,
@@ -21,11 +16,7 @@ test('login, upload, extract, correct, import profile and delete resume', async 
     .click();
   await expect(page.getByRole('heading', { name: 'Upload your resume' })).toBeVisible();
   await page.screenshot({ path: testInfo.outputPath('resume-upload.png'), fullPage: true });
-  await page.getByLabel('Choose resume file').setInputFiles(documentPath);
-  await page.getByRole('button', { name: 'Upload and analyze' }).click();
-  await expect(page.getByRole('heading', { name: 'Analysis overview' })).toBeVisible({
-    timeout: 30000,
-  });
+  await analyzeFixture(page);
   await expect(page.getByText('Resume-reported claims.', { exact: false })).toBeVisible();
   await page.getByRole('heading', { name: 'Analysis overview' }).scrollIntoViewIfNeeded();
   await page.screenshot({ path: testInfo.outputPath('resume-analysis.png') });
