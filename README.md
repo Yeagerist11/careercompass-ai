@@ -10,7 +10,11 @@ This is a solo project for the OpenAI x GeeksforGeeks Build with Codex competiti
 
 ## Project status
 
-Stages 1–3 and Phases 4.1–4.6 are owner-approved. Phase 4.7 adds the Career Simulator at `/app/simulator`. With a reviewed profile, select up to five confirmed jobs and compare hypothetical evidence improvements. Use the roadmap link to highlight selected activities at `/app/roadmap`. Run Django migrations to install the assessment banks and roadmap tables. The six assessment banks remain available at `/app/assessments` and can be restored with `python manage.py seed_assessments`. Local verification uses SQLite. PostgreSQL and Docker verification remain pending.
+Stages 1–3 and Phases 4.1–4.7 are owner-approved. Phase 4.8 integrates the personalized dashboard at `/app` with resume analysis, matching, gaps, assessments, learning plans and simulation. Run Django migrations to install assessment banks and roadmap tables. Local verification uses SQLite. PostgreSQL and Docker verification remain pending.
+
+## Competition demo
+
+In the backend directory, after migrations, run `python manage.py seed_demo` with development settings and debug enabled. Choose a password at the hidden prompt or supply `CAREERCOMPASS_DEMO_PASSWORD` via the environment. Sign in as `demo@example.invalid` using that password. The command processes a synthetic DOCX, grades a practice assessment, matches two jobs in baseline mode and records activity progress through existing services. Repeated runs preserve the account and its data. An unrelated account with that address blocks seeding. No password is bundled.
 
 ## Proposed MVP
 
@@ -185,7 +189,7 @@ The [ML scoring config](backend/ml/scoring/weights.json) stores the approved 55/
 
 Understand → Plan → Set Up → Build → Test → Debug → Review and Ship → Automate.
 
-Each stage has evidence and completion criteria. See the [Phase 4.7 verification report](docs/evidence/04-build/phase-4.7-career-simulator/verification.md). Further phases require owner approval.
+Each stage has evidence and completion criteria. See the [Phase 4.8 verification report](docs/evidence/04-build/phase-4.8-dashboard/verification.md). Further stages require owner approval.
 
 ## Compatibility and privacy
 

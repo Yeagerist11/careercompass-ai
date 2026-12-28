@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { LoadingState, EmptyState, ErrorState } from '../../components/Feedback';
 import { api } from '../../services/api';
 import { errorMessage } from '../../services/auth';
@@ -27,6 +27,8 @@ const label = (status: Gap['status']) =>
   status === 'partial' ? 'Unverified' : status === 'matched' ? 'Matched' : 'Missing';
 
 export function GapPage() {
+  const [params] = useSearchParams();
+  const targetId = params.get('job_id');
   const [jobs, setJobs] = useState<Job[]>([]);
   const [common, setCommon] = useState<{ jobs: number; results: CommonGap[] }>({
     jobs: 0,
@@ -51,6 +53,20 @@ export function GapPage() {
       setBusy('');
     }
   }, []);
+  const display = useCallback(async (result: Match) => {
+    const response = await api.get<{ results: GapRow[]; stale: boolean }>(
+      `matches/${result.id}/gaps/`,
+    );
+    setMatch({ ...result, stale: response.data.stale });
+    setRows(response.data.results);
+  }, []);
+  const loadReports = useCallback(
+    async (job: Job) => {
+      const history = await listMatches(job);
+      if (history[0]) await display(history[0]);
+    },
+    [display],
+  );
   const load = useCallback(async () => {
     await run('Loading saved jobs…', async () => {
       const [items, aggregate] = await Promise.all([
@@ -64,18 +80,18 @@ export function GapPage() {
       setJobId('');
       setSelected([]);
       setPreview(null);
+      const target = items.find(
+        (job) => job.id === targetId && job.requirements_state === 'confirmed',
+      );
+      if (target) {
+        setJobId(target.id);
+        await loadReports(target);
+      }
     });
-  }, [run]);
+  }, [run, targetId, loadReports]);
   useEffect(() => {
     queueMicrotask(() => void load());
   }, [load]);
-  async function display(result: Match) {
-    const response = await api.get<{ results: GapRow[]; stale: boolean }>(
-      `matches/${result.id}/gaps/`,
-    );
-    setMatch({ ...result, stale: response.data.stale });
-    setRows(response.data.results);
-  }
   async function choose(id: string) {
     setJobId(id);
     setMatch(null);
@@ -85,8 +101,7 @@ export function GapPage() {
     const job = jobs.find((item) => item.id === id);
     if (job)
       await run('Loading skill gaps…', async () => {
-        const history = await listMatches(job);
-        if (history[0]) await display(history.find((item) => !item.stale) || history[0]);
+        await loadReports(job);
       });
   }
   async function refresh() {
@@ -117,8 +132,11 @@ export function GapPage() {
             evidence.
           </p>
         </div>
-        <Link className="secondary-button" to="/app/jobs">
-          Job Matching
+        <Link
+          className="secondary-button"
+          to={jobId ? `/app/assessments?job_id=${jobId}` : '/app/assessments'}
+        >
+          Continue to Assessments
         </Link>
       </header>
       {error && <ErrorState message={error} retry={() => void load()} />}

@@ -26,6 +26,15 @@ def outdated(plan):
     return plan.match is None or stale(plan.match) or plan.plan_version != VERSION
 
 
+def record_status(task, status):
+    if task.status == "retired":
+        raise Conflict("This activity was retired when the roadmap changed.")
+    if status != task.status:
+        task.status = status
+        task.completed_at = timezone.now() if status == "completed" else None
+        task.save(update_fields=["status", "completed_at", "updated_at"])
+
+
 def progress(tasks):
     active = [task for task in tasks if task.status != "retired"]
     total = len(active)

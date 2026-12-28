@@ -6,7 +6,8 @@ import { ResumePage } from '../src/features/resumes/ResumePage';
 import * as endpoints from '../src/features/resumes/api';
 import type { Analysis, Resume } from '../src/features/resumes/api';
 
-vi.mock('../src/features/resumes/api', () => ({
+vi.mock('../src/features/resumes/api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/features/resumes/api')>()),
   resumeLimits: vi.fn(),
   listResumes: vi.fn(),
   uploadResume: vi.fn(),

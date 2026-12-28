@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { CheckCircle2, FileText, UploadCloud, AlertCircle, RefreshCw, Trash2 } from 'lucide-react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { EmptyState, ErrorState, LoadingState } from '../../components/Feedback';
 import { errorMessage } from '../../services/auth';
 import { fetchProfile, fetchSkills } from '../profiles/api';
@@ -15,19 +15,11 @@ import {
   listResumes,
   resumeLimits,
   uploadResume,
+  statusLabel,
 } from './api';
 import type { Analysis, Corrections, Draft, DraftRecords, Resume } from './api';
 
 const kinds: RecordKind[] = ['education', 'experience', 'projects', 'certifications'];
-const statusLabel = (status: Resume['status']) =>
-  ({
-    uploaded: 'Uploaded',
-    extracting: 'Analyzing',
-    draft: 'Ready for review',
-    confirmed: 'Imported',
-    failed: 'Analysis failed',
-    deleting: 'Cleanup pending',
-  })[status];
 
 function Review({
   analysis,
@@ -400,6 +392,8 @@ function Review({
 }
 
 export function ResumePage() {
+  const [params] = useSearchParams();
+  const resumeId = params.get('resume_id');
   const [history, setHistory] = useState<Resume[]>([]);
   const [catalog, setCatalog] = useState<Skill[]>([]);
   const [maxBytes, setMaxBytes] = useState(0);
@@ -413,7 +407,7 @@ export function ResumePage() {
   const [drag, setDrag] = useState(false);
   const [deleting, setDeleting] = useState<string | null>(null);
 
-  async function reload() {
+  const reload = useCallback(async () => {
     setLoading(true);
     setError('');
     try {
@@ -425,15 +419,17 @@ export function ResumePage() {
       setHistory(items);
       setMaxBytes(limits.max_bytes);
       setCatalog(skills);
+      if (resumeId && items.some((item) => item.id === resumeId))
+        setAnalysis(await getAnalysis(resumeId));
     } catch (err) {
       setError(errorMessage(err));
     } finally {
       setLoading(false);
     }
-  }
+  }, [resumeId]);
   useEffect(() => {
     queueMicrotask(() => void reload());
-  }, []);
+  }, [reload]);
   async function action(label: string, operation: () => Promise<void>) {
     setBusy(label);
     setError('');
@@ -530,8 +526,8 @@ export function ResumePage() {
           <h1>Resume Analyzer</h1>
           <p>Extract useful information, review evidence and build your candidate profile.</p>
         </div>
-        <Link className="secondary-button" to="/app/profile">
-          My Profile
+        <Link className="secondary-button" to="/app/jobs">
+          Continue to Job Matching
         </Link>
       </header>
       {loading ? (

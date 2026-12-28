@@ -96,7 +96,7 @@ it('generates a plan from a current match with the chosen time budget', async ()
   });
   expect(screen.getByRole('link', { name: 'Reassess Docker' })).toHaveAttribute(
     'href',
-    '/app/assessments?skill_id=docker',
+    '/app/assessments?skill_id=docker&job_id=job',
   );
   expect(calculateMatch).not.toHaveBeenCalled();
 });

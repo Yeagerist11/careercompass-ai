@@ -4,6 +4,8 @@ import type { Skill } from '../profiles/api';
 export type Priority = 'required' | 'preferred' | 'unspecified';
 export type MatchMode = 'auto' | 'baseline';
 export type ActualMode = 'semantic' | 'baseline';
+export const matchModeLabel = (mode: ActualMode) =>
+  mode === 'semantic' ? 'Hybrid · local MiniLM' : 'Rule-based baseline';
 export interface JobFields {
   title: string;
   company: string;

@@ -13,6 +13,16 @@ export interface Resume {
   created_at: string;
   warnings: string[];
 }
+export const statusLabel = (status: Resume['status']) =>
+  ({
+    uploaded: 'Uploaded',
+    extracting: 'Analyzing',
+    draft: 'Ready for review',
+    confirmed: 'Imported',
+    failed: 'Analysis failed',
+    deleting: 'Cleanup pending',
+  })[status];
+
 export interface ExtractedSkill {
   skill_id: string;
   name: string;

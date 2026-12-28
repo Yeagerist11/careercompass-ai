@@ -1,5 +1,6 @@
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import type { Factor, Match } from './api';
+import { matchModeLabel } from './api';
 
 export const factorLabels = {
   required: 'Required skill coverage',
@@ -9,8 +10,7 @@ export const factorLabels = {
 };
 const asPercent = (value: number) => `${(value * 100).toFixed(1)}%`;
 const humanize = (value: string) => value.replaceAll('_', ' ');
-export const matchModeLabel = (mode: Match['mode']) =>
-  mode === 'semantic' ? 'Hybrid · local MiniLM' : 'Rule-based baseline';
+export { matchModeLabel };
 export function reasonLabel(reason: string) {
   const reasons: Record<string, string> = {
     baseline_requested: 'Baseline selected',

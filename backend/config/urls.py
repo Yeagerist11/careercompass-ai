@@ -1,12 +1,14 @@
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 
+from apps.analytics.dashboard import DashboardView
 from apps.matching.simulator import SimulatorView
 
 from .catalogs import RoleCatalog, SkillCatalog
 from .health import HealthView, ReadinessView
 
 urlpatterns = [
+    path("api/v1/dashboard/", DashboardView.as_view(), name="dashboard"),
     path("api/v1/simulator/", SimulatorView.as_view(), name="simulator"),
     path("api/v1/", include("apps.assessments.urls")),
     path("api/v1/auth/", include("apps.accounts.urls")),

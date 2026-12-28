@@ -786,6 +786,75 @@ progress {
   gap: 16px;
   margin-bottom: 24px;
 }
+.dashboard-panels {
+  align-items: start;
+  margin-bottom: 20px;
+}
+.dashboard-panels .card-title {
+  margin-bottom: 0;
+}
+.dashboard-panels .card,
+.dashboard-summary .card,
+.dashboard-next,
+.page-heading,
+.record-row {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.dashboard-chart {
+  min-width: 0;
+  width: 100%;
+}
+.dashboard-link,
+.dashboard-row strong {
+  color: var(--primary);
+  font-weight: 650;
+}
+.dashboard-link:hover {
+  text-decoration: underline;
+}
+.dashboard-row:hover {
+  background: var(--selected);
+}
+.dashboard-row .stale-label,
+.stale-label {
+  color: var(--warning);
+  font-weight: 600;
+}
+.dashboard-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.record-actions {
+  flex-wrap: wrap;
+}
+.form-field,
+.form-field select,
+.form-field input,
+.form-stack fieldset {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 1024px) {
+  .dashboard-panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .record-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dashboard-panels .card,
+  .dashboard-summary .card {
+    padding: 16px;
+  }
+  .page-heading .secondary-button {
+    white-space: normal;
+  }
+}
 .profile-sections {
   display: grid;
   gap: 18px;

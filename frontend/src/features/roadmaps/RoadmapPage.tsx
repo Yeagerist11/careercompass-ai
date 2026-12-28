@@ -222,8 +222,11 @@ export function RoadmapPage() {
             records progress. Skill evidence comes from your profile and assessments.
           </p>
         </div>
-        <Link className="secondary-button" to="/app/gaps">
-          Review skill gaps
+        <Link
+          className="secondary-button"
+          to={jobId ? `/app/simulator?job_id=${jobId}` : '/app/simulator'}
+        >
+          Continue to Career Simulator
         </Link>
       </header>
       {busy && <LoadingState label={busy} />}
@@ -349,7 +352,7 @@ export function RoadmapPage() {
                   <Link
                     key={item.skill_id}
                     className="secondary-button"
-                    to={`/app/assessments?skill_id=${item.skill_id}`}
+                    to={`/app/assessments?skill_id=${item.skill_id}&job_id=${jobId}`}
                   >
                     {item.reassessment ? 'Reassess' : 'Assess'} {item.name}
                     {focusSkills.includes(item.skill_id) && ' · Selected in simulator'}

@@ -71,6 +71,24 @@ vi.mock('../src/services/api', async () => {
         return response(null, 204);
       }
       if (fixture.expired) return reject(401, 'Access expired.');
+      if (url === 'dashboard/')
+        return response({
+          profile: null,
+          latest_resume: null,
+          jobs: [],
+          current_match: null,
+          recommended_matches: [],
+          priority_gaps: [],
+          skills: null,
+          assessment_summary: {
+            attempts: 0,
+            submitted: 0,
+            passed: 0,
+            average_score: null,
+            recent: [],
+          },
+          roadmaps: [],
+        });
       if (url === 'profile/' && config.method === 'post') {
         const body = JSON.parse(config.data);
         fixture.profile = {

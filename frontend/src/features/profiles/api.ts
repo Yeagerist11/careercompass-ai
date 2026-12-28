@@ -169,15 +169,32 @@ export async function confirmProfile(profile: Profile) {
 }
 
 export function completion(profile: Profile | null) {
+  return milestoneProgress({
+    personal: !!profile?.headline.trim() && !!profile.summary.trim(),
+    education: !!profile?.education.length,
+    skills: !!profile?.skills.length,
+    experience: !!(
+      profile?.experience.length ||
+      profile?.projects.length ||
+      profile?.experience_known
+    ),
+    goals: !!profile?.primary_role_id,
+  });
+}
+
+export function milestoneProgress(saved: {
+  personal: boolean;
+  education: boolean;
+  skills: boolean;
+  experience: boolean;
+  goals: boolean;
+}) {
   const milestones = [
-    { label: 'Personal details', done: !!profile?.headline.trim() && !!profile.summary.trim() },
-    { label: 'Education', done: !!profile?.education.length },
-    { label: 'Skills', done: !!profile?.skills.length },
-    {
-      label: 'Experience and projects',
-      done: !!(profile?.experience.length || profile?.projects.length || profile?.experience_known),
-    },
-    { label: 'Career goals', done: !!profile?.primary_role_id },
+    { label: 'Personal details', done: saved.personal },
+    { label: 'Education', done: saved.education },
+    { label: 'Skills', done: saved.skills },
+    { label: 'Experience and projects', done: saved.experience },
+    { label: 'Career goals', done: saved.goals },
   ];
   const completed = milestones.filter((item) => item.done).length;
   return {

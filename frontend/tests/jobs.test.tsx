@@ -8,7 +8,8 @@ import * as endpoints from '../src/features/jobs/api';
 import type { Job, Match } from '../src/features/jobs/api';
 import * as profiles from '../src/features/profiles/api';
 
-vi.mock('../src/features/jobs/api', () => ({
+vi.mock('../src/features/jobs/api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/features/jobs/api')>()),
   listJobs: vi.fn(),
   saveJob: vi.fn(),
   extractJob: vi.fn(),

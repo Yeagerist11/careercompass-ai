@@ -7,6 +7,27 @@ import { ThemeProvider } from '../src/components/ThemeProvider';
 import * as healthApi from '../src/services/api';
 
 vi.mock('../src/services/api', () => ({
+  api: {
+    get: vi.fn().mockResolvedValue({
+      data: {
+        profile: null,
+        latest_resume: null,
+        jobs: [],
+        current_match: null,
+        recommended_matches: [],
+        priority_gaps: [],
+        skills: null,
+        assessment_summary: {
+          attempts: 0,
+          submitted: 0,
+          passed: 0,
+          average_score: null,
+          recent: [],
+        },
+        roadmaps: [],
+      },
+    }),
+  },
   getHealth: vi.fn().mockResolvedValue({ status: 'healthy', service: 'CareerCompass API' }),
   getReadiness: vi
     .fn()
@@ -51,10 +72,12 @@ describe('workspace shell', () => {
     renderApp('/');
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Understand your skills.');
   });
-  it('renders navigation and routes to a labeled placeholder', async () => {
+  it('renders the empty dashboard and routes to profile management', async () => {
     renderApp('/app');
     expect(await screen.findByText('CareerCompass API is healthy')).toBeVisible();
     expect(await screen.findByText(/temporary local fallback/)).toBeVisible();
+    expect(await screen.findByRole('link', { name: 'Start onboarding' })).toBeVisible();
+    expect(screen.queryByRole('link', { name: 'Application Tracker' })).not.toBeInTheDocument();
     await userEvent.click(
       within(screen.getByRole('navigation', { name: 'Main navigation' })).getByRole('link', {
         name: 'My Profile',

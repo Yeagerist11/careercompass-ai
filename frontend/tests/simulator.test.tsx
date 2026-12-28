@@ -10,7 +10,10 @@ vi.mock('../src/services/api', () => ({ api: { post: vi.fn() } }));
 vi.mock('../src/services/auth', () => ({
   errorMessage: () => 'The profile changed. Reload current scores.',
 }));
-vi.mock('../src/features/jobs/api', () => ({ listJobs: vi.fn() }));
+vi.mock('../src/features/jobs/api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../src/features/jobs/api')>()),
+  listJobs: vi.fn(),
+}));
 
 const gaps = [
   { skill_id: 'docker', name: 'Docker', priority: 'required', status: 'partial', strength: 0.5 },

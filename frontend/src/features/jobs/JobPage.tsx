@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { BriefcaseBusiness, Edit3, Plus, Trash2 } from 'lucide-react';
 import { EmptyState, ErrorState, LoadingState } from '../../components/Feedback';
 import { errorMessage } from '../../services/auth';
@@ -442,6 +442,8 @@ function ReviewRequirements({
 }
 
 export function JobPage() {
+  const [params] = useSearchParams();
+  const targetId = params.get('job_id');
   const [jobs, setJobs] = useState<Job[]>([]);
   const [profile, setProfile] = useState<Profile | null>(null);
   const [roles, setRoles] = useState<Role[]>([]);
@@ -461,7 +463,7 @@ export function JobPage() {
   const [chosen, setChosen] = useState<string[]>([]);
   const [search, setSearch] = useState('');
   const [sort, setSort] = useState<'score' | 'title' | 'ascending'>('score');
-  async function reload() {
+  const reload = useCallback(async () => {
     setLoading(true);
     setError('');
     try {
@@ -476,15 +478,22 @@ export function JobPage() {
       setSkills(skillList);
       setRoles(roleList);
       if (!items.length) setEditor('new');
+      const target = items.find((item) => item.id === targetId);
+      if (target) {
+        setSelected(target);
+        const reports = await listMatches(target);
+        setHistory(reports);
+        setMatch(reports[0] || null);
+      }
     } catch (err) {
       setError(errorMessage(err));
     } finally {
       setLoading(false);
     }
-  }
+  }, [targetId]);
   useEffect(() => {
     queueMicrotask(() => void reload());
-  }, []);
+  }, [reload]);
   async function action(label: string, operation: () => Promise<void>) {
     setBusy(label);
     setError('');
@@ -774,7 +783,16 @@ export function JobPage() {
                   </label>
                 )}
               </section>
-              {match && <MatchReport match={match} />}
+              {match && (
+                <>
+                  <MatchReport match={match} />
+                  {!match.stale && (
+                    <Link className="primary-button" to={`/app/gaps?job_id=${match.job_id}`}>
+                      Review skill gaps
+                    </Link>
+                  )}
+                </>
+              )}
             </>
           )}
           <section className="card profile-section">

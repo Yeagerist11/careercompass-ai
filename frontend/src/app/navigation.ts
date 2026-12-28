@@ -8,7 +8,6 @@ import {
   Map,
   Compass,
   Settings,
-  ClipboardList,
 } from 'lucide-react';
 
 export const modules = [
@@ -61,17 +60,9 @@ export const modules = [
     description: 'Explore hypothetical skill improvements using the shared scorer.',
   },
   {
-    path: '/app/applications',
-    title: 'Application Tracker',
-    icon: ClipboardList,
-    description: 'Track job applications and follow-up dates. Stretch feature.',
-  },
-  {
     path: '/app/settings',
     title: 'Settings',
     icon: Settings,
     description: 'Manage appearance, account preferences and privacy controls.',
   },
 ] as const;
-
-export type CareerModule = (typeof modules)[number];

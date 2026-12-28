@@ -39,7 +39,7 @@ Compact schema names below define response structures. Collections use the list 
 | Task | id, skill_id, skill_name, curated, template_key, title, description, week_number, day_number, position, estimated_minutes, status, completed_at |
 | Simulation | job_id, job_title, profile_revision, job_revision, as_of_month, mode, config_version, model_revision, before:{score,factors,gaps,limitations}, after:{score,factors,gaps,limitations}, delta, hypothetical_skills:[skill_id], assumptions:[string] |
 | Application | id, job_id, company, title, status, applied_on, interview_at, follow_up_at, notes |
-| Dashboard | profile_revision, primary_role_id, current_match:Match or null, recommended_matches:[Match], skills:{matched,partial,missing,demonstrated}, assessment_summary:{attempts,submitted,average_score}, roadmap_summary:{completed,total,percent}, application_counts:object or null |
+| Dashboard | profile:{revision,primary_role,confirmed,personal,education,experience,skill_count,demonstrated,reported,unverified} or null, latest_resume:{id,original_name,status,created_at,skill_count,checks_passed,checks_total} or null, jobs:[JobSummary], current_match:JobSummary or null, recommended_matches:[JobSummary], priority_gaps:[{skill_id,name,priority,status,assessed,improvement_points}], skills:{matched,partial,missing,demonstrated} or null, assessment_summary:{attempts,submitted,passed,average_score,recent}, roadmaps:[{job_id,job_title,stale,completed,total,percent}] |
 
 ## Authentication and catalogs
 
@@ -141,7 +141,7 @@ Example sequence: `POST jobs/` with `{"title":"Synthetic Backend Developer","bod
 | GET | roadmaps/{id}/ | Owner | none | 200 Roadmap | Includes completed, in-progress and pending tasks. Retired tasks excluded. |
 | GET | roadmaps/{id}/progress/ | Owner | none | 200 {completed,total,percent,stale} | Own roadmap, no divide-by-zero (percent null if no actionable tasks). |
 | PATCH | roadmaps/{id}/tasks/{task_id}/ | Owner | {status:pending/in_progress/completed} or {completed:boolean} | 200 {task:Task,progress:{completed,total,percent}} | Parent and child owner scoped, retired task 409. Repeat desired state idempotent, completed_at server-generated. |
-| GET | dashboard/ | Owner | none | 200 Dashboard | No profile yields onboarding empty state and null scores/progress. Recommendations comparable, current mode only. |
+| GET | dashboard/ | Owner | none | 200 Dashboard | No profile yields onboarding empty state. JobSummary includes id, title, company, state, score, mode, stale and matched_at. Latest saved snapshot per job. Current target prefers the primary role and otherwise the newest current match. Recommendations take up to three current jobs in its scoring mode. Stale scores are historical only. |
 
 ## Stretch tracker
 

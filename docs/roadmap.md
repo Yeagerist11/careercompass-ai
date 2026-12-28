@@ -77,4 +77,4 @@ Total estimate 20 focus days, including overlapping planning and testing checkpo
 
 Stage 1 has owner approval, and Stage 2 provides the detailed system, database, API, ML, scoring, dataset, UI, testing, security and deployment plans along with diagrams and decision records. Review outstanding assumptions below and the proposed [decision records](decisions/0001-approved-mvp-and-monolith.md).
 
-Stage 3 and Phases 4.1–4.6 were owner-approved. Phase 4.7 implements read-only compatibility simulations, multi-job comparisons and links to the existing learning roadmap. See [Phase 4.7 verification](evidence/04-build/phase-4.7-career-simulator/verification.md). Docker, WSL and PostgreSQL remain pending infrastructure verification. Subsequent phases await owner approval.
+Stage 3 and Phases 4.1–4.7 were owner-approved. Phase 4.8 integrates the personalized dashboard, contextual navigation and a local synthetic demo command. See [Phase 4.8 verification](evidence/04-build/phase-4.8-dashboard/verification.md). Docker, WSL and PostgreSQL remain pending infrastructure verification. Subsequent stages await owner approval.

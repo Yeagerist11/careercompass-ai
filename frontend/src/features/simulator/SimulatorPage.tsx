@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { EmptyState, ErrorState, LoadingState } from '../../components/Feedback';
 import { api } from '../../services/api';
 import { errorMessage } from '../../services/auth';
@@ -124,6 +124,8 @@ function ScoreCard({ row, simulated }: { row: Comparison; simulated: boolean }) 
 }
 
 export function SimulatorPage() {
+  const [params] = useSearchParams();
+  const targetId = params.get('job_id');
   const [jobs, setJobs] = useState<Job[]>([]);
   const [target, setTarget] = useState('');
   const [others, setOthers] = useState<string[]>([]);
@@ -149,9 +151,20 @@ export function SimulatorPage() {
   const load = useCallback(
     () =>
       run('Loading saved jobs…', async () => {
-        setJobs((await listJobs()).filter((job) => job.requirements_state === 'confirmed'));
+        const items = (await listJobs()).filter((job) => job.requirements_state === 'confirmed');
+        setJobs(items);
+        const target = items.find((job) => job.id === targetId);
+        if (target) {
+          setTarget(target.id);
+          const { data } = await api.post<Scenario>(
+            'simulator/',
+            { job_ids: [target.id], mode: 'auto', hypothetical_skill_ids: [] },
+            { timeout: 90000 },
+          );
+          setCurrent(data);
+        }
       }),
-    [run],
+    [run, targetId],
   );
 
   useEffect(() => {
@@ -221,7 +234,7 @@ export function SimulatorPage() {
             never a hiring probability.
           </p>
         </div>
-        <Link to="/app/gaps" className="secondary-button">
+        <Link to={target ? `/app/gaps?job_id=${target}` : '/app/gaps'} className="secondary-button">
           Review skill gaps
         </Link>
       </header>

@@ -157,6 +157,26 @@ def grade(attempt, selections):
     return answers
 
 
+def record_submission(profile, attempt, selections):
+    """Called with the profile and attempt locked, inside the caller's transaction."""
+    if attempt.profile_id != profile.pk or attempt.status != "started" or attempt.expired:
+        raise Conflict("This attempt is unavailable.")
+    answers = grade(attempt, selections)
+    if attempt.strength:
+        profiles.advance(profile, confirmed=bool(profile.profile_confirmed_at))
+    attempt.profile_revision = profile.revision
+    attempt.save()
+    AssessmentAnswer.objects.bulk_create(answers)
+    if attempt.strength:
+        CandidateSkill.objects.create(
+            profile=profile,
+            skill=attempt.assessment.skill,
+            attempt=attempt,
+            source_type="assessment",
+            confirmation_state="assessed",
+        )
+
+
 class Submit(APIView):
     @extend_schema(request=Submission, responses=AttemptResult)
     @transaction.atomic
@@ -171,20 +191,5 @@ class Submit(APIView):
             if selections != previous:
                 raise Conflict("This attempt has already been submitted.")
             return Response(result(attempt))
-        if attempt.expired:
-            raise Conflict("This attempt has expired. Start a new assessment.")
-        answers = grade(attempt, selections)
-        if attempt.strength:
-            profiles.advance(profile, confirmed=bool(profile.profile_confirmed_at))
-        attempt.profile_revision = profile.revision
-        attempt.save()
-        AssessmentAnswer.objects.bulk_create(answers)
-        if attempt.strength:
-            CandidateSkill.objects.create(
-                profile=profile,
-                skill=attempt.assessment.skill,
-                attempt=attempt,
-                source_type="assessment",
-                confirmation_state="assessed",
-            )
+        record_submission(profile, attempt, selections)
         return Response(result(attempt))

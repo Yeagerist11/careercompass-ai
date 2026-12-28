@@ -105,4 +105,63 @@ test('login, review profile, extract job, match, explain and rank jobs', async (
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   await report.scrollIntoViewIfNeeded();
   await page.screenshot({ path: testInfo.outputPath('job-matching-mobile.png') });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Dashboard' })
+    .click();
+  await expect(page.getByRole('heading', { name: 'Saved jobs (2)' })).toBeVisible();
+  await expect(page.locator('.dashboard-chart svg.recharts-surface')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Priority skill gaps' })).toBeVisible();
+  await page.screenshot({ path: testInfo.outputPath('dashboard-desktop.png'), fullPage: true });
+  for (const width of [768, 375]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(page.locator('.dashboard-chart svg.recharts-surface')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      width,
+    );
+    await page.screenshot({ path: testInfo.outputPath(`dashboard-${width}.png`), fullPage: true });
+  }
+  await page.getByRole('link', { name: 'View skill gaps' }).click();
+  await expect(page.getByRole('heading', { name: 'Skill-Gap Analysis' })).toBeVisible();
+  await expect(page.getByLabel('Saved confirmed job')).not.toHaveValue('');
+  const selected = await page.getByLabel('Saved confirmed job').inputValue();
+  expect(selected).not.toBe('');
+  await page.getByRole('link', { name: 'Continue to Assessments' }).click();
+  await page.getByRole('button', { name: 'Start Python' }).click();
+  await expect(page.locator('fieldset')).toHaveCount(5);
+  for (const group of await page.locator('fieldset').all()) {
+    await group.getByRole('radio').first().check();
+  }
+  await page.getByRole('button', { name: 'Submit answers' }).click();
+  await expect(page.getByRole('heading', { name: 'Python results' })).toBeVisible();
+  await page.getByRole('link', { name: 'Continue to Learning Roadmap' }).click();
+  await expect(page.getByLabel('Target job')).toHaveValue(selected);
+  await page.getByRole('button', { name: 'Generate roadmap' }).click();
+  await expect(
+    page.getByRole('progressbar', { name: 'Completed learning activities' }),
+  ).toBeVisible({ timeout: 90000 });
+  await page
+    .getByRole('combobox', { name: /Status for/ })
+    .first()
+    .selectOption('completed');
+  await expect(page.getByRole('heading', { name: 'Completed activities' })).toBeVisible();
+  await page.getByRole('link', { name: 'Continue to Career Simulator' }).click();
+  await expect(page.getByLabel('Target job')).toHaveValue(selected);
+  await expect(page.getByRole('progressbar', { name: /Current compatibility/ })).toBeVisible({
+    timeout: 90000,
+  });
+  await page.locator('select:has(option[value="reported"])').first().selectOption('reported');
+  await page.getByRole('button', { name: 'Simulate improvements' }).click();
+  await page
+    .getByRole('link', { name: 'Explore selected skills in roadmap' })
+    .click({ timeout: 90000 });
+  await expect(page.getByText('Selected in simulator', { exact: true }).first()).toBeVisible();
+  await page.getByRole('button', { name: 'Open navigation' }).click();
+  await page
+    .getByRole('dialog', { name: 'Navigation' })
+    .getByRole('link', { name: 'Dashboard' })
+    .click();
+  await expect(page.getByText(/1 of .* tasks complete/)).toBeVisible();
+  await expect(page.getByText(/of 1 submissions passed/)).toBeVisible();
 });

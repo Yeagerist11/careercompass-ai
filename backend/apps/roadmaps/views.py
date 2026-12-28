@@ -1,14 +1,12 @@
 from django.db import transaction
 from django.http import Http404
 from django.shortcuts import get_object_or_404
-from django.utils import timezone
 from drf_spectacular.utils import extend_schema
 from rest_framework import generics, serializers
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from apps.profiles.services import lock_profile
-from config.api import Conflict
 
 from . import services
 from .serializers import Generate, ProgressResponse, RoadmapSerializer, TaskResponse, TaskUpdate
@@ -58,13 +56,7 @@ class TaskView(APIView):
         task = next((row for row in tasks if row.pk == task_id), None)
         if not task:
             raise Http404
-        if task.status == "retired":
-            raise Conflict("This activity was retired when the roadmap changed.")
         payload = TaskUpdate(data=request.data)
         payload.is_valid(raise_exception=True)
-        status = payload.validated_data["status"]
-        if status != task.status:
-            task.status = status
-            task.completed_at = timezone.now() if status == "completed" else None
-            task.save(update_fields=["status", "completed_at", "updated_at"])
+        services.record_status(task, payload.validated_data["status"])
         return Response(TaskResponse({"task": task, "progress": services.progress(tasks)}).data)

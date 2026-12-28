@@ -89,6 +89,7 @@ function Review({ result }: { result: Result }) {
 export function AssessmentPage() {
   const [params] = useSearchParams();
   const skillId = params.get('skill_id');
+  const jobId = params.get('job_id');
   const [catalog, setCatalog] = useState<Assessment[]>([]);
   const visible = skillId ? catalog.filter((item) => item.skill_id === skillId) : catalog;
   const [history, setHistory] = useState<History>({ results: [], next: null, previous: null });
@@ -177,8 +178,11 @@ export function AssessmentPage() {
             professional competence or certification.
           </p>
         </div>
-        <Link to="/app/profile" className="secondary-button">
-          My Profile
+        <Link
+          to={jobId ? `/app/roadmap?job_id=${encodeURIComponent(jobId)}` : '/app/roadmap'}
+          className="secondary-button"
+        >
+          Continue to Learning Roadmap
         </Link>
       </header>
       {busy && <LoadingState label={busy} />}
@@ -247,7 +251,17 @@ export function AssessmentPage() {
               Only the skills listed here have an assessment. Your profile retains the strongest
               evidence for each skill.
             </p>
-            {skillId && <Link to="/app/assessments">Show all assessments</Link>}
+            {skillId && (
+              <Link
+                to={
+                  jobId
+                    ? `/app/assessments?job_id=${encodeURIComponent(jobId)}`
+                    : '/app/assessments'
+                }
+              >
+                Show all assessments
+              </Link>
+            )}
             {visible.length ? (
               <div className="record-list">
                 {visible.map((item) => (

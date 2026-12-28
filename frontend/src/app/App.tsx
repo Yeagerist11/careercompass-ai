@@ -1,8 +1,8 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Navigate, Route, Routes, useLocation } from 'react-router';
 import { Shell } from './Shell';
-import { modules } from './navigation';
-import { Dashboard, Landing, ModulePage, SettingsPage } from '../features/Pages';
+
+import { Landing, SettingsPage } from '../features/Pages';
 import { AuthPage } from '../features/auth/AuthPages';
 import { OnboardingPage, ProfilePage } from '../features/profiles/ProfilePage';
 import { ResumePage } from '../features/resumes/ResumePage';
@@ -13,6 +13,7 @@ import { EmptyState, LoadingState } from '../components/Feedback';
 import { initializeAuth, useAuth } from '../services/auth';
 import { Link } from 'react-router';
 
+import { Dashboard } from '../features/dashboard/Dashboard';
 const JobPage = lazy(() =>
   import('../features/jobs/JobPage').then((module) => ({ default: module.JobPage })),
 );
@@ -68,29 +69,7 @@ export function App() {
             </Suspense>
           }
         />
-        {modules
-          .filter(
-            ({ path }) =>
-              ![
-                '/app',
-                '/app/profile',
-                '/app/resumes',
-                '/app/jobs',
-                '/app/gaps',
-                '/app/assessments',
-                '/app/roadmap',
-                '/app/simulator',
-              ].includes(path),
-          )
-          .map((module) => (
-            <Route
-              key={module.path}
-              path={module.path.replace('/app/', '')}
-              element={
-                module.path === '/app/settings' ? <SettingsPage /> : <ModulePage module={module} />
-              }
-            />
-          ))}
+        <Route path="settings" element={<SettingsPage />} />
         <Route
           path="*"
           element={
