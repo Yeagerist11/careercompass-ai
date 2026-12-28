@@ -67,6 +67,43 @@ beforeEach(() => {
   }));
 });
 
+it('shows only the skill selected from a roadmap until the user opens the full catalog', async () => {
+  vi.mocked(api.get).mockImplementation(async (url) => ({
+    data:
+      url === 'assessments/'
+        ? {
+            results: [
+              {
+                id: 'python',
+                skill_id: 'py',
+                title: 'Python',
+                question_count: 5,
+                pass_threshold: 80,
+                partial_threshold: 50,
+              },
+              {
+                id: 'docker',
+                skill_id: 'docker',
+                title: 'Docker',
+                question_count: 5,
+                pass_threshold: 80,
+                partial_threshold: 50,
+              },
+            ],
+          }
+        : { results: [] },
+  }));
+  render(
+    <MemoryRouter initialEntries={['/app/assessments?skill_id=docker']}>
+      <AssessmentPage />
+    </MemoryRouter>,
+  );
+  expect(await screen.findByRole('button', { name: 'Start Docker' })).toBeVisible();
+  expect(screen.queryByRole('button', { name: 'Start Python' })).not.toBeInTheDocument();
+  await userEvent.click(screen.getByRole('link', { name: 'Show all assessments' }));
+  expect(await screen.findByRole('button', { name: 'Start Python' })).toBeVisible();
+});
+
 it('requires selections, sends only answer keys, and displays server explanations after grading', async () => {
   const user = userEvent.setup();
   vi.mocked(api.post)

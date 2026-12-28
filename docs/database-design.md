@@ -43,6 +43,8 @@ Phase 4.5 implements the four assessment tables and CandidateSkill.attempt. Each
 
 ### Assessment and roadmap
 
+Phase 4.6 adds the two roadmap tables below. LearningRoadmap stores nullable preferred_weeks (1–52). LearningTask also supports in_progress. A replan retains completed rows and retires obsolete unfinished activities. The schedule restarts at week one for remaining work. Progress counts all nonretired rows.
+
 | Model | Required fields and types | FKs, relationships and deletion | Constraints, validation and indexes |
 | --- | --- | --- | --- |
 | Assessment | skill_id UUID, title varchar(160), version integer, description text default '', active bool default true, pass_threshold numeric(5,2) default 80, duration_minutes smallint nullable | Skill PROTECT; Question CASCADE only if assessment unreferenced; Attempt PROTECT; publish a new immutable version for changed questions. | Unique (skill,version), version>=1, pass range 0..100 (MVP scoring config 80), duration 1..60 if given, index (skill,active). |

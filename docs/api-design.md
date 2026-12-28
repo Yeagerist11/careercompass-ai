@@ -35,8 +35,8 @@ Compact schema names below define response structures. Collections use the list 
 | Assessment | id, skill_id, title, version, description, question_count, partial_threshold, pass_threshold, duration_minutes |
 | Attempt | id, assessment_id, title, status, questions:[{id,prompt,options:[{key,text}],topic}], total_count, created_at, submitted_at, score, passed, correct_count, strength (score fields null and strength zero before submission) |
 | AttemptResult | attempt_id, assessment_id, title, score, correct_count, total_count, passed, strength, topic_results:[{topic,correct,total}], evidence:EvidenceSummary or null, profile_revision, questions:[public question with selected_option_key,correct_option_key,is_correct,explanation] |
-| Roadmap | id, job_id, match_id, profile_revision, job_revision, status, stale, hours_per_week, tasks:[Task], progress:{completed,total,percent} |
-| Task | id, skill_id, title, description, week_number, day_number, position, estimated_minutes, status, completed_at |
+| Roadmap | id, job_id, job_title, match_id, profile_revision, job_revision, status, stale, generated_at, hours_per_week, preferred_weeks, estimated_weeks, gaps:[Gap], recommendations:[{skill_id,name,priority,reassessment}], tasks:[Task], progress:{completed,total,percent} |
+| Task | id, skill_id, skill_name, curated, template_key, title, description, week_number, day_number, position, estimated_minutes, status, completed_at |
 | Simulation | job_id, profile_revision, job_revision, as_of_month, mode, config_version, model_revision, before:{score,factors,gaps,limitations}, after:{score,factors,gaps,limitations}, delta, hypothetical_skills:[skill_id], assumptions:[string] |
 | Application | id, job_id, company, title, status, applied_on, interview_at, follow_up_at, notes |
 | Dashboard | profile_revision, primary_role_id, current_match:Match or null, recommended_matches:[Match], skills:{matched,partial,missing,demonstrated}, assessment_summary:{attempts,submitted,average_score}, roadmap_summary:{completed,total,percent}, application_counts:object or null |
@@ -136,11 +136,11 @@ Example sequence: `POST jobs/` with `{"title":"Synthetic Backend Developer","bod
 | GET | assessment-attempts/{id}/ | Owner | none | 200 Attempt | Own attempt, no answer key. |
 | POST | assessment-attempts/{id}/submit/ | Owner | {answers:[{question_id,option_key}]} | 200 AttemptResult | Complete unique frozen questions, option keys valid. Row lock, grade server-side, same payload retry returns stored result; altered resubmission 409. In same transaction store evidence and advance profile revision when evidence changes. |
 | GET | assessment-attempts/{id}/result/ | Owner | none | 200 AttemptResult | Submitted only, 409 otherwise. No independent client setter for demonstrated skills. |
-| POST | roadmaps/generate/ | Owner | {job_id,match_id,hours_per_week?} | 200 Roadmap | Match current and job same, bounded 1..40 hours/week, missing/partial gaps only; idempotent replan retaining completed task history. Stale match or month-dependent score 409. |
-| GET | roadmaps/ | Owner | page | 200 [Roadmap] | Owner only, derived stale flag/progress. |
-| GET | roadmaps/{id}/ | Owner | none | 200 Roadmap | Own roadmap, progress includes completed + pending tasks, excludes retired. |
+| POST | roadmaps/generate/ | Owner | {job_id,match_id,hours_per_week?,preferred_weeks?} | 200 Roadmap | Current match for the same job. Hours 1..40, default profile availability or 5. Preferred weeks 1..52 or null for automatic. Missing/partial tasks only. Replanning preserves completed history. Stale match 409. |
+| GET | roadmaps/ | Owner | page, job_id? | 200 paginated Roadmap | Owner only, derived stale flag/progress. |
+| GET | roadmaps/{id}/ | Owner | none | 200 Roadmap | Includes completed, in-progress and pending tasks. Retired tasks excluded. |
 | GET | roadmaps/{id}/progress/ | Owner | none | 200 {completed,total,percent,stale} | Own roadmap, no divide-by-zero (percent null if no actionable tasks). |
-| PATCH | roadmaps/{id}/tasks/{task_id}/ | Owner | {completed:boolean} | 200 {task:Task,progress:{completed,total,percent}} | Parent and child owner scoped, retired task 409; repeat desired state idempotent, completed_at server-generated. |
+| PATCH | roadmaps/{id}/tasks/{task_id}/ | Owner | {status:pending/in_progress/completed} or {completed:boolean} | 200 {task:Task,progress:{completed,total,percent}} | Parent and child owner scoped, retired task 409. Repeat desired state idempotent, completed_at server-generated. |
 | GET | dashboard/ | Owner | none | 200 Dashboard | No profile yields onboarding empty state and null scores/progress. Recommendations comparable, current mode only. |
 
 ## Stretch tracker

@@ -8,6 +8,7 @@ import { OnboardingPage, ProfilePage } from '../features/profiles/ProfilePage';
 import { ResumePage } from '../features/resumes/ResumePage';
 import { GapPage } from '../features/jobs/GapPage';
 import { AssessmentPage } from '../features/assessments/AssessmentPage';
+import { RoadmapPage } from '../features/roadmaps/RoadmapPage';
 import { EmptyState, LoadingState } from '../components/Feedback';
 import { initializeAuth, useAuth } from '../services/auth';
 import { Link } from 'react-router';
@@ -45,6 +46,7 @@ export function App() {
         <Route path="resumes" element={<ResumePage />} />
         <Route path="gaps" element={<GapPage />} />
         <Route path="assessments" element={<AssessmentPage />} />
+        <Route path="roadmap" element={<RoadmapPage />} />
         <Route
           path="jobs"
           element={
@@ -63,6 +65,7 @@ export function App() {
                 '/app/jobs',
                 '/app/gaps',
                 '/app/assessments',
+                '/app/roadmap',
               ].includes(path),
           )
           .map((module) => (

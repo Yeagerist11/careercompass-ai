@@ -150,7 +150,9 @@ export function Dashboard() {
                           ? 'Review skill gaps'
                           : path === '/app/assessments'
                             ? 'Assess skills'
-                            : 'Planned'}
+                            : path === '/app/roadmap'
+                              ? 'Plan learning'
+                              : 'Planned'}
                   <ArrowRight size={17} />
                 </span>
               </Link>

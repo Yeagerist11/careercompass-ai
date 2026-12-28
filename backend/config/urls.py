@@ -11,6 +11,7 @@ urlpatterns = [
     path("api/v1/resumes/", include("apps.resumes.urls")),
     path("api/v1/jobs/", include("apps.jobs.urls")),
     path("api/v1/matches/", include("apps.matching.urls")),
+    path("api/v1/roadmaps/", include("apps.roadmaps.urls")),
     path("api/v1/roles/", RoleCatalog.as_view(), name="role-catalog"),
     path("api/v1/skills/", SkillCatalog.as_view(), name="skill-catalog"),
     path("api/v1/health/", HealthView.as_view(), name="health"),

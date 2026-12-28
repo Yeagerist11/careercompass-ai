@@ -77,4 +77,4 @@ Total estimate 20 focus days, including overlapping planning and testing checkpo
 
 Stage 1 has owner approval, and Stage 2 provides the detailed system, database, API, ML, scoring, dataset, UI, testing, security and deployment plans along with diagrams and decision records. Review outstanding assumptions below and the proposed [decision records](decisions/0001-approved-mvp-and-monolith.md).
 
-Stage 3 and Phases 4.1–4.4 were owner-approved. Phase 4.5 implements six curated MCQ banks, server grading, attempt history and assessed evidence for profiles, gaps and matching. See [Phase 4.5 verification](evidence/04-build/phase-4.5-skill-verification/verification.md). Docker, WSL and PostgreSQL remain pending infrastructure verification. Subsequent phases await owner approval.
+Stage 3 and Phases 4.1–4.5 were owner-approved. Phase 4.6 implements job-specific learning schedules, persisted activity progress, regeneration and assessment recommendations. See [Phase 4.6 verification](evidence/04-build/phase-4.6-learning-roadmap/verification.md). Docker, WSL and PostgreSQL remain pending infrastructure verification. Subsequent phases await owner approval.

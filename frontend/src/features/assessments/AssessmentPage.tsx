@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { EmptyState, ErrorState, LoadingState } from '../../components/Feedback';
 import { api } from '../../services/api';
 import { errorMessage } from '../../services/auth';
 
 interface Assessment {
+  skill_id: string;
   id: string;
   title: string;
   question_count: number;
@@ -86,7 +87,10 @@ function Review({ result }: { result: Result }) {
 }
 
 export function AssessmentPage() {
+  const [params] = useSearchParams();
+  const skillId = params.get('skill_id');
   const [catalog, setCatalog] = useState<Assessment[]>([]);
+  const visible = skillId ? catalog.filter((item) => item.skill_id === skillId) : catalog;
   const [history, setHistory] = useState<History>({ results: [], next: null, previous: null });
   const [page, setPage] = useState(1);
   const [attempt, setAttempt] = useState<Attempt | null>(null);
@@ -243,9 +247,10 @@ export function AssessmentPage() {
               Only the skills listed here have an assessment. Your profile retains the strongest
               evidence for each skill.
             </p>
-            {catalog.length ? (
+            {skillId && <Link to="/app/assessments">Show all assessments</Link>}
+            {visible.length ? (
               <div className="record-list">
-                {catalog.map((item) => (
+                {visible.map((item) => (
                   <article key={item.id} className="record-row">
                     <div>
                       <h3>{item.title}</h3>
