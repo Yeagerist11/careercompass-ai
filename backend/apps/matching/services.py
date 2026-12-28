@@ -136,7 +136,7 @@ def calculate(user, ids, requested_mode="auto", *, ranking=False, persist=True):
         else [(None, "baseline_requested", 0, 0) for _ in specs]
     )
     ranking_limitations = []
-    if ranking and requested_mode == "auto" and any(value is None for value, *_ in semantics):
+    if ranking and len(semantics) > 1 and requested_mode == "auto" and any(value is None for value, *_ in semantics):
         reasons = sorted({reason for value, reason, _, _ in semantics if value is None})
         ranking_limitations.append(
             f"A common baseline is used for every job because semantic inference was unavailable for at least one ({', '.join(reasons)})."

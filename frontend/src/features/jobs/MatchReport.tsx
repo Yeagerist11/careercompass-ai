@@ -41,7 +41,12 @@ function FactorChart({ factors }: { factors: Factor[] }) {
   return (
     <div className="match-chart" role="img" aria-label="Weighted factor contributions chart">
       <ResponsiveContainer width="100%" height={220} minWidth={0}>
-        <BarChart data={data} layout="vertical" margin={{ left: 0, right: 16, top: 5, bottom: 5 }}>
+        <BarChart
+          accessibilityLayer={false}
+          data={data}
+          layout="vertical"
+          margin={{ left: 0, right: 16, top: 5, bottom: 5 }}
+        >
           <CartesianGrid stroke="var(--border)" strokeDasharray="3 3" horizontal={false} />
           <XAxis
             type="number"

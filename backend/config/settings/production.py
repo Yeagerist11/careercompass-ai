@@ -4,7 +4,7 @@ from datetime import timedelta
 from django.core.exceptions import ImproperlyConfigured
 
 from .base import *  # noqa: F403
-from .base import ALLOWED_HOSTS, JWT_SIGNING_KEY, SECRET_KEY, SPECTACULAR_SETTINGS, postgres_database
+from .base import ALLOWED_HOSTS, JWT_SIGNING_KEY, SECRET_KEY, SPECTACULAR_SETTINGS, env_flag, postgres_database
 
 if len(SECRET_KEY) < 50 or len(JWT_SIGNING_KEY) < 50 or SECRET_KEY == JWT_SIGNING_KEY:
     raise ImproperlyConfigured("Production requires independent, strong Django and JWT signing keys.")
@@ -20,7 +20,10 @@ SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.db.DatabaseCache", "LOCATION": "careercompass_cache"}}
 SECURE_HSTS_SECONDS = 31536000
-SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+SECURE_HSTS_INCLUDE_SUBDOMAINS = env_flag("HSTS_INCLUDE_SUBDOMAINS")
+SECURE_HSTS_PRELOAD = env_flag("HSTS_PRELOAD")
+if SECURE_HSTS_PRELOAD and not SECURE_HSTS_INCLUDE_SUBDOMAINS:
+    raise ImproperlyConfigured("HSTS preload requires HTTPS on all subdomains and HSTS_INCLUDE_SUBDOMAINS=true.")
 SIMPLE_JWT = {
     "ACCESS_TOKEN_LIFETIME": timedelta(minutes=5),
     "REFRESH_TOKEN_LIFETIME": timedelta(days=7),

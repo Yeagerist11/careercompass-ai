@@ -60,20 +60,15 @@ def test_cross_service_scores_with_real_runtime(monkeypatch, enabled):
         preview = owner.post(url + "preview/", {"skill_ids": [skill_id(s) for s in selected]}, format="json").json()
         simulated = scenario(owner, [job], selected, mode="auto")["results"][0]
 
-        def numeric_factors(items):
-            return [{k: v for k, v in factor.items() if k != "reason_code"} for factor in items]
-
-        assert numeric_factors(simulated["before"]["factors"]) == numeric_factors(report["factors"])
+        assert simulated["before"]["factors"] == report["factors"]
         assert simulated["before"]["gaps"] == report["gaps"]
-        assert numeric_factors(simulated["after"]["factors"]) == numeric_factors(preview["factors"])
+        assert simulated["after"]["factors"] == preview["factors"]
         assert simulated["before"]["score"] == preview["before"] == report["score"]
         assert simulated["after"]["score"] == preview["after"]
         assert simulated["delta"] == pytest.approx(sum(row["improvement_points"] for row in rows), abs=0.0002)
         assert simulated["after"]["factors"][2:] == simulated["before"]["factors"][2:]
         assert all(row["status"] == "matched" for row in simulated["after"]["gaps"])
         assert database_state() == before
-        # Keep the diagnostic discrepancy visible for Stage 6 after verifying the numeric invariants.
-        assert simulated["before"]["factors"] == report["factors"]
     finally:
         load_encoder.cache_clear()
 

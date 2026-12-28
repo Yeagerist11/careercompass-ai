@@ -7,7 +7,12 @@ export default function CompatibilityChart({
   return (
     <div className="dashboard-chart" aria-hidden="true">
       <ResponsiveContainer width="100%" height={recommended.length * 44 + 36} minWidth={0}>
-        <BarChart data={recommended} layout="vertical" margin={{ right: 12 }}>
+        <BarChart
+          accessibilityLayer={false}
+          data={recommended}
+          layout="vertical"
+          margin={{ right: 12 }}
+        >
           <CartesianGrid stroke="var(--border)" horizontal={false} />
           <XAxis
             type="number"
@@ -23,7 +28,11 @@ export default function CompatibilityChart({
             tickFormatter={(value) => (value.length > 16 ? value.slice(0, 15) + '…' : value)}
           />
           <Tooltip
-            contentStyle={{ background: 'var(--surface)', borderColor: 'var(--border)' }}
+            contentStyle={{
+              background: 'var(--surface)',
+              borderColor: 'var(--border)',
+              color: 'var(--text)',
+            }}
             formatter={(value) => [`${Number(value).toFixed(2)} points`, 'Compatibility']}
           />
           <Bar

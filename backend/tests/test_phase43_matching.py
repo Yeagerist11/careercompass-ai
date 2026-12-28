@@ -341,6 +341,7 @@ def test_hybrid_and_consistent_ranking_fallback(monkeypatch):
     assert ranked.json()["mode"] == "baseline" and ranked.json()["limitations"]
     assert [item["job_title"] for item in ranked.json()["results"]] == ["A Backend", "B Backend"]
     assert all(item["mode"] == "baseline" for item in ranked.json()["results"])
+    assert all(item["semantic_reason"] == "ranking_common_baseline" for item in ranked.json()["results"])
 
 
 def test_private_job_and_match_access():

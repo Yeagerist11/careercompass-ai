@@ -88,6 +88,7 @@ test('complete career workflow from registration and resume import to dashboard'
     .screenshot({ path: testInfo.outputPath('compatibility-report.png') });
   const factor = page.getByRole('heading', { name: 'Factor contributions' }).locator('..');
   await expect(factor.locator('svg.recharts-surface')).toBeVisible();
+  await expect(factor.locator('svg.recharts-surface')).not.toHaveAttribute('tabindex', '0');
   await factor.screenshot({ path: testInfo.outputPath('factor-contributions.png') });
   await page
     .getByRole('heading', { name: 'Matched and missing skills' })
@@ -128,6 +129,8 @@ test('complete career workflow from registration and resume import to dashboard'
   await expect(page.locator('.dashboard-chart svg.recharts-surface')).toBeVisible();
   await scan(page, testInfo, 'dashboard-desktop');
   const chart = page.locator('.dashboard-chart svg.recharts-surface');
+  await expect(chart).not.toHaveAttribute('tabindex', '0');
+  await expect(page.locator('.dashboard-chart [tabindex="0"]')).toHaveCount(0);
   await testInfo.attach('chart-focus.json', {
     body: JSON.stringify(
       await chart.evaluate((svg) => ({

@@ -8,6 +8,12 @@ Phase 4.2 uses `PRIVATE_RESUME_ROOT` as the dedicated private file location and 
 
 Phase 4.3 requires migrating job/match models before startup. The optional [matching runtime](../backend/requirements/matching.txt) and `python -m ml.embeddings.provision` explicitly provision the pinned model in `MODEL_CACHE_ROOT`. Runtime loads local verified files only and uses CPU. Keep model weights, MLflow SQLite DB and artifact directories outside Git and public routes. Containers currently install core dependencies and will run baseline when optional model runtime/cache is absent. To enable hybrid in production, provision platform-appropriate pinned CPU dependencies and read-only model cache, isolate inference workers with memory/time limits, and evaluate worker count and cold-load latency. The actual Windows evaluation uses two Torch threads; no GPU required. The local MLflow UI is loopback-only, independently from the application API.
 
+## Production HTTPS and HSTS
+
+Use HTTPS for the entire production origin. Redirect HTTP at the edge and preserve the secure scheme at Django. If TLS terminates at a proxy, configure trusted scheme forwarding only after the proxy strips client-supplied forwarding headers. Verify redirects, secure cookies and the HSTS header on HTTPS responses before release. Development retains loopback HTTP.
+
+Production sends a one-year HSTS policy. Enable `HSTS_INCLUDE_SUBDOMAINS=true` only after confirming HTTPS for every subdomain. Enable `HSTS_PRELOAD=true` separately after confirming domain eligibility and accepting the long-lived policy. Preload requires subdomain coverage. Both options default to false. Django W005 and W021 remain expected for options left disabled. Enabling the header does not submit a domain for preload. [Django settings](https://docs.djangoproject.com/en/5.2/ref/settings/#secure-hsts-preload) · [Preload requirements](https://hstspreload.org/)
+
 ## Actual Stage 3 setup results
 
 | Item | Observed status |

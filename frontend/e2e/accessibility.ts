@@ -36,6 +36,11 @@ export async function scan(page: Page, testInfo: TestInfo, name: string) {
         nodes: nodes.map(({ target, failureSummary }) => ({ target, failureSummary })),
       })),
       incomplete: result.incomplete.map((item) => item.id),
+      contrast: result.incomplete
+        .filter((item) => item.id === 'color-contrast')
+        .flatMap((item) =>
+          item.nodes.map(({ target, failureSummary }) => ({ target, failureSummary })),
+        ),
     };
   });
   await writeFile(
