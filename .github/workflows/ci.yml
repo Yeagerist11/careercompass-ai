@@ -2,9 +2,15 @@ name: Development checks
 
 on:
   push:
-    branches: [main, 'setup/**', 'feature/**']
+    branches: [main, 'setup/**', 'feature/**', 'fix/**']
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * 1'
+
+concurrency:
+  group: checks-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -12,6 +18,7 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: backend
@@ -23,7 +30,7 @@ jobs:
           POSTGRES_USER: careercompass_ci
           POSTGRES_HOST_AUTH_METHOD: trust
         ports:
-          - 5432:5432
+          - 127.0.0.1:5432:5432
         options: >-
           --health-cmd "pg_isready -U careercompass_ci -d careercompass_ci_test"
           --health-interval 5s
@@ -44,15 +51,23 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: backend/requirements/dev.txt
+          cache-dependency-path: backend/requirements/*.txt
       - run: python -m pip install -r requirements/dev.txt
       - run: python -m pip check
       - run: python -m ruff check .
       - run: python manage.py check
       - run: python manage.py makemigrations --check --dry-run
-      - run: python -m pytest
+      - run: python manage.py spectacular --validate --fail-on-warn --file "$RUNNER_TEMP/schema.yaml"
+      - run: python -m pytest -q -ra
+      - name: Audit installed dependencies with an isolated scanner
+        run: |
+          site=$(python -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+          python -m venv "$RUNNER_TEMP/audit"
+          "$RUNNER_TEMP/audit/bin/pip" install pip-audit==2.10.1
+          "$RUNNER_TEMP/audit/bin/pip-audit" --path "$site"
   frontend:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     defaults:
       run:
         working-directory: frontend
@@ -66,7 +81,74 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      - run: npm audit --audit-level=low
+      - run: npm run format:check
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements/runtime.txt
+      - name: Prepare isolated browser servers and accessibility scanner
+        run: |
+          python -m venv ../backend/.venv
+          ../backend/.venv/bin/python -m pip install -r ../backend/requirements/runtime.txt
+          npm install --prefix "$RUNNER_TEMP/axe" --no-save --ignore-scripts axe-core@4.11.1
+          npx playwright install --with-deps chromium
+      - name: Browser journeys without retries
+        run: |
+          export STAGE5_AXE_PATH="$RUNNER_TEMP/axe/node_modules/axe-core/axe.min.js"
+          npm run test:browser -- --workers=1
+  docker:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PUBLIC_HOST: localhost
+      COMPOSE_FILE: compose.production.yml
+      COMPOSE_PROJECT_NAME: careercompass-ci
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build production images and smoke-test the private stack
+        run: |
+          python scripts/init_env.py
+          docker compose config --quiet
+          docker compose build
+          docker compose up -d --wait db
+          docker compose run --rm backend python manage.py migrate --noinput
+          docker compose run --rm backend python manage.py createcachetable
+          docker compose up -d --wait
+          docker compose exec -T backend python -c "from django.conf import settings; from pathlib import Path; import tempfile; tempfile.TemporaryFile(dir=Path(settings.MEDIA_ROOT)).close()"
+          # Trust only the disposable Caddy CA for this smoke test.
+          timeout 30 docker compose exec -T web sh -c 'until test -s /data/caddy/pki/authorities/local/root.crt; do sleep 1; done'
+          docker compose cp web:/data/caddy/pki/authorities/local/root.crt "$RUNNER_TEMP/root.crt"
+          probe() {
+            curl --cacert "$RUNNER_TEMP/root.crt" -fsS --retry 5 --retry-all-errors --max-time 10 "https://localhost$1"
+          }
+          probe / | grep -q 'id="root"'
+          probe /api/v1/health/live/ | jq -e '.status == "healthy"'
+          probe /api/v1/health/ready/ | jq -e '.status == "ready" and .database == "postgresql" and .temporary_fallback == false'
+      - if: always()
+        run: docker compose down --volumes --remove-orphans
+  archive:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'schedule'
+    needs: [backend, frontend, docker]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python scripts/release_archive.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: careercompass-source-${{ github.sha }}
+          path: .cache/release/
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0

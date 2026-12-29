@@ -59,6 +59,12 @@ The verified Windows environment has Python 3.12.4, pip 26.2, Node.js v26.14.0, 
 
 Extract the source archive into a new directory. Follow the Windows setup below with `requirements/runtime.txt` instead of `requirements/dev.txt` for a smaller installation. Use the demo command in a third terminal from `backend/` with the same virtual environment. The release needs Python, Node and access to the package registries or a populated package cache. The model is optional. For the separate HTTPS deployment configuration, see [production setup](docs/evidence/07-review-ship/release-notes.md).
 
+Rebuild from a checked-out commit using `python scripts/release_archive.py`. Verify the ZIP with `Get-FileHash -Algorithm SHA256` against its sidecar in `.cache/release/`. The ZIP includes source, locks, synthetic fixtures and evidence. Install dependencies after extraction.
+
+## Automation
+
+[Development checks](.github/workflows/ci.yml) cover PostgreSQL, dependency audits, frontend tests and Chromium journeys. Pushes and pull requests also exercise the production containers. Successful main checks produce a source archive. The weekly run skips Docker and packaging. [Synthetic evaluation](.github/workflows/evaluation.yml) runs on manual dispatch from main. Locally, with the evaluation dependencies and verified model installed, run `python -m ml.evaluation.run` from backend. It migrates temporary SQLite, checks both synthetic datasets and verifies four local MLflow runs. See [monitoring](docs/evidence/08-automate/monitoring.md).
+
 ## Local Windows development
 
 Prerequisites are Python 3.12, Node 26, npm and Git. SQLite supports the local development workflow and browser tests. PostgreSQL 17 and Docker with Compose are optional for local setup.
@@ -168,7 +174,7 @@ $env:PLAYWRIGHT_CHANNEL='msedge'
 npm.cmd run test:browser
 ```
 
-The browser tests use separate synthetic accounts, a fresh ignored `phase43-e2e-*.sqlite3` database and isolated private upload directory on port 8001, with Vite on port 5174. Stop an already-running Vite server for the same project before launching the isolated suite, because Vite prevents competing dev-server instances. If automatic teardown hangs in a managed Windows environment, use the external-server commands in the [Phase 4.3 verification report](docs/evidence/04-build/phase-4.3-job-matching/verification.md). Actual PostgreSQL, Docker and remote CI runs remain pending.
+The browser suite uses deterministic baseline scoring, one worker and zero retries. The browser tests use separate synthetic accounts, a fresh ignored `phase43-e2e-*.sqlite3` database and isolated private upload directory on port 8001, with Vite on port 5174. Stop an already-running Vite server for the same project before launching the isolated suite, because Vite prevents competing dev-server instances. If automatic teardown hangs in a managed Windows environment, use the external-server commands in the [Phase 4.3 verification report](docs/evidence/04-build/phase-4.3-job-matching/verification.md). Actual PostgreSQL, Docker and remote CI runs remain pending.
 
 From `backend/`, reproduce evaluation against the committed synthetic fixtures after applying migrations:
 

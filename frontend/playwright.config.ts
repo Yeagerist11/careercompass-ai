@@ -14,6 +14,8 @@ export default defineConfig({
   reporter: 'list',
   expect: { timeout: 15000 },
   workers: 1,
+  retries: 0,
+  forbidOnly: Boolean(process.env.CI),
   webServer:
     process.env.PLAYWRIGHT_EXTERNAL_SERVERS === 'true'
       ? undefined
@@ -30,6 +32,7 @@ export default defineConfig({
               SQLITE_DATABASE_PATH: database,
               ALLOWED_HOSTS: '127.0.0.1,localhost',
               DJANGO_DEBUG: 'true',
+              SEMANTIC_ENABLED: 'false',
               CSRF_TRUSTED_ORIGINS: origin,
               CORS_ALLOWED_ORIGINS: origin,
               DJANGO_SECRET_KEY: randomBytes(48).toString('hex'),

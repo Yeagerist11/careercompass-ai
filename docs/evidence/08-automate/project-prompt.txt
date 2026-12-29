@@ -1,0 +1,41 @@
+Stage 7 release preparation is approved.
+
+Proceed to Stage 8 — Automate.
+
+Follow AGENTS.md and reuse existing infrastructure.
+
+Implement or finalize:
+
+1. GitHub Actions CI for backend tests, frontend
+   tests, linting, type checking and production builds.
+2. PostgreSQL integration testing using a CI service.
+3. Docker build and runtime smoke testing in CI.
+4. Automated dependency vulnerability scanning.
+5. Reproducible ML evaluation and MLflow tracking.
+6. Reliable browser tests without hiding intermittent
+   failures through excessive retries.
+7. Automated release archive generation.
+8. Health checks and basic monitoring documentation.
+9. Final Codex Evidence Pack covering all eight
+   lifecycle stages.
+10. Competition submission checklist.
+
+Do not introduce new application features.
+
+Keep automation cost-efficient and avoid unnecessary
+repeated full ML evaluations on every commit.
+
+Document the actual model, reasoning effort, prompts,
+capabilities, results and Git commits.
+
+Never fabricate CI runs or deployment results.
+
+Run available local verification and commit changes.
+Request approval before pushing or deploying.
+
+Generate an updated runnable release archive.
+
+Report completed automation, verification results,
+remaining blockers and final submission readiness.
+
+Stop after Stage 8.
