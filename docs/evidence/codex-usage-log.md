@@ -247,3 +247,29 @@ Stage 3 [actual screenshot](03-setup/live-dashboard.png) is an observed browser 
 - [Run 52450812071](https://github.com/Yeagerist11/careercompass-ai/actions/runs/52450812071/job/162256193640) on `1de7663` passed backend and Docker checks. The frontend journey measured 804 px at 768 px. Three browser tests passed, one failed and the archive job was skipped.
 - A local resize probe captured the previous 509 px Recharts wrapper inside a 424 px container, yielding 806 px before the resize callback. A separate DejaVu Sans probe found persistent toolbar overflow. Allowed the toolbar actions to shrink and synchronized the test with the resized SVG. The original width assertion and zero retries remain.
 - Chromium passed all four journeys with `npm run test:browser -- --workers=1`. Axe found zero violations across nine states. DejaVu Sans and Liberation Sans fit at 768 and 375 px after layout settled. Formatting, lint, TypeScript, all 39 unit tests and production build passed. This local fix commit awaits push approval and hosted verification.
+
+## 2026-12-29 ? Retrospective Codex evidence export
+
+- The owner requested all project chats, responses, timings, models, effort, tokens and capabilities. Codex inspected the local VS Code session and attachments, extracted completed user and assistant messages and reconciled response usage with turn and thread counters. The [session summary](08-automate/session-summary.md) provides the recovered settings for all eight stages.
+- Python generated an offline HTML viewer, Markdown transcript, CSV ledgers and ZIP. Edge verified search, role filters and image loading. The ZIP passed integrity and SHA-256 checks. Detailed files remain in the ignored local cache for owner review. The source revision is 1de7663. Human review is pending. No publication or deployment.
+
+## 2026-12-29 ? Challenge PDF
+
+- The owner requested one sanitized PDF under 10 MB using Understand, Plan, Build, Test, Review, Document, Ship and Automate. The exact request is in the PDF at turn 22. Codex read the project evidence, local session and six prompts, reconciled usage and generated a bookmarked PDF with ReportLab. The settings at the request were gpt-6.2-sol and high effort. The open turn's final usage and duration were unavailable at export.
+- Verified 120 pages and 599,324 bytes with PyMuPDF and pypdf. Rendered all pages, reviewed layouts, checked text and confirmed 134 original message headers. The report covers 21 completed turns and the current request, with 29 commits through 1de7663. The detailed PDF is local. Owner review pending. No application changes, publication or deployment.
+
+## 2026-12-29 - Approved push and hosted verification
+
+- The owner approved pushing the frontend fix. Codex verified the remote tip, pushed only dfc9b59 to main, and inspected GitHub Actions job logs and artifact metadata. [Run 52474533340](https://github.com/Yeagerist11/careercompass-ai/actions/runs/52474533340) succeeded. Frontend passed 39 unit tests and all four Chromium journeys without retries. PostgreSQL backend passed 87 tests with two optional MiniLM tests skipped. Docker smoke and archive jobs passed. GitHub listed source artifact 18123953757.
+- Hosted verification applies to this revision. No deployment was performed. This post-run entry is local. Human review pending.
+
+## 2026-12-29 - Password minimum adjustment
+
+- The owner requested an eight-character minimum on the registration form. Codex aligned registration and password changes in Django and React, updated the security documentation and checked the length boundary. Other password validators remain active.
+- The account API suite passed 17 tests, including seven-character rejection, eight-character registration and an eight-character password change. Six frontend authentication and profile tests, Ruff and TypeScript passed. Local edits only. Human verification pending.
+
+## 2026-12-29 - Resume upload repair
+
+- The owner reported an unexpected error on Resume Analyzer. Codex used a synthetic PDF, development API requests, read-only database counts and temporary exception diagnostics. The running Django process returned HTTP 500 at private file creation with PermissionError. No resume row had been saved. Removed diagnostic instrumentation.
+- Updated only the ignored development storage setting and restarted the local backend to reload its environment. Preserved the prior directory and its test subdirectories. Added a safe 503 response for unavailable storage and an API regression test.
+- A synthetic upload via the frontend proxy returned 201 and extraction returned 200. Account cleanup returned 204. The database retained the two original accounts, zero resume rows and no occupied extraction slots. All 18 resume API tests, five frontend resume tests and Ruff passed. The original document was not inspected. Owner verification pending. Local changes only.

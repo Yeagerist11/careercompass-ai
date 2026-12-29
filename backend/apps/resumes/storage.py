@@ -17,6 +17,12 @@ class TooLarge(APIException):
     default_detail = "The resume exceeds the configured upload size limit."
 
 
+class StorageUnavailable(APIException):
+    status_code = 503
+    default_code = "resume_storage_unavailable"
+    default_detail = "Private resume storage is unavailable. Please try again later."
+
+
 class ResumeSizeHandler(FileUploadHandler):
     """Bound total file bytes before handing chunks to disk/memory handlers."""
 
@@ -62,5 +68,8 @@ def store(file, suffix):
     for chunk in file.chunks():
         digest.update(chunk)
     file.seek(0)
-    key = private_storage().save(f"{uuid4().hex}{suffix}", file)
+    try:
+        key = private_storage().save(f"{uuid4().hex}{suffix}", file)
+    except OSError as exc:
+        raise StorageUnavailable() from exc
     return key, digest.hexdigest()

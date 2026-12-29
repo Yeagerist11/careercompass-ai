@@ -12,6 +12,8 @@ import {
 } from '../../services/auth';
 import { LoadingState } from '../../components/Feedback';
 
+const MIN_PASSWORD_LENGTH = 8;
+
 export function PasswordInput({
   label,
   value,
@@ -73,8 +75,10 @@ export function AuthPage({ registration = false }: { registration?: boolean }) {
       setError('Passwords do not match.');
       return;
     }
-    if (registration && (!name.trim() || password.length < 12)) {
-      setError('Enter your full name and a password with at least 12 characters.');
+    if (registration && (!name.trim() || password.length < MIN_PASSWORD_LENGTH)) {
+      setError(
+        `Enter your full name and a password with at least ${MIN_PASSWORD_LENGTH} characters.`,
+      );
       return;
     }
     setBusy(true);
@@ -151,19 +155,20 @@ export function AuthPage({ registration = false }: { registration?: boolean }) {
             value={password}
             onChange={setPassword}
             autoComplete={registration ? 'new-password' : 'current-password'}
-            minimum={registration ? 12 : 1}
+            minimum={registration ? MIN_PASSWORD_LENGTH : 1}
           />
           {registration && (
             <>
               <p className="field-hint">
-                Use at least 12 characters. Avoid common passwords and personal details.
+                Use at least {MIN_PASSWORD_LENGTH} characters. Avoid common passwords and personal
+                details.
               </p>
               <PasswordInput
                 label="Confirm password"
                 value={confirm}
                 onChange={setConfirm}
                 autoComplete="new-password"
-                minimum={12}
+                minimum={MIN_PASSWORD_LENGTH}
               />
             </>
           )}
@@ -204,8 +209,8 @@ export function ChangePasswordForm() {
   async function submit(event: FormEvent) {
     event.preventDefault();
     setError('');
-    if (next !== confirm || next.length < 12) {
-      setError('Enter matching new passwords with at least 12 characters.');
+    if (next !== confirm || next.length < MIN_PASSWORD_LENGTH) {
+      setError(`Enter matching new passwords with at least ${MIN_PASSWORD_LENGTH} characters.`);
       return;
     }
     setBusy(true);
@@ -227,14 +232,14 @@ export function ChangePasswordForm() {
           label="New password"
           value={next}
           onChange={setNext}
-          minimum={12}
+          minimum={MIN_PASSWORD_LENGTH}
           autoComplete="new-password"
         />
         <PasswordInput
           label="Confirm new password"
           value={confirm}
           onChange={setConfirm}
-          minimum={12}
+          minimum={MIN_PASSWORD_LENGTH}
           autoComplete="new-password"
         />
         {error && (

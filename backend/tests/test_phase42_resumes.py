@@ -71,6 +71,21 @@ def test_valid_document_upload_extract_private(client, tmp_path, extension, sett
     assert owner.get(ROOT + "profile/").json()["skills"] == []
 
 
+def test_unwritable_storage_returns_safe_error(monkeypatch, resume_file):
+    from django.core.files.storage import FileSystemStorage
+
+    def denied(*args, **kwargs):
+        raise PermissionError("private storage path")
+
+    owner, _ = signed_client()
+    monkeypatch.setattr(FileSystemStorage, "save", denied)
+    response = upload(owner, resume_file)
+    assert response.status_code == 503
+    assert response.json()["error"]["code"] == "resume_storage_unavailable"
+    assert b"private storage path" not in response.content
+    assert not Resume.objects.exists()
+
+
 def test_invalid_oversized_and_empty_upload(settings):
     owner, _ = signed_client()
     bad = SimpleUploadedFile("unsafe.pdf", b"not a PDF")

@@ -103,6 +103,14 @@ def test_duplicate_email_and_weak_password():
     assert "password" in weak.json()["error"]["fields"]
 
 
+def test_registration_password_length_boundary():
+    _, short = register(password="Q7!pL2x")
+    assert_error(short, 400)
+    assert "password" in short.json()["error"]["fields"]
+    _, accepted = register(password="Q7!pL2xZ")
+    assert accepted.status_code == 201
+
+
 def test_csrf_required_and_untrusted_origin_rejected():
     client = APIClient(enforce_csrf_checks=True)
     payload = {"email": "a@example.invalid", "display_name": "Synthetic", "password": PASSWORD}
@@ -189,7 +197,7 @@ def test_logout_and_password_change_revoke_sessions():
         ROOT + "auth/login/", {"email": "a@example.invalid", "password": PASSWORD}, format="json", **csrf(second)
     )
     second.credentials(HTTP_AUTHORIZATION=f"Bearer {result.json()['access']}")
-    replacement = "Different!synthetic_123"
+    replacement = "N6!vT9kW"
     assert (
         client.post(
             ROOT + "auth/password/",

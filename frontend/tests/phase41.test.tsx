@@ -184,14 +184,12 @@ describe('Phase 4.1 authentication and profile forms', () => {
     renderPath('/register');
     await userEvent.type(screen.getByLabelText('Full name'), 'Synthetic Candidate');
     await userEvent.type(screen.getByLabelText('Email address'), 'synthetic@example.invalid');
-    await userEvent.type(
-      screen.getByLabelText('Password', { exact: true }),
-      'Synthetic-password!2026',
-    );
-    await userEvent.type(
-      screen.getByLabelText('Confirm password', { exact: true }),
-      'Synthetic-password!2026',
-    );
+    const password = screen.getByLabelText('Password', { exact: true });
+    const confirm = screen.getByLabelText('Confirm password', { exact: true });
+    expect(password).toHaveAttribute('minlength', '8');
+    expect(confirm).toHaveAttribute('minlength', '8');
+    await userEvent.type(password, 'Q7!pL2xZ');
+    await userEvent.type(confirm, 'Q7!pL2xZ');
     await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
     expect(
       await screen.findByRole('heading', { name: 'Build your candidate profile' }),
