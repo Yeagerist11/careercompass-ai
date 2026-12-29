@@ -232,3 +232,11 @@ Stage 3 [actual screenshot](03-setup/live-dashboard.png) is an observed browser 
 - Owner approved Stage 6 and requested local release preparation, security review, runnable fallback and deployment guidance. Codex inspected Git objects, dependency metadata and production boundaries, separated runtime and evaluation dependencies, prepared HTTPS configuration, tests and README. Model and effort unavailable. Owner verification pending.
 - [Review and commands](07-review-ship/review.md) ? [Release notes](07-review-ship/release-notes.md). Backend 89 and frontend 39 passed. Four browser journeys passed across retries. Optional Pillow advisory, Git email exposure and infrastructure checks remain open.
 - The local release commit contains this entry. No push or deployment.
+
+## 2026-12-29 ? Stage 8 Automate
+
+- [Exact owner request](08-automate/project-prompt.txt) approved Stage 7 and authorized local automation. Codex inspected existing workflows, verified action pins, edited CI and test fixtures, ran local checks, validated MLflow and packaged committed source. Model and effort unavailable. Owner review pending.
+- [Eight-stage evidence pack](08-automate/evidence-pack.md) ? [Monitoring](08-automate/monitoring.md) ? [Submission checklist](08-automate/submission-checklist.md). The automation commit is `b1136c42e03004b724ee5e1858c29b639a5265e3`. The final evidence revision is embedded in the archive ZIP comment.
+- Kept full ML evaluation manual and isolated browser tests from model startup. Local checks passed 89 backend, 39 frontend and four Edge journeys without retries. Nine Axe states had zero violations. Four MLflow records verified. Core audits and actionlint passed. Hosted CI, PostgreSQL, Docker and deployment pending.
+- Ran `python scripts/release_archive.py` and verified the candidate sidecar. Extracted the automation commit into a new directory and ran `python scripts/init_env.py --sqlite`, Django check, migrate and seed_demo with the existing clean runtime. Readiness returned HTTP 200 with SQLite fallback. No push or deployment.
+- The extracted candidate passed npm ci and npm run build. The final evidence commit updates the log and checklist only. Regenerate the ZIP from that revision.
