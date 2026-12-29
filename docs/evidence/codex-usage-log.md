@@ -240,3 +240,10 @@ Stage 3 [actual screenshot](03-setup/live-dashboard.png) is an observed browser 
 - Kept full ML evaluation manual and isolated browser tests from model startup. Local checks passed 89 backend, 39 frontend and four Edge journeys without retries. Nine Axe states had zero violations. Four MLflow records verified. Core audits and actionlint passed. Hosted CI, PostgreSQL, Docker and deployment pending.
 - Ran `python scripts/release_archive.py` and verified the candidate sidecar. Extracted the automation commit into a new directory and ran `python scripts/init_env.py --sqlite`, Django check, migrate and seed_demo with the existing clean runtime. Readiness returned HTTP 200 with SQLite fallback. No push or deployment.
 - The extracted candidate passed npm ci and npm run build. The final evidence commit updates the log and checklist only. Regenerate the ZIP from that revision.
+
+## 2026-12-29 - Stage 8 hosted frontend regression follow-up
+
+- Owner requested diagnosis, a minimal fix and local verification before push approval. Codex used GitHub Actions job logs, local Chromium layout probes and frontend checks. Session records show gpt-6.2-sol with high effort. Owner review pending.
+- [Run 52450812071](https://github.com/Yeagerist11/careercompass-ai/actions/runs/52450812071/job/162256193640) on `1de7663` passed backend and Docker checks. The frontend journey measured 804 px at 768 px. Three browser tests passed, one failed and the archive job was skipped.
+- A local resize probe captured the previous 509 px Recharts wrapper inside a 424 px container, yielding 806 px before the resize callback. A separate DejaVu Sans probe found persistent toolbar overflow. Allowed the toolbar actions to shrink and synchronized the test with the resized SVG. The original width assertion and zero retries remain.
+- Chromium passed all four journeys with `npm run test:browser -- --workers=1`. Axe found zero violations across nine states. DejaVu Sans and Liberation Sans fit at 768 and 375 px after layout settled. Formatting, lint, TypeScript, all 39 unit tests and production build passed. This local fix commit awaits push approval and hosted verification.

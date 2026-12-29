@@ -145,7 +145,13 @@ test('complete career workflow from registration and resume import to dashboard'
   await page.screenshot({ path: testInfo.outputPath('dashboard-desktop.png'), fullPage: true });
   for (const width of [768, 375]) {
     await page.setViewportSize({ width, height: 900 });
-    await expect(page.locator('.dashboard-chart svg.recharts-surface')).toBeVisible();
+    await expect(chart).toBeVisible();
+    // Recharts updates its existing SVG asynchronously after the container resizes.
+    await expect
+      .poll(() =>
+        chart.evaluate((svg) => svg.clientWidth === svg.closest('.dashboard-chart')?.clientWidth),
+      )
+      .toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     );
